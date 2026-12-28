@@ -250,7 +250,28 @@ app
     };
     // The environment names a server, so nothing is missing at first. Setup
     // has to be tested like a first launch, without any connection.
-    await require("./smoke-setup")({ bar, access, until, keys, store });
+    // A background Windows runner may keep an unrelated app in front even
+    // after Electron has focused a test window. Isolate only these synthetic
+    // transitions. Native handoff tests below still exercise the real driver.
+    async function withTestForeground(runTest) {
+      if (process.platform !== "win32" || process.env.AIRDRIFT_TEST_FOREGROUND !== "electron")
+        return runTest();
+      const active = driver.active;
+      driver.active = () => {
+        const focused = BrowserWindow.getAllWindows().find((win) =>
+          BrowserWindow.prototype.isFocused.call(win),
+        );
+        return focused?.getNativeWindowHandle().readBigUInt64LE() ?? null;
+      };
+      try {
+        return await runTest();
+      } finally {
+        driver.active = active;
+      }
+    }
+    await withTestForeground(() =>
+      require("./smoke-setup")({ bar, access, until, keys, store }),
+    );
     logTiming("Setup finished after", Math.round(performance.now() - start));
     // Two encodings from the same native sample. Never ask for a share.
     const sample = await run(`(() => {
@@ -1631,14 +1652,15 @@ app
         assert(!bar.isFocused(), "The bar took the keyboard back");
         await check('mode === "working" && !$("stop").hidden');
         if (takeover) {
-          bar.focus();
-          await until(() => bar.isFocused(), "a click on the bar");
-        }
-        turn.answer.resolve();
-        if (takeover) {
-          assert.equal(await turn.acted.promise, "Paused · You took control");
-          await check('mode === "paused"');
+          await withTestForeground(async () => {
+            bar.focus();
+            await until(() => bar.isFocused(), "a click on the bar");
+            turn.answer.resolve();
+            assert.equal(await turn.acted.promise, "Paused · You took control");
+            await check('mode === "paused"');
+          });
         } else {
+          turn.answer.resolve();
           assert.equal(await turn.acted.promise, false, "Acted in sight");
           // A wait alone isn't an action, so the words come as a reply.
           await check('$("sheet").dataset.kind === "reply"');

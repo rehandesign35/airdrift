@@ -9,6 +9,7 @@ const { tmpdir } = require("node:os");
 const { join } = require("node:path");
 const { setTimeout: wait } = require("node:timers/promises");
 const { Subscription } = require("../app/codex");
+const { OpenRouter } = require("../app/openrouter");
 const LocalVision = require("../app/local-vision");
 const { OnDevice, model } = require("../app/on-device");
 const { upToNextLook } = require("../app/controls/guard");
@@ -129,8 +130,13 @@ async function attempt(win, task) {
   let epoch = 0;
   let turn;
   const started = performance.now();
-  const client = new (device ? LocalVision : Subscription)(null, {
-    provider: device ? "here" : "chatgpt",
+  const router = !device && process.env.AIRDRIFT_PROVIDER === "openrouter";
+  const Client = device ? LocalVision : router ? OpenRouter : Subscription;
+  const key = router ? process.env.OPENROUTER_API_KEY : null;
+  if (router && (!key || !process.env.OPENSKY_MODEL))
+    throw Error("Set OPENROUTER_API_KEY and OPENSKY_MODEL for the OpenRouter benchmark.");
+  const client = new Client(key, {
+    provider: device ? "here" : router ? "openrouter" : "chatgpt",
     model: device ? model.id : process.env.OPENSKY_MODEL,
     server: () => device.start(),
     language: "auto",
@@ -222,6 +228,8 @@ const brief = ({ action, x, y, text, dy, effect }) =>
 const middle = (list) => list.toSorted((a, b) => a - b)[list.length >> 1];
 
 async function main() {
+  if (process.env.AIRDRIFT_CONNECTOR)
+    require("../app/connector").useConnectorFolder(process.env.AIRDRIFT_CONNECTOR);
   const wanted = process.argv.slice(2).filter((name) => /^[a-z-]+$/.test(name));
   const chosen = tasks.filter(
     ({ id }) => !wanted.length || wanted.includes(id),
@@ -282,7 +290,12 @@ app
   )
   .then((code) => {
     device?.close();
-    rmSync(profile, { recursive: true, force: true, maxRetries: 5 });
+    try {
+      rmSync(profile, { recursive: true, force: true, maxRetries: 5 });
+    } catch (error) {
+      if (error.code !== "EPERM" && error.code !== "EBUSY") throw error;
+      console.warn("Electron still holds the temporary profile.");
+    }
     app.exit(code);
   });
 app.on("window-all-closed", () => {});
