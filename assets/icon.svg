@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>Airdrift</title>
+  <rect width="100" height="100" rx="26" fill="#FFB582"/>
+  <g fill="#201F1F">
+    <path d="M13 45C39 47 42 9 86 21C60 22 57 59 13 45Z"/>
+    <path d="M13 62C40 65 49 26 88 38C61 39 56 78 13 62Z"/>
+    <path d="M22 78C48 80 56 47 85 55C65 59 58 91 22 78Z"/>
+  </g>
+</svg>
