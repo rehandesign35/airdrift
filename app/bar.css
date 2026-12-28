@@ -173,7 +173,7 @@
   outline: none;
 }
 #command { background: #171615; box-shadow: inset 0 0 0 1px #ffbe8c45; border-radius: 13px; }
-#command:focus-within { box-shadow: inset 0 0 0 1px var(--color-primary); }
+#command:has(#prompt:focus-visible) { box-shadow: inset 0 0 0 2px var(--color-primary); }
 #prompt { caret-color: var(--color-primary); }
 #settings .head { letter-spacing: -0.035em; color: var(--color-primary); }
 #settings .ln > div { font-weight: 550; }

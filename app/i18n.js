@@ -721,6 +721,7 @@ const korean = {
     "Ctrl 또는 Alt를 다른 키와 함께 사용하세요.",
   Back: "뒤로",
   "Step {now} of {total}": "{total}단계 중 {now}단계",
+  "Example": "사용 예시",
   "Your computer, by voice": "목소리로 쓰는 컴퓨터",
   "Say what you want, or type it. Airdrift sees your screen and does the clicking.":
     "원하는 것을 말하거나 입력하세요. Airdrift가 화면을 보고 대신 클릭합니다.",
@@ -1765,6 +1766,7 @@ const simplifiedChinese = {
   "Use Ctrl or Alt with another key.": "将 Ctrl 或 Alt 与另一个键组合使用。",
   Back: "返回",
   "Step {now} of {total}": "第 {now} 步，共 {total} 步",
+  "Example": "示例",
   "Your computer, by voice": "用声音操作电脑",
   "Say what you want, or type it. Airdrift sees your screen and does the clicking.":
     "说出或输入你的需求。Airdrift 会查看屏幕并替你点按。",
@@ -2828,6 +2830,7 @@ const traditionalChinese = {
   "Use Ctrl or Alt with another key.": "將 Ctrl 或 Alt 與另一個鍵組合使用。",
   Back: "返回",
   "Step {now} of {total}": "第 {now} 步，共 {total} 步",
+  "Example": "範例",
   "Your computer, by voice": "用聲音操作電腦",
   "Say what you want, or type it. Airdrift sees your screen and does the clicking.":
     "說出或輸入你的需求。Airdrift 會查看螢幕並替你點按。",

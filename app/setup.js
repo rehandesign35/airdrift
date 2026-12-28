@@ -163,21 +163,37 @@ const spoken = () => prefs.voice;
 
 const screens = {
   welcome() {
-    const text = h("span");
-    const mark = h("i.st");
-    const canvas = h("canvas");
-    const stop = h("i.rnd.stop", { "aria-hidden": "true" }, draw("stop"));
-    const bar = h(
+    const examples = [
+      [tr("Put my screenshots in a folder"), tr("Moved 9 screenshots")],
+      [tr("Where did I go over budget?"), tr("Groceries and eating out")],
+      [tr("Turn on dark mode"), tr("Dark mode is on")],
+    ];
+    const prompt = h("span");
+    const answer = h(".example-result", { role: "status" });
+    const choices = examples.map(([question], index) =>
+      h("button.example", {
+        "aria-label": question,
+        title: question,
+        onclick: () => selectExample(index),
+      }),
+    );
+    function selectExample(index) {
+      const [question, result] = examples[index];
+      prompt.textContent = question;
+      answer.textContent = result;
+      choices.forEach((button, position) => {
+        button.ariaPressed = String(position === index);
+      });
+    }
+    selectExample(0);
+    const sample = h(
       ".sample.surface",
-      { "aria-hidden": "true" },
+      null,
       h("img", { src: "../assets/icon.svg", alt: "" }),
-      text,
-      canvas,
-      mark,
-      stop,
+      prompt,
+      draw("mic"),
     );
     show(
-      h(".stage.in", null, bar),
       copy(
         tr("Your computer, by voice"),
         tr(
@@ -185,8 +201,14 @@ const screens = {
         ),
       ),
       foot(primary(tr("Set up Airdrift"), after)),
+      h(
+        ".stage.in",
+        null,
+        sample,
+        answer,
+        h(".examples", null, h("span", null, tr("Example")), ...choices),
+      ),
     );
-    demo(text, canvas, mark, stop);
   },
   mic(ready = false) {
     if (prefs.platform === "linux" && !prefs.packagedVoice && !ready) {
@@ -1239,50 +1261,6 @@ const screens = {
     );
   },
 };
-
-/* The three requests on the first screen. They stop when it is left. */
-async function demo(text, canvas, mark, stop) {
-  const mine = token;
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  wave = new Wave(canvas);
-  const ridge = wave;
-  const set = (state) => {
-    canvas.hidden = state !== "talk";
-    mark.hidden = state === "talk";
-    stop.hidden = state !== "work";
-    mark.className = "st " + (state === "done" ? "ok" : "go");
-    if (state === "talk") ridge.start();
-    else ridge.stop();
-  };
-  const list = [
-    ["Put my screenshots in a folder", "Moved 9 screenshots"],
-    ["Where did I go over budget?", "Groceries and eating out"],
-    ["Turn on dark mode", "Dark mode is on"],
-  ];
-  for (let i = 0; ; i++) {
-    const [ask, answer] = list[i % list.length].map((s) => tr(s));
-    set("talk");
-    const parts = ask.includes(" ") ? ask.split(" ") : [...ask];
-    const glue = ask.includes(" ") ? " " : "";
-    for (let n = 1; n <= parts.length; n++) {
-      if (mine !== token) return;
-      text.textContent = still ? ask : parts.slice(0, n).join(glue);
-      ridge.set(0.35 + 0.5 * Math.abs(Math.sin(n * 2.1)));
-      if (!still) await pause(glue ? 190 : 80);
-    }
-    for (const [state, words, ms] of [
-      ["talk", ask, 400],
-      ["work", ask, 1400],
-      ["done", answer, 1800],
-    ]) {
-      if (mine !== token) return;
-      ridge.set(0.1);
-      set(state);
-      text.textContent = words;
-      await pause(ms);
-    }
-  }
-}
 
 /* Voice */
 async function withoutVoice() {
