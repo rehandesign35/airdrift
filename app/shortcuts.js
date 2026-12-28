@@ -43,8 +43,20 @@ const navigation = {
   "select previous word": ["alt+shift+left", "ctrl+shift+left"],
   "select next word": ["alt+shift+right", "ctrl+shift+right"],
 };
+const windowsKeys = {
+  "snap window left": "meta+left",
+  "snap window right": "meta+right",
+  "maximize window": "meta+up",
+  "open task view": "meta+tab",
+  "open clipboard history": "meta+v",
+  "open emoji panel": "meta+.",
+  "next virtual desktop": "meta+ctrl+right",
+  "previous virtual desktop": "meta+ctrl+left",
+};
 const press = (text) => ({ action: "press", text });
 function shortcut(text, platform) {
+  if (platform === "win32" && Object.hasOwn(windowsKeys, text))
+    return press(windowsKeys[text]);
   if (Object.hasOwn(navigation, text))
     return press(navigation[text][platform === "darwin" ? 0 : 1]);
   if (Object.hasOwn(keys, text)) return press(keys[text]);

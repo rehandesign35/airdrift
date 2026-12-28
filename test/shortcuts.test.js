@@ -609,3 +609,29 @@ test("open still rejects web addresses and anything unlisted", () => {
       text,
     );
 });
+
+test("Airdrift routes precise Windows requests without a model", () => {
+  const commands = new LocalCommands();
+  for (const [phrase, text] of [
+    ["snap window left", "meta+left"],
+    ["snap window right", "meta+right"],
+    ["maximize window", "meta+up"],
+    ["open task view", "meta+tab"],
+    ["open clipboard history", "meta+v"],
+    ["open emoji panel", "meta+."],
+    ["next virtual desktop", "meta+ctrl+right"],
+    ["previous virtual desktop", "meta+ctrl+left"],
+  ]) {
+    const step = commands.peek("Hey Air Drift, " + phrase, "auto", "win32");
+    assert.deepEqual(step, { action: "press", text });
+    validate([step]);
+    assert.equal(commands.peek(phrase, "auto", "darwin"), undefined);
+    assert.equal(commands.peek(phrase + " and type hello"), undefined);
+    assert.equal(commands.peek("do not " + phrase), undefined);
+  }
+  assert.deepEqual(commands.peek("Airdrift, launch Windows Calculator"), {
+    action: "open",
+    text: "calculator",
+  });
+  assert.equal(commands.peek("launch Windows Calculator and send results"), undefined);
+});

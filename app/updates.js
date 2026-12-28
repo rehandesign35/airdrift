@@ -1,7 +1,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { translate } = require("./i18n");
-const repository = "saadkamal/opensky";
+const repository = "rehandesign35/airdrift";
 const github = "https://github.com/" + repository + "/releases";
 const catalog =
   "https://api.github.com/repos/" + repository + "/releases?per_page=30";
@@ -59,7 +59,7 @@ function findUpdate(releases, current, platform, arch) {
         ? prefix + "linux-" + arch + ".tar.gz"
         : platform === "darwin"
           ? prefix + "mac-" + arch + ".dmg"
-          : file;
+          : prefix + "win-" + arch + "-Portable.exe";
     if (!assets.has(file) && !assets.has(manual)) continue;
     best = {
       version,

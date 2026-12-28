@@ -42,6 +42,12 @@ const aliases = {
   "vs code": "vscode",
   finder: "files",
   "file explorer": "files",
+  "windows explorer": "files",
+  "windows settings": "settings",
+  "windows calculator": "calculator",
+  "windows notepad": "notepad",
+  "microsoft edge browser": "edge",
+  "google chrome browser": "chrome",
   "system settings": "settings",
   "system preferences": "settings",
   "photo booth": "camera",
@@ -175,7 +181,7 @@ function local(input, language, platform = process.platform) {
   const text = spoken(input);
   // "Open up Safari", "open the calculator app" and "open my pictures folder".
   const open =
-    /^open (?:up )?(?:(?:my|the) )?([a-z ]+?)(?: (app|folder))?$/.exec(text);
+    /^(?:open|launch|start) (?:up )?(?:(?:my|the) )?([a-z ]+?)(?: (app|folder))?$/.exec(text);
   if (open) {
     const kind = open[2];
     // Whisper sometimes drops the final s in “my Downloads folder”.
@@ -312,7 +318,7 @@ const longPause =
 const tool = {
   type: "function",
   name: "desktop",
-  description: `Perform 1–${maxSteps} ordered actions per call, including waits. All positions and dimensions use 0 to 1000 on each axis. For copy_region give x, y, w and h of the requested image. To copy text, use the app's Copy command. Inspect the new screen before the next batch.`,
+  description: `Perform 1–${maxSteps} ordered actions per call, including waits. All positions and dimensions use 0 to 1000 on each axis. Aim at the center of the intended control. After scrolling or switching windows, inspect the new view before choosing another point. For copy_region give x, y, w and h of the requested image. To copy text, use the app's Copy command. Inspect the new screen before the next batch.`,
   parameters: {
     type: "object",
     required: ["steps"],
@@ -344,8 +350,10 @@ const tool = {
                 "Scroll by an integer from -3000 to 3000. Positive scrolls down. In a small list, use less than its height so nothing is skipped.",
             },
             seconds: {
-              type: "number",
-              description: "Recording length, 1–15 seconds",
+              type: "integer",
+              minimum: 1,
+              maximum: 15,
+              description: "Recording length in whole seconds",
             },
             effect: {
               type: "string",
@@ -378,7 +386,7 @@ class InvalidPosition extends InvalidPlan {
   constructor(message) {
     super(
       message,
-      "Give x and y from 0 to 1000 on the latest image. For copy_region give x, y, w and h of the requested image. To copy text, use the app's Copy command. If the target is unclear, ask the user.",
+      "Give x and y from 0 to 1000 on the latest image. Aim at the center of the intended control. After scrolling or switching windows, inspect the new view before choosing another point. For copy_region give x, y, w and h of the requested image. To copy text, use the app's Copy command. If the target is unclear, ask the user.",
     );
   }
 }

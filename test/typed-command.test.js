@@ -354,7 +354,7 @@ test("a screen that doesn’t answer isn’t blamed on the AI or the internet", 
   for (const connection of ["chatgpt", "google", "ollama", "custom"]) {
     const page = trouble(errors[0], { connection, platform: "darwin", tr });
     assert.equal(page.id, "other", connection);
-    assert.equal(page.text, "Opensky couldn’t see the screen.");
+    assert.equal(page.text, "Airdrift couldn’t see the screen.");
     assert.equal(page.right.act, "retry");
   }
   command.stop();
@@ -1497,7 +1497,7 @@ test("Windows starts its helper again to choose and check one window", async (t)
 // Windows 11 26H2 refuses live video of the screen to an app like this one.
 function refusal(t, { off = false, empty = false } = {}) {
   const refused =
-    "Opensky couldn’t see the screen. Check screen capture in Windows Settings.";
+    "Airdrift couldn’t see the screen. Check screen capture in Windows Settings.";
   const seen = { live: 0, sizes: [], screens: 1 };
   const image = (name, width, height) => ({
     isEmpty: () => empty,
