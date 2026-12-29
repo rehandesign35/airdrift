@@ -544,8 +544,10 @@ class Subscription {
     if (this.closed || g !== this.generation) return;
     const { image: url, hint } = shot;
     this.status("Thinking…");
+    const context = !audio && this.memoryContext?.(text);
     const input = [
       { type: "image", url },
+      ...(context ? [{ type: "text", text: context, text_elements: [] }] : []),
       ...(hint ? [{ type: "text", text: hint, text_elements: [] }] : []),
       audio
         ? { type: "audio", url: audio }

@@ -340,8 +340,9 @@ class LocalVision {
       if (signal.aborted) return;
       const target = pointTarget(text, this.language, 160)?.label;
       const { studio } = this;
+      const preferences = (this.preferences || "") + (this.memoryContext?.(text) || "");
       const dialogue =
-        !target && conversation(text, this.history, this.preferences);
+        !target && conversation(text, this.history, preferences);
       const messages =
         dialogue ||
         (target
@@ -359,7 +360,7 @@ class LocalVision {
                         : "")) +
                   (this.zoom ? zoomInstructions : "") +
                   " Preferences: " +
-                  this.preferences,
+                  preferences,
               },
               ...this.history,
             ]);
@@ -368,7 +369,7 @@ class LocalVision {
         this.status("Looking…");
         const kind = await this.sort(text, signal);
         if (signal.aborted) return;
-        if (kind === "answer") return await this.look(text, signal);
+        if (kind === "answer") return await this.look(text, signal, preferences);
       }
       const view = new View(this);
       let box,
@@ -543,7 +544,7 @@ class LocalVision {
     }
   }
   // A question about the screen. Nothing it says can become a click.
-  async look(text, signal) {
+  async look(text, signal, preferences = this.preferences) {
     const frame = await this.frame();
     if (signal.aborted) return;
     if (typeof frame !== "string" || !frame.startsWith("data:image/"))
@@ -555,7 +556,7 @@ class LocalVision {
         [
           {
             role: "system",
-            content: answerRules + " Preferences: " + this.preferences,
+            content: answerRules + " Preferences: " + preferences,
           },
           ...this.history,
           {

@@ -581,6 +581,7 @@ const pages = {
   },
   more() {
     return [
+      section("memory", tr("Memory"), tr("Saved preferences, corrections, apps and workflows")),
       section(
         "commands",
         tr("What you can say"),
@@ -688,6 +689,61 @@ const pages = {
       tip(tr("These happen right away, without your AI.")),
     ];
   },
+  memory() {
+    const list = h("div", null, tip(tr("Looking…")));
+    const draw = ({ entries, share, error }) => {
+      if (page !== "memory" || !list.isConnected) return;
+      if (error) {
+        list.replaceChildren(tip(error));
+        refresh();
+        return;
+      }
+      const save = async (command) => draw(await sky.invoke("memory", command));
+      const area = h("textarea.area", {
+        "aria-label": tr("New memory"),
+        placeholder: "browser = Edge",
+        maxlength: 191,
+        spellcheck: "false",
+        dir: "auto",
+      });
+      let editing;
+      const submit = btn("pri", tr("Add memory"), quietly(async () => {
+        const split = area.value.indexOf("=");
+        if (!editing && split < 1) throw Error("Enter a name and value separated by =.");
+        await save({
+          action: editing ? "update" : "add",
+          key: editing || area.value.slice(0, split).trim().toLowerCase().replace(/^my /, ""),
+          value: area.value.slice(editing ? 0 : split + 1).trim(),
+        });
+      }));
+      const label = h(".lab", null, tr("Name = value"));
+      list.replaceChildren(
+        tip(tr("Saved on this device. Type “remember browser is Edge” or “recall browser” in the bar. Never save secrets.")),
+        toggles(tr("Share relevant memories"), tr("Allow external AI services to receive up to two matches per request. Built-in AI uses matches locally."), share,
+          attempt(async (value) => { await sky.invoke("memory", { action: "share", value }); })),
+        label, area, two(submit),
+        ...entries.flatMap(([key, value]) => [
+          row(key, value),
+          two(
+            btn("sec", tr("Edit"), () => {
+              editing = key;
+              label.textContent = key;
+              area.value = value;
+              submit.textContent = tr("Save changes");
+              area.focus();
+            }),
+            btn("sec", tr("Forget"), quietly(() => save({ action: "forget", key }))),
+          ),
+        ]),
+      );
+      refresh();
+    };
+    sky.invoke("memory").then(draw, () => {
+      list.replaceChildren(tip(tr("Could not load memory.")));
+      refresh();
+    });
+    return [list];
+  },
   instructions() {
     const area = h("textarea.area", {
       "aria-label": tr("Instructions"),
@@ -748,6 +804,7 @@ const titles = {
   more: ["More", "main"],
   commands: ["What you can say", "more"],
   instructions: ["Instructions", "more"],
+  memory: ["Memory", "more"],
   updates: ["Updates", "more"],
 };
 
@@ -947,7 +1004,7 @@ function applyPrefs(next) {
   if (
     !page ||
     recording ||
-    ["instructions", "models", "language"].includes(page)
+    ["instructions", "memory", "models", "language"].includes(page)
   )
     return;
   const top = $("settings").scrollTop;
@@ -972,7 +1029,7 @@ function leaveSettings() {
   )
     return;
   const area = $("settings").querySelector("textarea");
-  if (area && area.value !== prefs.preferences) return;
+  if (area && area.value !== (page === "memory" ? "" : prefs.preferences)) return;
   if (page === "access" && accessRows().some((r) => r.off)) return;
   closeSettings();
 }

@@ -254,7 +254,10 @@ const localOnlyMessage = "Try scroll, screenshot, open or label.";
 function setupHandler(name, fn) {
   if (!waylandOnly) ipcMain.handle(name, fn);
 }
+const { Memory, memoryCommand } = require("./memory");
+let memory;
 const shortcuts = new LocalCommands();
+shortcuts.personalize = (input, step) => memory?.shortcut(input, step) ?? step;
 // Keep overlay bounds and input transparency under XWayland. Hyprland handles
 // actual input and capture, including native Wayland clients.
 // GNOME does the same through its desktop portal.
@@ -3347,6 +3350,7 @@ function connect() {
     audioEnabled: !!config.routerAudio,
     localVoice: mode === "chatgpt" && !!config.localVoice,
     language: languageCode(config.language),
+    memoryContext: (text) => memory?.context(text, mode === "here") || "",
     preferences: [
       languageInstructions(config.language),
       config.preferences,
@@ -3364,6 +3368,10 @@ function connect() {
       if (spokenStop(text)) {
         stop();
         return tr("Stopped");
+      }
+      if (memoryCommand(text)) {
+        request = null;
+        return "Type memory commands in the bar.";
       }
       if (learningCommand(text)) {
         request = null;
@@ -3531,6 +3539,24 @@ function connect() {
     arm,
   });
   return (live = client);
+}
+// Keep saved content out of the settings object sent to other windows.
+ipcMain.handle("memory", (event, command) => {
+  if (!fromBar(event) || !memory) throw Error("Unknown window.");
+  if (!command) return memory.snapshot();
+  if (busy || voice || reviewing()) throw Error("Stop the session first.");
+  const result = memory.apply(command);
+  if (result.error) throw Error(result.error);
+  if (result.changed) clearMemorySession();
+  return memory.snapshot();
+});
+function clearMemorySession() {
+  // Drop the old provider thread, including preferences sent before a change.
+  request = null;
+  shortcuts.reset();
+  clearTimeout(idleTimer);
+  live?.close();
+  live = null;
 }
 ipcMain.handle("settings", (event) => {
   if (ours(event)) return settings();
@@ -4016,6 +4042,15 @@ ipcMain.on("command", (event, input, editor) => {
   if (!fromBar(event) || typeof input !== "string") return;
   if (!input.trim()) return;
   if (waylandOnly) return waylandCommand(event, input);
+  const personal = memoryCommand(input);
+  if (personal) {
+    if (busy || voice || reviewing() || lesson || editor !== undefined)
+      return end("note", "Finish the active task before using memory.");
+    clearMemorySession();
+    const result = memory?.apply(personal) || { error: "Memory unavailable." };
+    return end("reply", result.error || result.text);
+  }
+  if (!lesson && editor === undefined) input = memory?.workflow(input) ?? input;
   const handled = manageLearning(input, editor);
   if (handled) return handled;
   const task = desktopCommand(input);
@@ -4292,6 +4327,7 @@ else
     locale = language(systemLanguages[0] || app.getLocale());
     expectLanguages(systemLanguages);
     configPath = path.join(app.getPath("userData"), "preferences.json");
+    memory = new Memory(app.getPath("userData"), safeStorage);
     if (driver.gnome) {
       const file = path.join(app.getPath("userData"), "gnome-session");
       driver.portal.token = {

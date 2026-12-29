@@ -599,6 +599,19 @@ app
     await run(
       '$("settings").querySelector("button").dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }))',
     );
+    await open("memory");
+    await check('!!$("settings").querySelector("textarea")');
+    await run('$("settings").querySelector("textarea").value = "browser = Edge"');
+    await run(row("Add memory") + ".click()");
+    await check('$("settings").textContent.includes("Edge") && !!' + row("Forget"));
+    await run(row("Edit") + ".click()");
+    assert.equal(await run('$("settings").querySelector("textarea").value'), "Edge");
+    await run('$("settings").querySelector("textarea").value = "Chrome"');
+    await run(row("Save changes") + ".click()");
+    await check('$("settings").textContent.includes("Chrome")');
+    await run(row("Forget") + ".click()");
+    await check('!' + row("Forget"));
+    console.log("Memory settings add, edit and forget passed");
     await open("instructions");
     await run(
       '$("settings").querySelector("textarea").value = "half a thought"; window.dispatchEvent(new Event("blur"))',

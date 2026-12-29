@@ -186,7 +186,8 @@ class Live {
     if (this.closed) return;
     this.interrupt();
     this.rounds = 0;
-    await this.respond(this.generation, text);
+    const context = this.memoryContext?.(text);
+    await this.respond(this.generation, context ? context + "\n" + text : text);
   }
   async respond(g, text) {
     if (this.closed || g !== this.generation) return;

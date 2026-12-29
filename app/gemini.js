@@ -377,8 +377,9 @@ class Gemini {
     turn.observed = true;
     turn.preparing = false;
     turn.asked = text;
+    const context = this.memoryContext?.(text);
     for (const message of this.wire.text(
-      hint ? hint + "\n" + text : text,
+      [hint, context, text].filter(Boolean).join("\n"),
       data,
     ))
       this.send(message);

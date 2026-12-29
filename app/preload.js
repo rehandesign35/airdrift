@@ -24,6 +24,7 @@ contextBridge.exposeInMainWorld("sky", {
       [
         "voice",
         "settings",
+        "memory",
         "set",
         "connect",
         "models",

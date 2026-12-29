@@ -166,6 +166,7 @@ function loadCommand(t, Client, driver = {}, cursor, options = {}) {
     fs.readFileSync(main, "utf8") +
       `
       bar=fakeBar;
+      memory = fakeBar.options.memory;
       visibility={park(){},restore(){}};
       if (!fakeBar.options.media) guard.read=async()=>"same";
       if (fakeBar.options.foreground || fakeBar.options.frontWindow) {
@@ -1636,3 +1637,25 @@ test(
     assert.equal(stored(localMachine, version + "\\None", "Value"), undefined);
   },
 );
+
+test("memory commands stay local, including malformed and sensitive submissions", async (t) => {
+  const { Memory } = require("../app/memory");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "airdrift-command-"));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const memory = new Memory(dir, {
+    isEncryptionAvailable: () => true,
+    encryptString: (s) => Buffer.from(s),
+  });
+  const submit = loadCommand(t, class { constructor() { assert.fail("provider started"); } }, {}, undefined, { memory });
+  await submit({}, "remember my browser is Chrome");
+  assert.equal(submit.last().text, "Memory saved.");
+  await submit({}, "recall browser");
+  assert.match(submit.last().text, /Chrome/);
+  await submit({}, "remember password is fake");
+  assert.match(submit.last().text, /credentials/);
+  await submit({}, "remember");
+  assert.match(submit.last().text, /Try remember/);
+  await submit({}, "forget browser");
+  assert.equal(memory.entries.size, 0);
+  assert.equal(submit.opened(), undefined);
+});

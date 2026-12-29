@@ -284,7 +284,8 @@ class LocalCommands {
     // A person who says "Press Next" means a button. These names for Page Down
     // and Page Up are only for a model's shortcuts and saved workflow steps.
     if (/^press (?:next|prior)$/.test(spoken(input))) return;
-    return local(input, language, platform);
+    const step = local(input, language, platform);
+    return this.personalize ? this.personalize(input, step) : step;
   }
   completed(step) {
     if (step.action === "scroll" && step.dy)

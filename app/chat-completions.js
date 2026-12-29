@@ -169,12 +169,13 @@ class ChatCompletions {
         audio = null;
       }
       // “I meant green” about unfinished work asks for that work, not an answer.
+      const preferences = (this.preferences || "") + ((!audio && this.memoryContext?.(text)) || "");
       const dialogue =
         !audio &&
         this.history.at(-1)?.content !== interrupted &&
-        conversation(text, this.history, this.preferences);
+        conversation(text, this.history, preferences);
       const messages = dialogue || [
-        { role: "system", content: instructions + "\n" + this.preferences },
+        { role: "system", content: instructions + "\n" + preferences },
         ...this.history,
       ];
       const prompt = audio

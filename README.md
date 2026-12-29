@@ -6,7 +6,27 @@ A Windows desktop assistant for voice and typed instructions. Ask it to point ou
 
 ## Windows x64
 
-[Download Airdrift 0.11.0 portable](https://github.com/rehandesign35/airdrift/releases/download/v0.11.0/Airdrift-0.11.0-win-x64-Portable.exe). Run the unsigned executable and choose an AI connection. The portable build includes the speech model and local inference engines. A local vision model requires a separate download during setup.
+[Download the public 0.12.0 portable release](https://github.com/rehandesign35/airdrift/releases/download/v0.12.0/Airdrift-0.12.0-win-x64-Portable.exe). Run the unsigned executable and choose an AI connection. The portable build includes the speech model and local inference engines. A local vision model requires a separate download during setup.
+
+## Memory in 0.12.0
+
+Open Settings → More → Memory to add, edit or forget a memory. You can also type the following in the command bar.
+
+| Command | Result |
+| --- | --- |
+| remember my browser is Edge | Use Edge for “open browser” on Windows. |
+| remember editor is Notepad | Use Notepad for “open my editor”. |
+| remember email style is concise | Match this preference to email requests. |
+| remember project correction is spell it Airdrift | Save an explicit correction for project requests. |
+| remember morning workflow is daily | “Run my morning workflow” runs an existing workflow named daily through its usual checks. |
+| recall browser | Show the saved value. |
+| list memories | List saved names. |
+| update memory browser to Chrome | Replace the existing preference. |
+| forget browser | Remove the saved preference. |
+
+Memory is explicit. It does not save screenshots, conversations or workflow contents automatically. Use English typed commands for changes. Supported app choices also apply to locally transcribed shortcuts. Direct audio services do not perform local memory lookup on raw audio.
+
+Airdrift encrypts up to 80 short entries with the operating system's key store. Never save credentials. The sensitive-text filter cannot recognize every possible secret. The built-in model can receive up to two keyword matches per request. Other providers, including separate model servers, receive matches only when you enable **Share relevant memories**. Forgetting an item cannot recall data already sent to a provider. Keep private information out of shared screen content.
 
 ## Quick commands
 
