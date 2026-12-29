@@ -4036,6 +4036,11 @@ let confirmUpdate;
 let updateSequence = 0;
 ipcMain.on("next", (event, act, updateRequest) => {
   if (event.sender !== bar?.webContents || typeof act !== "string") return;
+  if (act === "takeover") {
+    if (beforeNextStep && event.senderFrame === bar.webContents.mainFrame)
+      barFocusVersion++;
+    return;
+  }
   if (act === "update" || act === "dismiss") {
     if (updateRequest !== updateSequence) return;
     const answer = confirmUpdate;

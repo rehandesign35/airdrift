@@ -1652,13 +1652,25 @@ app
         assert(!bar.isFocused(), "The bar took the keyboard back");
         await check('mode === "working" && !$("stop").hidden');
         if (takeover) {
-          await withTestForeground(async () => {
-            bar.focus();
-            await until(() => bar.isFocused(), "a click on the bar");
-            turn.answer.resolve();
-            assert.equal(await turn.acted.promise, "Paused · You took control");
-            await check('mode === "paused"');
-          });
+          // Send a real renderer input event without moving the user's mouse.
+          // A click must invalidate the plan even if Windows denies activation.
+          const point = await run(`(() => {
+            const rect = $("command").getBoundingClientRect();
+            return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+          })()`);
+          const debug = bar.webContents.debugger;
+          debug.attach("1.3");
+          try {
+            for (const type of ["mousePressed", "mouseReleased"])
+              await debug.sendCommand("Input.dispatchMouseEvent", {
+                type, ...point, button: "left", clickCount: 1,
+              });
+          } finally {
+            debug.detach();
+          }
+          turn.answer.resolve();
+          assert.equal(await turn.acted.promise, "Paused · You took control");
+          await check('mode === "paused"');
         } else {
           turn.answer.resolve();
           assert.equal(await turn.acted.promise, false, "Acted in sight");

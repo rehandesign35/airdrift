@@ -133,7 +133,8 @@ class View {
     if (!current()) return;
     let frame, image, region, shot, outdated;
     if (box) {
-      if (!inline(source)) throw Error("Missing screen image.");
+      // Only a validated full frame can populate #source.
+      if (!source) throw Error("Missing screen image.");
       try {
         shot = await client.zoom(box, source, bound);
       } catch (error) {
@@ -148,7 +149,7 @@ class View {
     if (box) {
       if (
         !inline(shot?.image) ||
-        !inline(shot.frame) ||
+        (shot.frame !== source && !inline(shot.frame)) ||
         shot.image === shot.frame ||
         shot.image === source
       )

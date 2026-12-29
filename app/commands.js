@@ -181,9 +181,9 @@ function local(input, language, platform = process.platform) {
   const text = spoken(input);
   // "Open up Safari", "open the calculator app" and "open my pictures folder".
   const open =
-    /^(?:open|launch|start) (?:up )?(?:(?:my|the) )?([a-z ]+?)(?: (app|folder))?$/.exec(text);
+    /^(?:open|launch|start) (?:up )?(?:(?:my|the) )?([a-z ]+?)(?: (app|folder|directory))?$/.exec(text);
   if (open) {
-    const kind = open[2];
+    const kind = open[2] === "directory" ? "folder" : open[2];
     // Whisper sometimes drops the final s in “my Downloads folder”.
     const name =
       kind === "folder" && open[1] === "download"
@@ -391,6 +391,7 @@ class InvalidPosition extends InvalidPlan {
   }
 }
 class InvalidStepCount extends InvalidPlan {}
+class InvalidScroll extends InvalidPlan {}
 class InvalidEffect extends InvalidPlan {
   constructor(message) {
     super(
@@ -527,7 +528,7 @@ function validate(steps) {
         throw new UnsupportedCommand("Unsupported shortcut", shortcutHint);
     }
     if (a === "scroll" && (!Number.isInteger(s.dy) || Math.abs(s.dy) > 3000))
-      throw new InvalidPlan(
+      throw new InvalidScroll(
         "Invalid scroll amount",
         "Give dy as a whole number from -3000 to 3000.",
       );
@@ -610,6 +611,7 @@ module.exports = {
   InvalidPlan,
   InvalidPosition,
   InvalidStepCount,
+  InvalidScroll,
   InvalidEffect,
   UnsupportedCommand,
   InvalidCloseup,

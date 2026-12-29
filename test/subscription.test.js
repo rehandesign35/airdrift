@@ -1469,3 +1469,19 @@ test("ChatGPT pauses after 20 rounds instead of calling it a failure", async () 
   }
   assert.equal(events.filter(Array.isArray).length, 20);
 });
+
+test("a bad scroll can be corrected once before any batch input or new capture", async () => {
+  const { bot, events } = client();
+  await bot.ask("Scroll down");
+  const bad = { action: "scroll", dy: 4000, effect: "none" };
+  const fixed = { ...bad, dy: 600 };
+  await bot.receive(desktopCall(1, fixed, bad));
+  assert.deepEqual(events, ["frame"]);
+  assert.match(bot.server.messages.at(-1).result.contentItems[0].text, /whole number/);
+  await bot.receive(desktopCall(2, fixed));
+  assert.deepEqual(events, ["frame", [fixed], "frame"]);
+  await bot.receive(desktopCall(3, bad));
+  await assert.rejects(bot.receive(desktopCall(4, bad)), /Invalid scroll/);
+  assert.deepEqual(events, ["frame", [fixed], "frame"]);
+  bot.close();
+});

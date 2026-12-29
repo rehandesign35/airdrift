@@ -576,6 +576,9 @@ function typeInstead(e) {
 }
 // A click on the words or the wave leaves the keyboard with the field.
 $("command").onmousedown = (e) => {
+  // Windows may route the pointer here before it transfers the keyboard.
+  if (e.isTrusted && mode === "working" && !e.target.closest("button"))
+    sky.send("next", "takeover");
   if (!panel.classList.contains("unseen") || e.target.closest("button")) return;
   e.preventDefault();
   input.focus();

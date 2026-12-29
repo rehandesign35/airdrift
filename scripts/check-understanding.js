@@ -48,12 +48,12 @@ const codes = {
 const editing = { a: "selectAll", z: "undo" };
 
 // The same steps the desktop driver gets, sent to the hidden page instead.
-async function perform(web, step, at) {
+async function perform(web, step, at, { width, height }) {
   const send = (method, params) => web.debugger.sendCommand(method, params);
   const { action, text } = step;
   const point = {
-    x: Math.round(((step.x ?? at.x) * width) / 1000),
-    y: Math.round(((step.y ?? at.y) * height) / 1000),
+    x: Math.min(width - 1, Math.round(((step.x ?? at.x) * width) / 1000)),
+    y: Math.min(height - 1, Math.round(((step.y ?? at.y) * height) / 1000)),
   };
   const mouse = (type, more) =>
     send("Input.dispatchMouseEvent", { type, ...point, ...more });
@@ -125,6 +125,11 @@ async function attempt(win, task) {
     const { data } = await web.debugger.sendCommand("Page.captureScreenshot");
     return nativeImage.createFromBuffer(Buffer.from(data, "base64"));
   };
+  // Windows can constrain the hidden window to the available work area.
+  // Use the actual viewport for observation, zoom and input alike.
+  const { width, height } = await evaluate(
+    '({ width: innerWidth, height: innerHeight })',
+  );
   const at = { x: 500, y: 500 };
   const run = { steps: [], marks: [], batches: 0 };
   let epoch = 0;
@@ -173,7 +178,7 @@ async function attempt(win, task) {
             w: ((step.w ?? 0) * width) / 1000,
             h: ((step.h ?? 0) * height) / 1000,
           });
-        await perform(web, step, at);
+        await perform(web, step, at, { width, height });
       }
       return note;
     },
@@ -261,6 +266,8 @@ async function main() {
       win.webContents.debugger.attach("1.3");
       for (const task of queue) {
         const result = await attempt(win, task);
+        if (/rate.?limit|usage limit|quota|\b429\b/i.test(result.error ?? ""))
+          throw Error("Cloud limit reached. Discard this incomplete run.");
         results.push(result);
         console.log(JSON.stringify(result));
       }

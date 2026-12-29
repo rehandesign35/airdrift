@@ -16,6 +16,7 @@ const {
   navigation,
   LocalCommands,
   InvalidPosition,
+  InvalidScroll,
   InvalidEffect,
   InvalidCloseup,
   UnsupportedCommand,
@@ -190,7 +191,7 @@ class Server {
     Object.assign(env, proxyVariables(env));
     this.child = spawn(
       program,
-      [...args, "app-server", "--stdio", ...settings],
+      [...args, "app-server", ...settings],
       {
         env,
         cwd: tmpdir(),
@@ -279,7 +280,7 @@ class Server {
   // Someone who is signing in needs a new sign-in if the old one was lost. A
   // request may still try it: they can have signed in with their own Codex.
   async account(signingIn) {
-    await this.open();
+    if (!this.opened) await this.open();
     const res = await this.request("account/read", {
       refreshToken: false,
     }).catch((error) => {
@@ -316,11 +317,13 @@ async function inspect() {
 
 // Remember only the last inline screenshot sent in this turn. A remote URL
 // could return different pixels on every request.
-function frameHash(url) {
+function frameHash(url, validated) {
+  // View already checked the inline image when close-ups are enabled.
   if (
-    typeof url !== "string" ||
-    !/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(url) ||
-    (url.length - url.indexOf(",") - 1) % 4
+    !validated &&
+    (typeof url !== "string" ||
+      !/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(url) ||
+      (url.length - url.indexOf(",") - 1) % 4)
   )
     return;
   return createHash("sha256").update(url).digest("hex");
@@ -332,7 +335,8 @@ function correction(steps, error, { view }) {
   if (Array.isArray(steps) && steps.some(usesReference)) return;
   if (Array.isArray(steps) && steps.length > maxSteps)
     return `Send at most ${maxSteps} actions including waits, then inspect the screen before continuing.`;
-  if (!view.region && error instanceof InvalidPosition) return error.hint;
+  if (!view.region && (error instanceof InvalidPosition || error instanceof InvalidScroll))
+    return error.hint;
   if (error instanceof InvalidEffect || error instanceof InvalidCloseup)
     return error.hint;
   if (error instanceof UnsupportedCommand)
@@ -396,12 +400,17 @@ class Subscription {
     this.ready.catch((e) => this.fail(e.message));
   }
   async start() {
-    if (!(await this.server.account())) throw Error(signInNeeded);
     const cwd = tmpdir();
-    const [{ data }, mcp_servers] = await Promise.all([
+    // Read independent startup metadata together once the server is ready.
+    // Do not create a thread or capture a screen until sign-in is confirmed.
+    await this.server.open?.();
+    const account = this.server.account();
+    const [signedIn, { data }, mcp_servers] = await Promise.all([
+      account,
       this.server.request("model/list"),
       this.ownServersOff(cwd),
     ]);
+    if (!signedIn) throw Error(signInNeeded);
     const models = require("./providers").codexModels(data);
     const model = this.model
       ? models.find((m) => m.id === this.model)
@@ -558,7 +567,7 @@ class Subscription {
       reply: "",
       rounds: 0,
       view,
-      lastFrame: frameHash(url),
+      lastFrame: frameHash(url, this.zoom),
       frameChanged: false,
     };
   }
@@ -636,7 +645,7 @@ class Subscription {
       const shot = await active.view.read(() => this.current === active, box);
       if (this.current !== active) return;
       const { image: imageUrl, hint, prompt } = shot;
-      const hash = frameHash(imageUrl);
+      const hash = frameHash(imageUrl, this.zoom);
       // Changing between a close-up and a full view always needs a picture,
       // even if every pixel is the same color.
       const unchanged = !prompt && hash && hash === active.lastFrame;

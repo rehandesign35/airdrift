@@ -6,7 +6,7 @@ A Windows desktop assistant for voice and typed instructions. Ask it to point ou
 
 ## Windows x64
 
-[Download Airdrift 0.10.0 portable](https://github.com/rehandesign35/airdrift/releases/download/v0.10.0/Airdrift-0.10.0-win-x64-Portable.exe). Run the unsigned executable and choose an AI connection. The portable build includes the speech model and local inference engines. A local vision model requires a separate download during setup.
+[Download Airdrift 0.11.0 portable](https://github.com/rehandesign35/airdrift/releases/download/v0.11.0/Airdrift-0.11.0-win-x64-Portable.exe). Run the unsigned executable and choose an AI connection. The portable build includes the speech model and local inference engines. A local vision model requires a separate download during setup.
 
 ## Quick commands
 
