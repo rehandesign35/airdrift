@@ -11,7 +11,7 @@
 **[Sauke manhajar](#download)** · [Sayayya da murya · 33 s](https://saadkamal.github.io/opensky/#demo) · [Fara amfani](#quick-start) · [Kwatanta Opensky da OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Sayayya da murya · 33 s"></a>
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="https://saadkamal.github.io/opensky/demo/opensky.gif" width="640" alt="Sayayya da murya · 33 s"></a>
 </p>
 
 **“Za ka iya nuna mini ra’ayoyin masu saye?”** Opensky ya lura cewa ra’ayi ɗaya tak da ke shafin kyamarar ruwan hoda ya shafi farar kyamara.
@@ -77,11 +77,11 @@ Danna **Stop** a sanda ko tire don yanke watsa kafin ka rubuta umarni. Idan gaje
 
 A bidiyon Opensky ya samo kyamarar Instax Mini 13 mai ruwan hoda a JB Hi-Fi, ya buɗe sharhi, ya saka ta cikin kwando bisa umarni. Gwajin Linux da GPT-6.3 Astra a **Fast** ya ɗauki daƙiƙa 73. An rage tazara kuma an ƙara murya da kiɗa.
 
-[![Sayayya da murya · 33 s](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![Sayayya da murya · 33 s](https://saadkamal.github.io/opensky/demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
 
 [**Sayayya da murya · 33 s**](https://saadkamal.github.io/opensky/#demo) · [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
 
-[![3:40 · 2048 → LibreOffice → Excalidraw → sabon bangon tebur](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
+[![3:40 · 2048 → LibreOffice → Excalidraw → sabon bangon tebur](https://saadkamal.github.io/opensky/demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
 
 [**3:40 · 2048 → LibreOffice → Excalidraw → sabon bangon tebur**](https://saadkamal.github.io/opensky/#stargazing)
 

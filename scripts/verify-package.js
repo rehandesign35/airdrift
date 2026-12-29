@@ -1,5 +1,11 @@
 // Cross-packaging needs the destination's optional Koffi dependency too.
-const { existsSync, openSync, readSync, closeSync } = require("node:fs");
+const {
+  existsSync,
+  openSync,
+  readSync,
+  closeSync,
+  readFileSync,
+} = require("node:fs");
 const { join } = require("node:path");
 const { verifySources, verifyReleaseIdentity } = require("./verify-sources");
 const { verifyPrograms, verifyMachine } = require("./verify-programs");
@@ -135,6 +141,12 @@ function verifyResources(root, electronPlatformName, cpu, projectDir) {
         const header = Buffer.alloc(4096);
         const size = readSync(fd, header);
         verifyMachine(header.subarray(0, size), machine);
+        // Catch stale vendor builds, including the ARM variant we cannot run on x64.
+        if (
+          file.startsWith(join(root, "whisper") + require("node:path").sep) &&
+          !readFileSync(file).includes("Time offsets are disabled")
+        )
+          throw Error("Rebuild the speech server with the time offset guard.");
       } catch (error) {
         throw Error(file + " - " + error.message);
       } finally {

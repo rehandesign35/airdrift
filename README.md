@@ -4,6 +4,24 @@ A Windows desktop assistant for voice and typed instructions. Ask it to point ou
 
 ![Airdrift welcome screen](preview.png)
 
+## 1.0.0 local release candidate
+
+The local packages are separate from the last published release. The Windows portable is unsigned. Check the supplied SHA-256 file against a trusted copy before running. Extract the complete device kit for USB or wireless control. See [Android and Wi-Fi setup](mobile/README.md) and [security](SECURITY.md).
+
+### First session
+
+Run the Windows EXE, choose typed input or allow the microphone, and select your AI provider. To restrict screenshots, enable One window only before starting. Leave review enabled for sensitive actions. Press Escape to stop. Cloud models can receive visible screen content, audio or prompts. Review the provider and price before sharing.
+
+- In Your AI → More models, search OpenRouter by name or ID. Filter by price. Screen control needs vision and tools. A paid selection needs approval. With an environment key or a connection saved before price tracking, explicitly select the model in Settings to enable inference. If rate limited, wait before retrying. For missing credits or unavailable models, select another model explicitly.
+- Open a private window with `open browser https://example.org/`. Try `browser new tab https://example.org/`, `browser tabs`, `browser tab 1`, `browser back`, `browser forward` and `browser close tab`. Each tab has its own temporary session and stays on its origin. Closing a tab discards its session.
+- For visible labeled fields use `browser fill type City = Paris ; select Country = France`. Review each field. On interruption, inspect the page and continue from the first unconfirmed field. Form submissions are separate actions. Embedded frames, downloads and cross-origin redirects are blocked.
+- Try `switch applications`, `previous app`, `file info` or `copy file`. File commands use native pickers. Copy requires confirmation, refuses overwrites and compares both files.
+- Type `schedule in 5 minutes: remind me to stretch` or `schedule daily at 09:00: run my morning workflow`. Manage schedules in Settings → More → Tasks. Leave Airdrift in the tray. Missed runs coalesce. Failed or interrupted tasks pause for review. Scheduled desktop input requires approval. Keep secrets out of task descriptions.
+
+### Troubleshooting
+
+If a site cannot load, check the final HTTPS origin. If a field is ambiguous, give its section with `browser in Shipping > type City = London`. On a renderer crash, active input stops and the bar attempts one reload. Repeated crashes within a minute close the app. The user data folder can contain recovery.log with the last 30 renderer exits. Never share an entire profile. Check Settings → More → Updates for public releases. Portable updates require manual installation.
+
 ## Windows x64
 
 [Download the public 0.12.0 portable release](https://github.com/rehandesign35/airdrift/releases/download/v0.12.0/Airdrift-0.12.0-win-x64-Portable.exe). Run the unsigned executable and choose an AI connection. The portable build includes the speech model and local inference engines. A local vision model requires a separate download during setup.
@@ -41,7 +59,7 @@ Type or say a single request while the target window is active. These examples a
 
 ## Run from source
 
-1. Install Node.js 24 with npm and extract the [source archive](https://github.com/rehandesign35/airdrift/archive/refs/heads/main.zip).
+1. Install Node.js 24 with npm and extract the matching source ZIP.
 2. Open the extracted folder and double-click **Airdrift.cmd**. The first run downloads dependencies and builds the Windows helper.
 3. Choose an AI connection in setup. Review screen sharing and microphone settings before starting a task.
 

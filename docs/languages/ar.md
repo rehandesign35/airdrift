@@ -11,7 +11,7 @@
 **[التنزيل](#download)** · [التسوّق بالصوت · ٣٣ ثانية](https://saadkamal.github.io/opensky/#demo) · [الإعداد الأول](#quick-start) · [مقارنة بين Opensky وOpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="التسوّق بالصوت · ٣٣ ثانية"></a>
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="https://saadkamal.github.io/opensky/demo/opensky.gif" width="640" alt="التسوّق بالصوت · ٣٣ ثانية"></a>
 </p>
 
 **«هل يمكنك عرض آراء المشترين؟»** وجد Opensky مراجعة واحدة في صفحة الكاميرا الوردية ولاحظ أنها تخصّ النسخة البيضاء.
@@ -77,11 +77,11 @@
 
 في العرض، وجد Opensky كاميرا Instax Mini 13 وردية في متجر JB Hi-Fi وفتح المراجعات وأضافها إلى السلة عند الطلب. استغرقت التجربة في Linux مع GPT-6.3 Astra ووضع **Fast** نحو 73 ثانية. اختُصرت فترات الانتظار وأُضيف تعليق صوتي وموسيقى.
 
-[![التسوّق بالصوت · 33 s](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![التسوّق بالصوت · 33 s](https://saadkamal.github.io/opensky/demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
 
 [**التسوّق بالصوت · 33 s**](https://saadkamal.github.io/opensky/#demo) · [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
 
-[![3:40 · 2048 → LibreOffice → Excalidraw → خلفية جديدة لسطح المكتب](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
+[![3:40 · 2048 → LibreOffice → Excalidraw → خلفية جديدة لسطح المكتب](https://saadkamal.github.io/opensky/demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
 
 [**3:40 · 2048 → LibreOffice → Excalidraw → خلفية جديدة لسطح المكتب**](https://saadkamal.github.io/opensky/#stargazing)
 

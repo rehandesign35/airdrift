@@ -11,7 +11,7 @@
 **[Pakua](#download)** · [Nunua kwa sauti · 33 s](https://saadkamal.github.io/opensky/#demo) · [Anza kutumia Opensky](#quick-start) · [Ulinganisho wa Opensky na OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Nunua kwa sauti · 33 s"></a>
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="https://saadkamal.github.io/opensky/demo/opensky.gif" width="640" alt="Nunua kwa sauti · 33 s"></a>
 </p>
 
 **“Unaweza kunionyesha maoni ya wanunuzi?”** Opensky inatambua kuwa maoni pekee kwenye ukurasa wa kamera ya waridi yanahusu kamera nyeupe.
@@ -77,11 +77,11 @@ Kabla ya kuandika amri za ndani, bonyeza **Stop** kwenye upau au trei ili kukati
 
 Katika onyesho, Opensky ilipata Instax Mini 13 ya waridi kwenye JB Hi-Fi, ikafungua maoni ya wanunuzi, kisha ikaongeza kamera kwenye kikapu ilipoombwa. Jaribio la Linux kwa GPT-6.3 Astra katika hali ya **Fast** lilichukua sekunde 73. Vipindi vya kusubiri vilipunguzwa na masimulizi pamoja na muziki vikaongezwa.
 
-[![Nunua kwa sauti · 33 s](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![Nunua kwa sauti · 33 s](https://saadkamal.github.io/opensky/demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
 
 [**Nunua kwa sauti · 33 s**](https://saadkamal.github.io/opensky/#demo) · [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
 
-[![3:40 · 2048 → LibreOffice → Excalidraw → mandharinyuma mapya ya eneo-kazi](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
+[![3:40 · 2048 → LibreOffice → Excalidraw → mandharinyuma mapya ya eneo-kazi](https://saadkamal.github.io/opensky/demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
 
 [**3:40 · 2048 → LibreOffice → Excalidraw → mandharinyuma mapya ya eneo-kazi**](https://saadkamal.github.io/opensky/#stargazing)
 

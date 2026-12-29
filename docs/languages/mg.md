@@ -11,7 +11,7 @@
 **[Fampidinana](#download)** · [Miantsena amin’ny feo · 33 s](https://saadkamal.github.io/opensky/#demo) · [Fanombohana](#quick-start) · [Fampitahana an’i Opensky sy OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Miantsena amin’ny feo · 33 s"></a>
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="https://saadkamal.github.io/opensky/demo/opensky.gif" width="640" alt="Miantsena amin’ny feo · 33 s"></a>
 </p>
 
 **“Azonao aseho ahy ve ny hevitry ny mpividy?”** Hitan’ny Opensky fa momba ilay fakantsary fotsy ny hany hevitra ao amin’ny pejin’ilay fakantsary mavokely.
@@ -77,11 +77,11 @@ Tsindrio **Stop** eo amin’ny bara na faritry ny fampandrenesana hampitsahatra 
 
 Tao amin’ny lahatsary, nahita Instax Mini 13 mavokely tao amin’ny JB Hi-Fi i Opensky, nanokatra hevitra avy amin’ny mpividy, ary nampiditra azy tao anaty harona rehefa nangatahina. Naharitra 73 segondra ny fitsapana Linux tamin’ny GPT-6.3 Astra sy **Fast**. Nofohezina ny fiandrasana ary nampiana feo sy mozika.
 
-[![Miantsena amin’ny feo · 33 s](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![Miantsena amin’ny feo · 33 s](https://saadkamal.github.io/opensky/demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
 
 [**Miantsena amin’ny feo · 33 s**](https://saadkamal.github.io/opensky/#demo) · [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
 
-[![3:40 · 2048 → LibreOffice → Excalidraw → sary afara vaovao](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
+[![3:40 · 2048 → LibreOffice → Excalidraw → sary afara vaovao](https://saadkamal.github.io/opensky/demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
 
 [**3:40 · 2048 → LibreOffice → Excalidraw → sary afara vaovao**](https://saadkamal.github.io/opensky/#stargazing)
 

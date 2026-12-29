@@ -11,7 +11,7 @@
 **[ডাউনলোড](#download)** · [কথা বলে কেনাকাটা · ৩৩ সেকেন্ড](https://saadkamal.github.io/opensky/#demo) · [দ্রুত শুরু](#quick-start) · [Opensky ও OpenAI Skydive-এর তুলনা](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="কথা বলে কেনাকাটা · ৩৩ সেকেন্ড"></a>
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="https://saadkamal.github.io/opensky/demo/opensky.gif" width="640" alt="কথা বলে কেনাকাটা · ৩৩ সেকেন্ড"></a>
 </p>
 
 **“রিভিউগুলো দেখাতে পারবে?”** গোলাপি ক্যামেরার পাতায় একটিই রিভিউ। Opensky খেয়াল করে সেটি সাদা মডেলের।
@@ -40,9 +40,9 @@ Mac ও Windows-এর ডাউনলোডে ডিজিটাল স্ব�
 
 আমি JB Hi-Fi-তে গোলাপি Instax Mini 13 খুঁজতে, রিভিউ খুলতে ও ক্যামেরা কার্টে রাখতে বলেছিলাম। কেনার আগেই কাজটি থামানো হয়। সাবটাইটেলসহ ভিডিও 33 সেকেন্ড। Linux-এ ChatGPT ও GPT-6.3 Astra **Fast** দিয়ে কাজটি করতে 73 সেকেন্ড লেগেছিল। ভিডিওতে অপেক্ষার অংশ ছোট করে কৃত্রিম কণ্ঠ ও সংগীত যোগ করেছি। [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
 
-[![কথা বলে কেনাকাটা](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![কথা বলে কেনাকাটা](https://saadkamal.github.io/opensky/demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
 
-[![ডেস্কটপ ডেমো · ৩ মিনিট ৪০ সেকেন্ড · 2048 → LibreOffice → Excalidraw → ওয়ালপেপার](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
+[![ডেস্কটপ ডেমো · ৩ মিনিট ৪০ সেকেন্ড · 2048 → LibreOffice → Excalidraw → ওয়ালপেপার](https://saadkamal.github.io/opensky/demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
 
 [ডেস্কটপ ডেমো · ৩ মিনিট ৪০ সেকেন্ড · 2048 → LibreOffice → Excalidraw → ওয়ালপেপার](https://saadkamal.github.io/opensky/#stargazing)
 

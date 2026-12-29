@@ -11,7 +11,7 @@
 **[Buufadhaa](#download)** · [Sagaleedhaan bituu · 33 s](https://saadkamal.github.io/opensky/#demo) · [Jalqaba itti fayyadamaa](#quick-start) · [Walbira qabuu Opensky fi OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Sagaleedhaan bituu · 33 s"></a>
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="https://saadkamal.github.io/opensky/demo/opensky.gif" width="640" alt="Sagaleedhaan bituu · 33 s"></a>
 </p>
 
 **“Yaada bitattootaa na argisiisuu dandeessaa?”** Opensky yaadni tokkichi fuula kaameraa bifa diimaa adiitti makamee irratti argamu waa’ee kaameraa adii akka ta’e agarsiisa.
@@ -77,11 +77,11 @@ Qoodinsa dhaabuuf barruu ykn bakka mallattoolee sirnaa keessaa **Stop** tuqaa. F
 
 Agarsiisa keessatti Opensky Instax Mini 13 halluu roosii JB Hi-Fi irraa argate, yaada bittootaa bane, gaafatamnaan gara saanduqa bittaatti dabale. Yaaliin Linux irratti GPT-6.3 Astra fi **Fast** waliin sekondii 73 fudhate. Yeroon eegumsaa gabaabbate, ibsi sagalee fi muuziqaan itti dabalaman.
 
-[![Sagaleedhaan bituu · 33 s](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![Sagaleedhaan bituu · 33 s](https://saadkamal.github.io/opensky/demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
 
 [**Sagaleedhaan bituu · 33 s**](https://saadkamal.github.io/opensky/#demo) · [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
 
-[![3:40 · 2048 → LibreOffice → Excalidraw → fakkii duubbee deeskitooppii haaraa](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
+[![3:40 · 2048 → LibreOffice → Excalidraw → fakkii duubbee deeskitooppii haaraa](https://saadkamal.github.io/opensky/demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
 
 [**3:40 · 2048 → LibreOffice → Excalidraw → fakkii duubbee deeskitooppii haaraa**](https://saadkamal.github.io/opensky/#stargazing)
 

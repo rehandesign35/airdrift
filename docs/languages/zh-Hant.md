@@ -11,7 +11,7 @@
 **[下載](#download)** · [用語音購物 · 33 秒](https://saadkamal.github.io/opensky/#demo) · [快速入門](#quick-start) · [Opensky 與 OpenAI Skydive 比較](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="用語音購物 · 33 秒"></a>
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="https://saadkamal.github.io/opensky/demo/opensky.gif" width="640" alt="用語音購物 · 33 秒"></a>
 </p>
 
 **「可以幫我打開商品評價嗎？」** Opensky 找到粉紅色相機頁面上唯一一則評價，並提醒你，這則評價寫的是白色款。
@@ -44,9 +44,9 @@ Mac 與 Windows 下載檔均已簽署，Apple 也已對 Mac 應用程式及磁�
 
 示範中，我請 Opensky 在 JB Hi-Fi 尋找粉紅色 Instax Mini 13 相機、開啟評論，再把相機加入購物車，並在結帳前停下來。字幕版長 33 秒。以 Linux、ChatGPT 與 GPT-6.3 Astra **Fast** 模式執行時共花了 73 秒，我剪去等待時間並加入合成旁白與音樂。[MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
 
-[![用語音購物](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![用語音購物](https://saadkamal.github.io/opensky/demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
 
-[![桌面示範 · 3 分 40 秒 · 2048 → LibreOffice → Excalidraw → 桌布](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
+[![桌面示範 · 3 分 40 秒 · 2048 → LibreOffice → Excalidraw → 桌布](https://saadkamal.github.io/opensky/demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
 
 [桌面示範 · 3 分 40 秒 · 2048 → LibreOffice → Excalidraw → 桌布](https://saadkamal.github.io/opensky/#stargazing)
 

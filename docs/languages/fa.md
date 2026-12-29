@@ -11,7 +11,7 @@
 **[دانلود](#download)** · [خرید با صدا · ۳۳ ثانیه](https://saadkamal.github.io/opensky/#demo) · [راه‌اندازی اولیه](#quick-start) · [مقایسهٔ Opensky و OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="خرید با صدا · ۳۳ ثانیه"></a>
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="https://saadkamal.github.io/opensky/demo/opensky.gif" width="640" alt="خرید با صدا · ۳۳ ثانیه"></a>
 </p>
 
 **«می‌توانی نظرهای خریداران را نشانم بدهی؟»** Opensky تنها نظر صفحهٔ دوربین صورتی را پیدا می‌کند و متوجه می‌شود که دربارهٔ مدل سفید است.
@@ -77,11 +77,11 @@
 
 در دمو، Opensky دوربین صورتی Instax Mini 13 را در JB Hi-Fi پیدا کرد، نظرها را باز کرد و به درخواست کاربر آن را به سبد افزود. آزمون لینوکس با GPT-6.3 Astra و حالت **Fast** ۷۳ ثانیه طول کشید. مکث‌ها کوتاه شده‌اند و گفتار و موسیقی افزوده شده است.
 
-[![خرید با صدا · 33 s](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![خرید با صدا · 33 s](https://saadkamal.github.io/opensky/demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
 
 [**خرید با صدا · 33 s**](https://saadkamal.github.io/opensky/#demo) · [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
 
-[![3:40 · 2048 → LibreOffice → Excalidraw → پس‌زمینهٔ تازهٔ دسکتاپ](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
+[![3:40 · 2048 → LibreOffice → Excalidraw → پس‌زمینهٔ تازهٔ دسکتاپ](https://saadkamal.github.io/opensky/demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
 
 [**3:40 · 2048 → LibreOffice → Excalidraw → پس‌زمینهٔ تازهٔ دسکتاپ**](https://saadkamal.github.io/opensky/#stargazing)
 

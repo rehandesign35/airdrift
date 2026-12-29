@@ -140,6 +140,15 @@ Object.assign(require("../app/connections"), {
     if (keys.refuse) throw Error(keys.refuse);
   },
 });
+const routerFixture = [
+  { id: "test/free", name: "Test Free", free: true, sees: true, tools: true },
+  { id: "test/paid", name: "Test Paid", free: false, sees: true, tools: true },
+  { id: "test/text", name: "Text only", free: true, sees: false, tools: true },
+];
+Object.assign(require("../app/openrouter"), {
+  catalog: async () => routerFixture,
+  validateKey: async (key) => { keys.seen.push(["openrouter", "", key]); if (keys.refuse) throw Error(keys.refuse); },
+});
 const start = performance.now();
 // Keep local performance samples out of the public CI log.
 const logTiming = (...args) => {
@@ -612,6 +621,50 @@ app
     await run(row("Forget") + ".click()");
     await check('!' + row("Forget"));
     console.log("Memory settings add, edit and forget passed");
+    await open("tasks");
+    await run('$("settings").querySelector("input").value = "schedule every 2 hours: remind me to stretch"');
+    await run(row("Save task") + ".click()");
+    await check('$("settings").textContent.includes("scheduled")');
+    await run(row("Pause / cancel") + ".click()");
+    await check('$("settings").textContent.includes("paused")');
+    await run(row("Resume") + ".click()");
+    await check('$("settings").textContent.includes("scheduled")');
+    await run(row("Edit") + ".click()");
+    await run('$("settings").querySelector("input").value = "schedule in 20 minutes: remind me to rest"');
+    await run(row("Save task") + ".click()");
+    await check('$("settings").textContent.includes("remind me to rest")');
+    await run(row("Delete") + ".click()");
+    await check('!' + row("Delete"));
+    console.log("Task settings create, edit, pause, resume and delete passed");
+    {
+      const dialog = require("electron").dialog;
+      const originalDialog = dialog.showMessageBox;
+      const originalModel = (await prefs()).model;
+      let approvals = 0;
+      try {
+        dialog.showMessageBox = async () => { approvals++; return { response: 0 }; };
+        await run('sky.invoke("connect", {connection:"openrouter", model:"test/free"}).then(applyPrefs)');
+        assert.equal(saved().routerFree, true);
+        assert.equal(await run('sky.invoke("connect", {connection:"openrouter", model:"test/paid"})'), null);
+        assert.equal(saved().models.openrouter, "test/free");
+        dialog.showMessageBox = async () => { approvals++; return { response: 1 }; };
+        await run('sky.invoke("connect", {connection:"openrouter", model:"test/paid"}).then(applyPrefs)');
+        assert.equal(saved().routerFree, false);
+        assert.equal(approvals, 2);
+        await assert.rejects(run('sky.invoke("connect", {connection:"openrouter", model:"test/text"})'), /vision/);
+        await assert.rejects(run('sky.invoke("connect", {connection:"openrouter", model:"missing"})'), /unavailable/);
+        await open("models");
+        await check('$("settings").textContent.includes("(Free)") && $("settings").textContent.includes("(Paid)")');
+        await run(row("Free") + ".click()");
+        await check('!$("settings").textContent.includes("(Paid)")');
+        await run(row("Paid") + ".click()");
+        await check('!$("settings").textContent.includes("(Free)")');
+        routerFixture.push({ id: originalModel, name: originalModel, free: false, sees: true, tools: true });
+        await run(`sky.invoke("connect", {connection:"openrouter", model:${JSON.stringify(originalModel)}}).then(applyPrefs)`);
+      } finally { dialog.showMessageBox = originalDialog; }
+    }
+    console.log("OpenRouter selection, paid approval, filters and vision rejection passed");
+
     await open("instructions");
     await run(
       '$("settings").querySelector("textarea").value = "half a thought"; window.dispatchEvent(new Event("blur"))',
@@ -2011,6 +2064,15 @@ app
       await run("closeSettings()");
     }
     console.log("Korean and Chinese bar and settings passed");
+    if (process.env.AIRDRIFT_TEST_RECOVERY === "1") {
+      const reloaded = new Promise(resolve => bar.webContents.once("did-finish-load", resolve));
+      bar.webContents.forcefullyCrashRenderer();
+      await reloaded;
+      await check('!!document.getElementById("settings")');
+      const record=fs.readFileSync(require("node:path").join(dir,"recovery.log"),"utf8");
+      assert.match(record,/bar renderer exit -?\d+/);
+      console.log("Renderer recovery and minimal log passed");
+    }
     // Quit is in the menu. Only an entry the menu offers can do something.
     const { Presence, entries } = require("../app/presence");
     assert.equal(

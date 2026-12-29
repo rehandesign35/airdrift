@@ -11,7 +11,7 @@
 **[Преузимање и инсталација](#download)** · [Демонстрација · 33 s](https://saadkamal.github.io/opensky/#demo) · [Прво покретање](#quick-start) · [Поређење апликација Opensky и OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Демонстрација · 33 s"></a>
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="https://saadkamal.github.io/opensky/demo/opensky.gif" width="640" alt="Демонстрација · 33 s"></a>
 </p>
 
 **„Можеш ли да ми покажеш рецензије?“** Opensky примећује да се једина рецензија на страници ружичастог фотоапарата односи на бели модел.
@@ -38,11 +38,11 @@
 
 ## Демонстрација
 
-[![Opensky купује гласним путем на Линуксу](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![Opensky купује гласним путем на Линуксу](https://saadkamal.github.io/opensky/demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
 
 На демонстрацији Opensky проналази розе Instax Mini 13 у продавници JB Hi-Fi, отвара рецензију и на захтев додаје фотоапарат у корпу. Снимак је настао на Linux-у користећи ChatGPT и GPT-6.3 Astra у режиму Fast. Извршавање је трајало 73 секунде. У снимку од 33 секунде скраћене су паузе и додати су синтетички глас и музика. [Погледај са титловима](https://saadkamal.github.io/opensky/#demo) · [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
 
-[![Друга демонстрација · 3:40 · 2048 → LibreOffice → Excalidraw → позадина](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
+[![Друга демонстрација · 3:40 · 2048 → LibreOffice → Excalidraw → позадина](https://saadkamal.github.io/opensky/demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
 
 [Друга демонстрација · 3:40 · 2048 → LibreOffice → Excalidraw → позадина](https://saadkamal.github.io/opensky/#stargazing)
 

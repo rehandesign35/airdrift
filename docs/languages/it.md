@@ -11,7 +11,7 @@
 **[Download e installazione](#download)** · [Dimostrazione · 33 s](https://saadkamal.github.io/opensky/#demo) · [Primo avvio](#quick-start) · [Opensky e OpenAI Skydive a confronto](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Dimostrazione · 33 s"></a>
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="https://saadkamal.github.io/opensky/demo/opensky.gif" width="640" alt="Dimostrazione · 33 s"></a>
 </p>
 
 **«Mi mostri le recensioni?»** Opensky trova una sola recensione nella pagina della fotocamera rosa e segnala che riguarda il modello bianco.
@@ -38,11 +38,11 @@ I file per macOS e Windows sono firmati digitalmente. Apple ha autenticato l’a
 
 ## Dimostrazione
 
-[![Opensky shopping per voce su Linux](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![Opensky shopping per voce su Linux](https://saadkamal.github.io/opensky/demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
 
 Nella dimostrazione, Opensky trova una Instax Mini 13 rosa su JB Hi-Fi, apre una recensione e aggiunge la macchina fotografica al carrello quando gli viene chiesto. La registrazione è stata fatta su Linux con ChatGPT e GPT-6.3 Astra in modalità Fast. L’esecuzione è durata 73 secondi. Nel video di 33 secondi sono state tagliate le pause e aggiunti una voce sintetica e un accompagnamento musicale. [Guarda con i sottotitoli](https://saadkamal.github.io/opensky/#demo) · [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
 
-[![Seconda dimostrazione · 3:40 · 2048 → LibreOffice → Excalidraw → sfondo](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
+[![Seconda dimostrazione · 3:40 · 2048 → LibreOffice → Excalidraw → sfondo](https://saadkamal.github.io/opensky/demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
 
 [Seconda dimostrazione · 3:40 · 2048 → LibreOffice → Excalidraw → sfondo](https://saadkamal.github.io/opensky/#stargazing)
 

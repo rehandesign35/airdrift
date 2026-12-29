@@ -11,7 +11,7 @@
 **[Descărcare și instalare](#download)** · [Demonstrație · 33 s](https://saadkamal.github.io/opensky/#demo) · [Prima pornire](#quick-start) · [Comparație între Opensky și OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Demonstrație · 33 s"></a>
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="https://saadkamal.github.io/opensky/demo/opensky.gif" width="640" alt="Demonstrație · 33 s"></a>
 </p>
 
 **„Îmi poți arăta recenziile?”** Opensky găsește o singură recenzie pe pagina aparatului foto roz și observă că se referă la modelul alb.
@@ -38,11 +38,11 @@ Fișierele pentru macOS și Windows sunt semnate digital. Apple a verificat apli
 
 ## Demonstrație
 
-[![Opensky cumpără prin voce pe Linux](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![Opensky cumpără prin voce pe Linux](https://saadkamal.github.io/opensky/demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
 
 În demonstrație, Opensky găsește un aparat foto Instax Mini 13 roz la JB Hi-Fi, deschide o recenzie și adaugă aparatul în coș când i se cere. Înregistrarea a fost realizată pe Linux cu ChatGPT și GPT-6.3 Astra în modul Fast. Rularea a durat 73 de secunde. În clipul de 33 de secunde au fost tăiate pauzele și au fost adăugate o voce sintetică și muzică. [Vizionează cu subtitrări](https://saadkamal.github.io/opensky/#demo) · [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
 
-[![A doua demonstrație · 3:40 · 2048 → LibreOffice → Excalidraw → fundalul desktopului](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
+[![A doua demonstrație · 3:40 · 2048 → LibreOffice → Excalidraw → fundalul desktopului](https://saadkamal.github.io/opensky/demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
 
 [A doua demonstrație · 3:40 · 2048 → LibreOffice → Excalidraw → fundalul desktopului](https://saadkamal.github.io/opensky/#stargazing)
 

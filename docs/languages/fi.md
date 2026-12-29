@@ -11,7 +11,7 @@
 **[Lataus ja asennus](#download)** · [Esittely · 33 s](https://saadkamal.github.io/opensky/#demo) · [Ensimmäinen käynnistys](#quick-start) · [Openskyn ja OpenAI Skydiven vertailu](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Esittely · 33 s"></a>
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="https://saadkamal.github.io/opensky/demo/opensky.gif" width="640" alt="Esittely · 33 s"></a>
 </p>
 
 **”Voitko näyttää arvostelut?”** Opensky löytää vaaleanpunaisen kameran sivulta yhden arvostelun ja huomaa, että se koskee valkoista mallia.
@@ -38,11 +38,11 @@ macOS- ja Windows-lataukset on allekirjoitettu. Apple on vahvistanut Mac-sovellu
 
 ## Esittely
 
-[![Opensky ostaa äänen kautta Linuxissa](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![Opensky ostaa äänen kautta Linuxissa](https://saadkamal.github.io/opensky/demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
 
 Esittelyssä Opensky löytää JB Hi-Fi -kaupasta vaaleanpunaisen Instax Mini 13 -kameran, avaa arvostelun ja lisää kameran pyydettäessä ostoskoriin. Tallenne tehtiin Linuxissa ChatGPT:llä ja GPT-6.3 Astran Fast-tilalla. Suoritus kesti 73 sekuntia. 33 sekunnin videosta on poistettu taukoja ja siihen on lisätty synteettinen kertojaääni ja musiikkia. [Katso tekstitettynä](https://saadkamal.github.io/opensky/#demo) · [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
 
-[![Toinen esittely · 3:40 · 2048 → LibreOffice → Excalidraw → taustakuva](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
+[![Toinen esittely · 3:40 · 2048 → LibreOffice → Excalidraw → taustakuva](https://saadkamal.github.io/opensky/demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
 
 [Toinen esittely · 3:40 · 2048 → LibreOffice → Excalidraw → taustakuva](https://saadkamal.github.io/opensky/#stargazing)
 

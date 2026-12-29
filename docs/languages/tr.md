@@ -11,7 +11,7 @@
 **[İndirme](#download)** · [Sesle alışveriş · 33 s](https://saadkamal.github.io/opensky/#demo) · [İlk kurulum](#quick-start) · [Opensky ve OpenAI Skydive karşılaştırması](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Sesle alışveriş · 33 s"></a>
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="https://saadkamal.github.io/opensky/demo/opensky.gif" width="640" alt="Sesle alışveriş · 33 s"></a>
 </p>
 
 **“Yorumları gösterebilir misin?”** Opensky, pembe fotoğraf makinesinin sayfasındaki tek yorumun beyaz modelle ilgili olduğunu fark ediyor.
@@ -77,11 +77,11 @@ Yerel komutları yazmadan önce etkin akışı kapatmak için çubuktan veya sis
 
 Videoda Opensky, JB Hi‑Fi’de pembe bir Instax Mini 13 buluyor, incelemeleri açıyor ve istek üzerine kamerayı sepete ekliyor. Linux’ta GPT-6.3 Astra ve **Fast** modu ile gerçek işlem 73 saniye sürdü. Videodan beklemeler çıkarıldı, seslendirme ve müzik eklendi.
 
-[![Sesle alışveriş · 33 s](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![Sesle alışveriş · 33 s](https://saadkamal.github.io/opensky/demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
 
 [**Sesle alışveriş · 33 s**](https://saadkamal.github.io/opensky/#demo) · [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
 
-[![3:40 · 2048 → LibreOffice → Excalidraw → yeni bir masaüstü duvar kâğıdı](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
+[![3:40 · 2048 → LibreOffice → Excalidraw → yeni bir masaüstü duvar kâğıdı](https://saadkamal.github.io/opensky/demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
 
 [**3:40 · 2048 → LibreOffice → Excalidraw → yeni bir masaüstü duvar kâğıdı**](https://saadkamal.github.io/opensky/#stargazing)
 

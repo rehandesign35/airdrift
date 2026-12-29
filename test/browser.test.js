@@ -299,3 +299,50 @@ test("an invalid request, missing reviewer or stale foreground never reaches Chr
   assert.equal(reviews, 0);
   tab.close();
 });
+
+test("isolated tabs switch, close and verify history destinations",async()=>{
+ const {tab,wc,windows}=harness();
+ await tab.open("https://example.org/");
+ const a=windows().active;
+ a.hide=()=>{a.visible=false;};
+ await tab.open("https://example.org/",{additional:true});
+ const b=windows().active;
+ b.hide=()=>{b.visible=false;};
+ assert.equal(a.visible,false);
+ tab.select(0);
+ assert.equal(a.visible,true);
+ assert.equal(b.visible,false);
+ let index=1;
+ wc.navigationHistory={getActiveIndex:()=>index,getEntryAtIndex:i=>({url:i===0?"https://example.org/":"https://other.org/"}),goToIndex:i=>index=i};
+ await tab.navigate("back");
+ await assert.rejects(tab.navigate("forward"),{code:"refused"});
+ tab.closeTab();
+ assert.equal(tab.list().length,1);
+ tab.close();
+ assert.equal(b.isDestroyed(),true);
+});
+test("local form plans reject an invalid field before dispatch",()=>{
+ const {browserCommand}=require("../app/browser-commands");
+ assert.deepEqual(browserCommand("browser fill type City = London ; select Country = UK").steps.map(x=>x.text),["London","UK"]);
+ for(const entry of ["click Buy","type Password = private","fill type City = X"])
+ assert.equal(browserCommand("browser fill type City = London ; "+entry).action,"invalid");
+});
+test("file picker copy verifies bytes and refuses overwrite or denied approval",async t=>{
+ const fs=require("node:fs/promises"),path=require("node:path");
+ const {manageFile}=require("../app/file-actions");
+ const dir=await fs.mkdtemp(path.join(require("node:os").tmpdir(),"air-file-"));
+ t.after(()=>fs.rm(dir,{recursive:true,force:true}));
+ const source=path.join(dir,"sample"),dest=path.join(dir,"folder");
+ await fs.mkdir(dest);
+ await fs.writeFile(source,"original");
+ let response=0;
+ const dialog={showOpenDialog:async({properties})=>({filePaths:[properties[0]==="openFile"?source:dest]}),showMessageBox:async()=>({response})};
+ const copy=()=>manageFile("copy file",dialog,new AbortController().signal);
+ assert.equal(await copy(),"Cancelled");
+ assert.deepEqual(await fs.readdir(dest),[]);
+ response=1;
+ assert.match(await copy(),/Verified copy/);
+ await fs.writeFile(source,"replacement");
+ await assert.rejects(copy(),{code:"EEXIST"});
+ assert.equal(await fs.readFile(path.join(dest,"sample"),"utf8"),"original");
+});

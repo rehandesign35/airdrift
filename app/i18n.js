@@ -1,4 +1,22 @@
 const korean = {
+  "Unlock the system key store first.": "먼저 시스템 키 저장소의 잠금을 해제하세요.",
+  "This model is unavailable. Choose another model in Settings.": "설정에서 다른 모델을 선택하세요.",
+  "Choose a model with vision and tool support for screen understanding.": "이미지와 도구를 지원하는 모델을 선택하세요.",
+  "OpenRouter model list is empty.": "OpenRouter 모델 목록이 비어 있습니다.",
+  "OpenRouter key not accepted.": "OpenRouter 키가 거부되었습니다.",
+  "Invalid OpenRouter model list.": "OpenRouter 모델 목록이 잘못되었습니다.",
+  "Use a time from 00:00 to 23:59.": "00:00부터 23:59까지 입력하세요.",
+  "Use in 5 minutes, every 2 hours, daily at 09:00, tomorrow at 14:30, or at 2027-01-01T09:00. Minimum interval: 1 minute.": "in 5 minutes 또는 daily at 09:00 형식을 사용하세요. 최소 간격은 1분입니다.",
+  "Use schedule every 2 hours: remind me to take a break.": "예시 schedule every 2 hours: remind me to take a break.",
+  "Schedule a reminder, desktop request, or run my named workflow. Tasks cannot create other tasks or change memory.": "알림, 데스크톱 작업 또는 워크플로를 예약하세요. 작업 생성과 메모리 변경은 제외됩니다.",
+  "System encryption is unavailable.": "시스템 암호화를 사용할 수 없습니다.",
+  "Pause the task before editing.": "편집하려면 먼저 작업을 일시 정지하세요.",
+  "Maximum 100 tasks.": "작업은 최대 100개입니다.",
+  "Task not found.": "작업을 찾을 수 없습니다.",
+  "Unknown task operation.": "알 수 없는 작업입니다.",
+  "Wait for cancellation to finish.": "취소가 끝날 때까지 기다리세요.",
+  "No compatible vision models available.": "호환되는 비전 모델이 없습니다.",
+
   "Paused · Open the app in Wayland mode to type.":
     "일시 정지 · 입력하려면 앱을 Wayland 모드로 여세요.",
   "Airdrift checks one picture of your screen on this computer, then discards it.":
@@ -1125,6 +1143,24 @@ const korean = {
 };
 
 const simplifiedChinese = {
+  "Unlock the system key store first.": "请先解锁系统密钥库。",
+  "This model is unavailable. Choose another model in Settings.": "模型不可用，请在设置中选择其他模型。",
+  "Choose a model with vision and tool support for screen understanding.": "请选择支持视觉和工具的模型。",
+  "OpenRouter model list is empty.": "OpenRouter 模型列表为空。",
+  "OpenRouter key not accepted.": "OpenRouter 拒绝了密钥。",
+  "Invalid OpenRouter model list.": "OpenRouter 模型列表无效。",
+  "Use a time from 00:00 to 23:59.": "请输入 00:00 到 23:59 的时间。",
+  "Use in 5 minutes, every 2 hours, daily at 09:00, tomorrow at 14:30, or at 2027-01-01T09:00. Minimum interval: 1 minute.": "请用 in 5 minutes 或 daily at 09:00，最短间隔为一分钟。",
+  "Use schedule every 2 hours: remind me to take a break.": "示例 schedule every 2 hours: remind me to take a break.",
+  "Schedule a reminder, desktop request, or run my named workflow. Tasks cannot create other tasks or change memory.": "可安排提醒、桌面操作或工作流，不能创建其他任务或更改记忆。",
+  "System encryption is unavailable.": "系统加密不可用。",
+  "Pause the task before editing.": "请先暂停任务再编辑。",
+  "Maximum 100 tasks.": "最多 100 个任务。",
+  "Task not found.": "找不到任务。",
+  "Unknown task operation.": "未知任务操作。",
+  "Wait for cancellation to finish.": "请等取消完成。",
+  "No compatible vision models available.": "没有兼容的视觉模型。",
+
   "Paused · Open the app in Wayland mode to type.":
     "已暂停 · 请以 Wayland 模式打开应用以便输入。",
   "Airdrift checks one picture of your screen on this computer, then discards it.":
@@ -2202,6 +2238,24 @@ const simplifiedChinese = {
 };
 
 const traditionalChinese = {
+  "Unlock the system key store first.": "請先解鎖系統金鑰庫。",
+  "This model is unavailable. Choose another model in Settings.": "模型無法使用，請在設定中選擇其他模型。",
+  "Choose a model with vision and tool support for screen understanding.": "請選擇支援視覺和工具的模型。",
+  "OpenRouter model list is empty.": "OpenRouter 模型清單為空。",
+  "OpenRouter key not accepted.": "OpenRouter 拒絕了金鑰。",
+  "Invalid OpenRouter model list.": "OpenRouter 模型清單無效。",
+  "Use a time from 00:00 to 23:59.": "請輸入 00:00 到 23:59 的時間。",
+  "Use in 5 minutes, every 2 hours, daily at 09:00, tomorrow at 14:30, or at 2027-01-01T09:00. Minimum interval: 1 minute.": "請用 in 5 minutes 或 daily at 09:00，最短間隔為一分鐘。",
+  "Use schedule every 2 hours: remind me to take a break.": "範例 schedule every 2 hours: remind me to take a break.",
+  "Schedule a reminder, desktop request, or run my named workflow. Tasks cannot create other tasks or change memory.": "可安排提醒、桌面操作或工作流程，不能建立其他任務或變更記憶。",
+  "System encryption is unavailable.": "系統加密無法使用。",
+  "Pause the task before editing.": "請先暫停任務再編輯。",
+  "Maximum 100 tasks.": "最多 100 個任務。",
+  "Task not found.": "找不到任務。",
+  "Unknown task operation.": "未知任務操作。",
+  "Wait for cancellation to finish.": "請等取消完成。",
+  "No compatible vision models available.": "沒有相容的視覺模型。",
+
   "Paused · Open the app in Wayland mode to type.":
     "已暫停 · 請以 Wayland 模式開啟應用程式以便輸入。",
   "Airdrift checks one picture of your screen on this computer, then discards it.":

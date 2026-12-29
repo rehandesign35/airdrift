@@ -65,11 +65,11 @@ test("Linux writes an XDG autostart entry for the AppImage and removes it", () =
   const text = fs.readFileSync(desktop(xdg), "utf8");
   assert.match(text, /^\[Desktop Entry\]\n/);
   assert.match(text, /^Type=Application$/m);
-  assert.match(text, /^Name=Opensky$/m);
+  assert.match(text, /^Name=Airdrift$/m);
   assert.match(text, new RegExp(`^Exec="${appimage}" ${LOGIN_FLAG}$`, "m"));
   assert.match(text, /^Terminal=false$/m);
   assert.match(text, /^X-GNOME-Autostart-enabled=true$/m);
-  assert.match(text, /^X-Opensky-Managed=true$/m);
+  assert.match(text, /^X-Airdrift-Managed=true$/m);
   login.set(false);
   assert.equal(login.enabled(), false);
   assert.equal(fs.existsSync(desktop(xdg)), false);
@@ -134,7 +134,7 @@ test("Linux leaves an entry that's off, changed or someone else's alone", (t) =>
     .replace(/0\.9\.11/, "0.9.10");
   for (const text of [
     own.replace("enabled=true", "enabled=false"),
-    own.replace("X-Opensky-Managed=true\n", ""),
+    own.replace("X-Airdrift-Managed=true\n", ""),
     own.replace("Exec=", "Exec=env LANG=C "),
     own.replace(LOGIN_FLAG, LOGIN_FLAG + " --verbose"),
     own.replace(/^Exec=.*\n/m, ""),

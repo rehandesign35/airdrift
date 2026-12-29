@@ -25,6 +25,7 @@ contextBridge.exposeInMainWorld("sky", {
         "settings",
         "set",
         "connect",
+        "routerCatalog",
         "account",
         "connector",
         "onDevice",

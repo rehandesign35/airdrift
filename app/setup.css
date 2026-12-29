@@ -86,7 +86,7 @@
 #rail i {
   width: 24px;
   height: 3px;
-  border-radius: 3px;
+  border-radius: var(--radius-detail);
   background: var(--color-line);
 }
 #rail .done { background: var(--color-primary); }
@@ -664,8 +664,8 @@ h1 {
 .intro #rail { display: none; }
 
 .intro .sample {
-  box-shadow: 0 12px 36px #100c0a88, inset 0 0 0 1px #ffcfaa66;
-  background: #242220;
+  box-shadow: 0 12px 36px var(--color-intro-shadow), inset 0 0 0 1px var(--color-intro-edge);
+  background: var(--color-intro-panel);
 }
 .intro .copy {
   inset: 333px 40px auto;
@@ -682,7 +682,7 @@ h1 {
 .intro #next::after { content: " →"; margin-left: 18px; }
 
 .intro #scrim {
-  background: linear-gradient(transparent 39%, #201f1f 58%);
+  background: linear-gradient(transparent 39%, var(--color-intro-scrim) 58%);
 }
 #win.intro:not(.win)::before { left: 60px; }
 
@@ -722,7 +722,7 @@ h1 {
   content: "";
   width: 8px;
   height: 8px;
-  border-radius: 8px;
+  border-radius: var(--radius-dot);
   background: var(--color-text-3);
   transition: width var(--motion-quick);
 }

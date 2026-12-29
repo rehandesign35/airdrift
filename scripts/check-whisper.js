@@ -154,6 +154,26 @@ async function main() {
       const root = new URL("/", url);
       for (const name of ["health", "inference", "load"])
         assert.equal((await fetch(new URL(name, root))).status, 404);
+      // Airdrift only processes whole clips. Check with a benign zero offset.
+      const form = new FormData();
+      form.append("file", new Blob([data], { type: "audio/wav" }), "clip.wav");
+      form.append("offset_t", "0");
+      const rejected = await fetch(url + "/inference", {
+        method: "POST",
+        body: form,
+        signal: AbortSignal.timeout(15000),
+      });
+      assert.equal(rejected.status, 400);
+      // The server normalizes every 400 response in its global error handler.
+      assert.equal(await rejected.text(), "Invalid request");
+      form.delete("offset_t");
+      const accepted = await fetch(url + "/inference", {
+        method: "POST",
+        body: form,
+        signal: AbortSignal.timeout(90000),
+      });
+      assert.equal(accepted.status, 200);
+      await accepted.arrayBuffer();
       start = performance.now();
       const text = await transcribe(clip, fetch, signal, "en");
       const elapsed = Math.round(performance.now() - start);

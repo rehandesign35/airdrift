@@ -11,7 +11,7 @@
 **[Λήψη και εγκατάσταση](#download)** · [Επίδειξη · 33 s](https://saadkamal.github.io/opensky/#demo) · [Πρώτη εκκίνηση](#quick-start) · [Σύγκριση Opensky και OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Επίδειξη · 33 s"></a>
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="https://saadkamal.github.io/opensky/demo/opensky.gif" width="640" alt="Επίδειξη · 33 s"></a>
 </p>
 
 **«Μπορείς να μου δείξεις τις κριτικές;»** Το Opensky εντοπίζει τη μοναδική κριτική στη σελίδα της ροζ φωτογραφικής μηχανής και επισημαίνει ότι αφορά το λευκό μοντέλο.
@@ -38,11 +38,11 @@
 
 ## Επίδειξη
 
-[![Opensky ψώνια με φωνή στο Linux](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![Opensky ψώνια με φωνή στο Linux](https://saadkamal.github.io/opensky/demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
 
 Στην επίδειξη το Opensky βρίσκει μια ροζ Instax Mini 13 στο JB Hi-Fi, ανοίγει μια κριτική και προσθέτει την κάμερα στο καλάθι όταν του ζητηθεί. Η εγγραφή έγινε σε Linux με ChatGPT και GPT-6.3 Astra σε λειτουργία Fast. Η εκτέλεση κράτησε 73 δευτερόλεπτα. Το βίντεο των 33 δευτερολέπτων περικόπτει τις παύσεις και περιλαμβάνει συνθετική αφήγηση και μουσική. [Δείτε με υπότιτλους](https://saadkamal.github.io/opensky/#demo) · [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
 
-[![Δεύτερη επίδειξη · 3:40 · 2048 → LibreOffice → Excalidraw → ταπετσαρία](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
+[![Δεύτερη επίδειξη · 3:40 · 2048 → LibreOffice → Excalidraw → ταπετσαρία](https://saadkamal.github.io/opensky/demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
 
 [Δεύτερη επίδειξη · 3:40 · 2048 → LibreOffice → Excalidraw → ταπετσαρία](https://saadkamal.github.io/opensky/#stargazing)
 

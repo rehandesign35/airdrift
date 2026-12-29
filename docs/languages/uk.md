@@ -11,7 +11,7 @@
 **[Завантаження й установлення](#download)** · [Демонстрація · 33 с](https://saadkamal.github.io/opensky/#demo) · [Перший запуск](#quick-start) · [Порівняння Opensky та OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Демонстрація · 33 с"></a>
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="https://saadkamal.github.io/opensky/demo/opensky.gif" width="640" alt="Демонстрація · 33 с"></a>
 </p>
 
 **«Покажеш відгуки?»** Opensky знаходить єдиний відгук на сторінці рожевого фотоапарата й помічає, що він стосується білої моделі.
@@ -38,11 +38,11 @@
 
 ## Демонстрація
 
-[![Opensky покупки голосом на Linux](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![Opensky покупки голосом на Linux](https://saadkamal.github.io/opensky/demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
 
 У демонстрації Opensky знаходить рожевий Instax Mini 13 у магазині JB Hi-Fi, відкриває відгук і на прохання додає камеру до кошика. Відео записано в Linux із ChatGPT та GPT-6.3 Astra в режимі Fast. Виконання тривало 73 секунди. У 33-секундному ролику паузи вирізано й додано синтезований голос і музику. [Дивитися із субтитрами](https://saadkamal.github.io/opensky/#demo) · [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
 
-[![Друге демо · 3:40 · 2048 → LibreOffice → Excalidraw → шпалери](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
+[![Друге демо · 3:40 · 2048 → LibreOffice → Excalidraw → шпалери](https://saadkamal.github.io/opensky/demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
 
 [Друге демо · 3:40 · 2048 → LibreOffice → Excalidraw → шпалери](https://saadkamal.github.io/opensky/#stargazing)
 

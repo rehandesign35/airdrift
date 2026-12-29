@@ -145,10 +145,12 @@ module.exports = async function checkSetup({
   assert.equal(await run("prefs.configured"), false);
   keys.refuse = "";
   await next();
+  await sees('view.textContent.includes("(Free)") && !$("next").disabled');
+  await next();
   await sees('step !== "key"');
   assert.deepEqual(
     keys.seen.map(([id]) => id),
-    ["openrouter", "openrouter"],
+    ["openrouter", "openrouter", "openrouter"],
   );
   assert.equal(await run("prefs.provider"), "openrouter");
   assert(

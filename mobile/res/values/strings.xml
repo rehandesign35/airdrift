@@ -1,0 +1,3 @@
+<resources>
+    <string name="explanation">Shows a floating control for back, home, recent apps, notifications and scrolling. Each tap triggers one action. Review screen reads visible labels on request. Review and redact them before sharing with your AI provider. Turn it off here at any time.</string>
+</resources>

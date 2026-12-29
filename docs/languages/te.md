@@ -11,7 +11,7 @@
 **[డౌన్‌లోడ్](#download)** · [మాట్లాడి కొనుగోలు · 33 s](https://saadkamal.github.io/opensky/#demo) · [త్వరగా ప్రారంభించండి](#quick-start) · [Opensky, OpenAI Skydive మధ్య పోలిక](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="మాట్లాడి కొనుగోలు · 33 s"></a>
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="https://saadkamal.github.io/opensky/demo/opensky.gif" width="640" alt="మాట్లాడి కొనుగోలు · 33 s"></a>
 </p>
 
 **“రివ్యూలు చూపించగలవా?”** గులాబీ రంగు కెమెరా పేజీలో ఉన్న ఒకే ఒక్క రివ్యూ తెలుపు రంగు మోడల్‌దని Opensky గుర్తిస్తుంది.
@@ -40,9 +40,9 @@ Mac, Windows డౌన్‌లోడ్‌లకు డిజిటల్ స�
 
 JB Hi-Fiలో గులాబీ Instax Mini 13 కెమెరా వెతికి, సమీక్షలు తెరిచి, కార్ట్‌లో పెట్టమని అడిగాను. కొనుగోలు ముందు పని ఆగింది. క్యాప్షన్లతో డెమో 33 సెకన్లు. Linuxలో ChatGPT, GPT-6.3 Astra **Fast**తో అసలు పని 73 సెకన్లు పట్టింది. వీడియోలో నిరీక్షణ కుదించి, కృత్రిమ వ్యాఖ్యానం, సంగీతం జోడించాను. [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
 
-[![మాట్లాడి కొనుగోలు](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![మాట్లాడి కొనుగోలు](https://saadkamal.github.io/opensky/demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
 
-[![డెస్క్‌టాప్ డెమో · 3 నిమిషాల 40 సెకన్లు · 2048 → LibreOffice → Excalidraw → వాల్‌పేపర్](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
+[![డెస్క్‌టాప్ డెమో · 3 నిమిషాల 40 సెకన్లు · 2048 → LibreOffice → Excalidraw → వాల్‌పేపర్](https://saadkamal.github.io/opensky/demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
 
 [డెస్క్‌టాప్ డెమో · 3 నిమిషాల 40 సెకన్లు · 2048 → LibreOffice → Excalidraw → వాల్‌పేపర్](https://saadkamal.github.io/opensky/#stargazing)
 

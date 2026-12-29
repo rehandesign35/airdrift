@@ -11,7 +11,7 @@
 **[Descargar](#install)** · [De compras por voz · 33 s](https://saadkamal.github.io/opensky/#demo) · [Primeros pasos](#start) · [Opensky frente a OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="De compras por voz · 33 s"></a>
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="https://saadkamal.github.io/opensky/demo/opensky.gif" width="640" alt="De compras por voz · 33 s"></a>
 </p>
 
 **«¿Me enseñas las reseñas?»** Opensky encuentra una sola reseña en la página de la cámara rosa y avisa de que corresponde al modelo blanco.
@@ -40,11 +40,11 @@ Busca actualizaciones en la bandeja o en **Settings → More → Updates**. Open
 
 En la demostración, Opensky encuentra una Instax Mini 13 rosa en JB Hi-Fi, abre una reseña y añade la cámara al carrito cuando se lo piden. La grabación se hizo en Linux con ChatGPT y GPT-6.3 Astra en modo Fast. La ejecución duró 73 segundos. En el vídeo de 33 segundos se recortaron las pausas y se añadieron una voz generada y música.
 
-[![Ver con subtítulos](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![Ver con subtítulos](https://saadkamal.github.io/opensky/demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
 
 [**Ver con subtítulos · 33 s**](https://saadkamal.github.io/opensky/#demo) · [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
 
-[![2048 → LibreOffice → Excalidraw → ESA/Webb · 3:40](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
+[![2048 → LibreOffice → Excalidraw → ESA/Webb · 3:40](https://saadkamal.github.io/opensky/demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
 
 [**2048 → LibreOffice → Excalidraw → ESA/Webb · 3:40**](https://saadkamal.github.io/opensky/#stargazing)
 

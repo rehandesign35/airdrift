@@ -343,12 +343,33 @@ const pages = {
       placeholder: tr("Search models"),
       "aria-label": tr("Search models"),
     });
+    let filter = "all";
+    const filters =
+      prefs.provider === "openrouter"
+        ? segments(
+            "Price",
+            [
+              ["all", "All"],
+              ["free", "Free"],
+              ["paid", "Paid"],
+            ],
+            filter,
+            (value) => {
+              filter = value;
+              find.oninput?.();
+            },
+          )
+        : null;
     sky.invoke("models").then(
       (models) => {
         find.oninput = () => {
           const query = find.value.trim().toLowerCase();
           const shown = models
-            .filter((m) => m.id.toLowerCase().includes(query))
+            .filter(
+              (m) =>
+                (m.id + " " + (m.name || "")).toLowerCase().includes(query) &&
+                (filter === "all" || (filter === "free" ? m.free : !m.free)),
+            )
             .slice(0, 60);
           list.replaceChildren(
             shown.length
@@ -356,8 +377,18 @@ const pages = {
                   tr("Model"),
                   shown.map((m) => ({
                     value: m.id,
-                    title: modelName(m.id),
-                    detail: modelName(m.id) === m.id ? "" : m.id,
+                    title: m.name
+                      ? m.name + (m.free ? " (Free)" : " (Paid)")
+                      : modelName(m.id),
+                    detail:
+                      prefs.provider === "openrouter"
+                        ? (m.sees ? "Vision" : "No vision") +
+                          (m.tools ? " · Tools" : " · No tools") +
+                          " · " +
+                          m.id
+                        : modelName(m.id) === m.id
+                          ? ""
+                          : m.id,
                   })),
                   prefs.model,
                   attempt(async (id) => {
@@ -365,7 +396,7 @@ const pages = {
                   }),
                 )
               : tip(
-                  prefs.provider === "custom"
+                  ["custom","openrouter"].includes(prefs.provider)
                     ? tr("Nothing found. Try another name.")
                     : tr("Nothing found. Only models that can see are listed."),
                 ),
@@ -375,7 +406,7 @@ const pages = {
       },
       (error) => list.replaceChildren(tip(tr(reason(error)), "warn")),
     );
-    return [find, list];
+    return [find, filters, list];
   },
   switch() {
     const setup = (step) => () => sky.invoke("openSetup", step).catch(fail);
@@ -581,7 +612,12 @@ const pages = {
   },
   more() {
     return [
-      section("memory", tr("Memory"), tr("Saved preferences, corrections, apps and workflows")),
+      section("tasks", "Tasks", "Schedules and execution history"),
+      section(
+        "memory",
+        tr("Memory"),
+        tr("Saved preferences, corrections, apps and workflows"),
+      ),
       section(
         "commands",
         tr("What you can say"),
@@ -689,6 +725,95 @@ const pages = {
       tip(tr("These happen right away, without your AI.")),
     ];
   },
+  tasks() {
+    const list = h("div");
+    const input = h("input.field", {
+      "aria-label": "Schedule",
+      placeholder: "schedule daily at 09:00: remind me to stretch",
+    });
+    let editing;
+    const draw = (data) => {
+      list.replaceChildren();
+      if (data.error) list.append(tip(data.error));
+      for (const task of data.tasks) {
+        const action = (verb) =>
+          quietly(async () => draw(await sky.invoke("tasks", verb, task.id)));
+        list.append(
+          h(
+            "div",
+            null,
+            h("p", null, task.command),
+            tip(
+              task.timing +
+                " · " +
+                task.status +
+                " · " +
+                new Date(task.at).toLocaleString(),
+            ),
+            btn("sec sm", "Edit", () => {
+              editing = task.id;
+              input.value = "schedule " + task.timing + ": " + task.command;
+              input.focus();
+            }),
+            btn(
+              "sec sm",
+              task.status === "scheduled" || task.status === "running"
+                ? "Pause / cancel"
+                : "Resume",
+              action(
+                task.status === "scheduled" || task.status === "running"
+                  ? "pause"
+                  : "resume",
+              ),
+            ),
+            btn("sec sm", "Delete", action("delete")),
+          ),
+        );
+      }
+      list.append(h("h3", null, "Execution history"));
+      for (const item of data.history)
+        list.append(
+          tip(
+            new Date(item.time).toLocaleString() +
+              " · " +
+              item.status +
+              " · " +
+              item.command,
+          ),
+        );
+    };
+    sky
+      .invoke("tasks")
+      .then(draw)
+      .catch(() => list.append(tip("Could not load tasks.")));
+    return [
+      tip(
+        "Runs while Airdrift is open, including in the tray. Missed schedules run once; failed or interrupted tasks pause. Desktop actions require approval. Keep secrets out of task descriptions.",
+      ),
+      input,
+      btn(
+        "pri",
+        "Save task",
+        quietly(async () => {
+          const data = await sky.invoke(
+            "tasks",
+            editing ? "edit" : "create",
+            editing,
+            input.value,
+          );
+          editing = undefined;
+          input.value = "";
+          draw(data);
+        }),
+      ),
+      btn(
+        "sec",
+        "Refresh",
+        quietly(async () => draw(await sky.invoke("tasks"))),
+      ),
+      list,
+    ];
+  },
   memory() {
     const list = h("div", null, tip(tr("Looking…")));
     const draw = ({ entries, share, error }) => {
@@ -707,21 +832,46 @@ const pages = {
         dir: "auto",
       });
       let editing;
-      const submit = btn("pri", tr("Add memory"), quietly(async () => {
-        const split = area.value.indexOf("=");
-        if (!editing && split < 1) throw Error("Enter a name and value separated by =.");
-        await save({
-          action: editing ? "update" : "add",
-          key: editing || area.value.slice(0, split).trim().toLowerCase().replace(/^my /, ""),
-          value: area.value.slice(editing ? 0 : split + 1).trim(),
-        });
-      }));
+      const submit = btn(
+        "pri",
+        tr("Add memory"),
+        quietly(async () => {
+          const split = area.value.indexOf("=");
+          if (!editing && split < 1)
+            throw Error("Enter a name and value separated by =.");
+          await save({
+            action: editing ? "update" : "add",
+            key:
+              editing ||
+              area.value
+                .slice(0, split)
+                .trim()
+                .toLowerCase()
+                .replace(/^my /, ""),
+            value: area.value.slice(editing ? 0 : split + 1).trim(),
+          });
+        }),
+      );
       const label = h(".lab", null, tr("Name = value"));
       list.replaceChildren(
-        tip(tr("Saved on this device. Type “remember browser is Edge” or “recall browser” in the bar. Never save secrets.")),
-        toggles(tr("Share relevant memories"), tr("Allow external AI services to receive up to two matches per request. Built-in AI uses matches locally."), share,
-          attempt(async (value) => { await sky.invoke("memory", { action: "share", value }); })),
-        label, area, two(submit),
+        tip(
+          tr(
+            "Saved on this device. Type “remember browser is Edge” or “recall browser” in the bar. Never save secrets.",
+          ),
+        ),
+        toggles(
+          tr("Share relevant memories"),
+          tr(
+            "Allow external AI services to receive up to two matches per request. Built-in AI uses matches locally.",
+          ),
+          share,
+          attempt(async (value) => {
+            await sky.invoke("memory", { action: "share", value });
+          }),
+        ),
+        label,
+        area,
+        two(submit),
         ...entries.flatMap(([key, value]) => [
           row(key, value),
           two(
@@ -732,7 +882,11 @@ const pages = {
               submit.textContent = tr("Save changes");
               area.focus();
             }),
-            btn("sec", tr("Forget"), quietly(() => save({ action: "forget", key }))),
+            btn(
+              "sec",
+              tr("Forget"),
+              quietly(() => save({ action: "forget", key })),
+            ),
           ),
         ]),
       );
@@ -804,6 +958,7 @@ const titles = {
   more: ["More", "main"],
   commands: ["What you can say", "more"],
   instructions: ["Instructions", "more"],
+  tasks: ["Tasks", "more"],
   memory: ["Memory", "more"],
   updates: ["Updates", "more"],
 };
@@ -1029,7 +1184,8 @@ function leaveSettings() {
   )
     return;
   const area = $("settings").querySelector("textarea");
-  if (area && area.value !== (page === "memory" ? "" : prefs.preferences)) return;
+  if (area && area.value !== (page === "memory" ? "" : prefs.preferences))
+    return;
   if (page === "access" && accessRows().some((r) => r.off)) return;
   closeSettings();
 }

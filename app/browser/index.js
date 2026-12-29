@@ -254,6 +254,37 @@ function looksSame(old, now) {
 
 function createBrowser(electron) {
   let current, pending;
+  const tabs = [];
+  function select(index) {
+    const tab = tabs[index];
+    if (pending || !tab || tab.win.isDestroyed()) fail("missing");
+    if (current !== tab) current?.win.hide();
+    current = tab;
+    tab.win.show();
+    if (!tab.win.isVisible() || !sameOrigin(tab.win.webContents.getURL(),tab.origin)) fail("changed");
+  }
+  function closeTab() {
+    if (!isOpen() || pending) fail("missing");
+    const old=current;
+    old.win.destroy();
+    if (!old.win.isDestroyed()) fail("unconfirmed");
+  }
+  async function navigate(direction, signal) {
+    if (!isOpen()) fail("missing");
+    const tab=current, wc=tab.win.webContents, history=wc.navigationHistory;
+    const index=history.getActiveIndex()+(direction==="back"?-1:1);
+    const url=history.getEntryAtIndex(index)?.url;
+    if (!sameOrigin(url,tab.origin)) fail("refused");
+    return operation(signal,()=> "unconfirmed",async (controller,wait)=>{
+      history.goToIndex(index);
+      for(let n=0;n<100;n++){
+        await wait(new Promise(resolve=>setTimeout(resolve,50)));
+        if (current!==tab) fail("changed");
+        if(!wc.isLoadingMainFrame() && history.getActiveIndex()===index && wc.getURL()===url) return true;
+      }
+      fail("unconfirmed");
+    });
+  }
   function isOpen() {
     return !!current && !current.win.isDestroyed();
   }
@@ -262,8 +293,8 @@ function createBrowser(electron) {
   }
   function close() {
     cancel();
-    if (isOpen()) current.win.destroy();
     current = undefined;
+    for(const tab of tabs.splice(0)) if(!tab.win.isDestroyed()) tab.win.destroy();
   }
 
   // `code` says what an error or a long wait means at that moment.
@@ -297,18 +328,23 @@ function createBrowser(electron) {
     }
   }
 
-  async function open(raw, { signal } = {}) {
+  async function open(raw, { signal, additional=false } = {}) {
     const url = browserURL(raw);
-    if (!url || isOpen()) fail("refused");
+    if (!url || tabs.length>=8 || (isOpen() && !additional)) fail("refused");
     const origin = new URL(url).origin;
     const loading = () => "load";
     return operation(signal, loading, async (controller, wait) => {
       const win = windowFor(electron || require("electron"), origin);
+      const previous=current;
       const tab = (current = { win, origin });
+      tabs.push(tab);
       win.once("closed", () => {
+        const i=tabs.indexOf(tab);
+        if(i>=0) tabs.splice(i,1);
         if (current === tab) {
-          current = undefined;
+          current = tabs.at(-1);
           cancel();
+          current?.win.show();
         }
       });
       try {
@@ -316,10 +352,14 @@ function createBrowser(electron) {
         controller.signal.throwIfAborted();
         if (current !== tab || !sameOrigin(win.webContents.getURL(), origin))
           fail("load");
+        if(previous && !previous.win.isDestroyed()) previous.win.hide();
         win.show();
         return true;
       } catch (error) {
-        if (current === tab) current = undefined;
+        if (current === tab) {
+          current=previous && !previous.win.isDestroyed()?previous:tabs.filter(t=>t!==tab).at(-1);
+          current?.win.show();
+        }
         if (!win.isDestroyed()) win.destroy();
         throw error;
       }
@@ -449,7 +489,7 @@ function createBrowser(electron) {
       }
     });
   }
-  return { open, perform, cancel, close, isOpen };
+  return { open, perform, cancel, close, isOpen, select, closeTab, navigate, list:()=>tabs.map((t,i)=>(t===current?"• ":"")+(i+1)+" "+t.origin) };
 }
 
 module.exports = { createBrowser, browserURL };

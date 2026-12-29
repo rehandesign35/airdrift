@@ -13,6 +13,8 @@ const {
   nativeImage,
   powerMonitor,
   shell,
+  Notification,
+  dialog,
 } = require("electron");
 // The request must survive failed session detection. Exit before registering
 // provider handlers or loading saved auto-listen preferences on any fallback.
@@ -78,7 +80,12 @@ const {
 } = require("./local-services");
 const { WhisperServer } = require("./whisper");
 const { Subscription, Server } = require("./codex");
-const { OpenRouter, OpenRouterText, catalog } = require("./openrouter");
+const {
+  OpenRouter,
+  OpenRouterText,
+  catalog,
+  validateKey: validateRouterKey,
+} = require("./openrouter");
 const { OpenAI, Google } = require("./openai");
 const { TrustedRouter, trustedRouterModels } = require("./trustedrouter");
 const {
@@ -256,6 +263,49 @@ function setupHandler(name, fn) {
 }
 const { Memory, memoryCommand } = require("./memory");
 let memory;
+const { Scheduler } = require("./scheduler");
+let scheduler,
+  scheduledResult,
+  sessionLocked = false;
+function scheduledEnd(error) {
+  const result = scheduledResult;
+  scheduledResult = null;
+  if (result) error ? result.reject(Error(error)) : result.resolve();
+}
+async function executeScheduled(command, signal) {
+  if (/^remind me(?: to)? /i.test(command)) {
+    new Notification({
+      title: "Airdrift reminder",
+      body: command.replace(/^remind me(?: to)? /i, ""),
+    }).show();
+    return;
+  }
+  stop();
+  command = memory?.workflow(command) ?? command;
+  if (managesWorkflows(command) || memoryCommand(command) || desktopCommand(command) || browserCommand(command) || windowOnly.active)
+    throw Error("Action cancelled");
+  await new Promise((resolve, reject) => {
+    const abort = () => {
+      scheduledEnd("Cancelled");
+      stop();
+    };
+    signal.addEventListener("abort", abort, { once: true });
+    scheduledResult = {
+      resolve: () => {
+        signal.removeEventListener("abort", abort);
+        resolve();
+      },
+      reject: (e) => {
+        signal.removeEventListener("abort", abort);
+        reject(e);
+      },
+    };
+    if (signal.aborted) return abort();
+    rememberRequest(command);
+    void run(command).catch(() => scheduledEnd("Task failed"));
+  });
+}
+
 const shortcuts = new LocalCommands();
 shortcuts.personalize = (input, step) => memory?.shortcut(input, step) ?? step;
 // Keep overlay bounds and input transparency under XWayland. Hyprland handles
@@ -710,7 +760,7 @@ const guard = new Guard({
   clicks: () => driver.clicks?.(),
   strokes: () => driver.strokes?.(),
   inFront: frontNow,
-  reviewMode,
+  reviewMode: () => scheduledResult ? "all" : reviewMode(),
   patchMatches,
   leftText,
   smallChange,
@@ -1168,6 +1218,40 @@ handle("connect", async (choice) => {
   const original = config;
   let next = prepare();
   const secret = readKey(connection, next, safeStorage, providerEnv);
+  if (connection === "openrouter") {
+    if (!secret) throw Error("Enter an OpenRouter API key.");
+    if (key || !same) await validateRouterKey(secret);
+    routerList = await catalog();
+    if (request !== connectionRequest) return null;
+    const selected = routerList.find((m) => m.id === model);
+    if (!selected)
+      throw Error(
+        "This model is unavailable. Choose another model in Settings.",
+      );
+    if (!selected.sees || !selected.tools)
+      throw Error(
+        "Choose a model with vision and tool support for screen understanding.",
+      );
+    if (!selected.free && (model !== config.models?.openrouter || !same || config.routerFree !== false)) {
+      const result = await dialog.showMessageBox({
+        type: "question",
+        title: "Paid OpenRouter model",
+        message: selected.name + " (Paid)",
+        detail:
+          "This model can use OpenRouter credits. Approve this selection?",
+        buttons: ["Cancel", "Use paid model"],
+        defaultId: 0,
+        cancelId: 0,
+      });
+      if (result.response !== 1) return null;
+    }
+    if (request !== connectionRequest) return null;
+    if (config !== original) next = prepare();
+  }
+  if (connection === "routerlive" && (!same || config.routerLiveApproved !== model)) {
+    const answer = await dialog.showMessageBox({type:"question",message:"Use paid OpenRouter Live?",detail:model,buttons:["Cancel","Use paid model"],defaultId:0,cancelId:0});
+    if (answer.response !== 1 || request !== connectionRequest || config !== original) return null;
+  }
   // Setup chooses from the signed-in catalog. A ChatGPT shortcut in
   // Settings can name a model this account doesn't offer.
   const checkModel = same && connection === "chatgpt";
@@ -1201,7 +1285,8 @@ handle("connect", async (choice) => {
         );
         if (models[0]?.id !== model || !models[0].sees)
           throw Error(tr("Can’t see pictures, so it can’t help on screen."));
-      } else await checkKey(connection, model, secret);
+      } else if (connection !== "openrouter")
+        await checkKey(connection, model, secret);
     } catch (error) {
       if (request !== connectionRequest) return null;
       throw error.text ? Error(tr(error.text, error.values)) : error;
@@ -1214,6 +1299,8 @@ handle("connect", async (choice) => {
   // bar opens. A “no” to listening stays a no.
   if (!same && next.autoListen) delete next.autoListen;
   // Speech stays here whenever Airdrift brings its own speech server.
+  if (connection === "openrouter") next.routerFree = routerList.find(m => m.id === model).free;
+  if (connection === "routerlive") next.routerLiveApproved = model;
   next.routerAudio =
     connection === "openrouter" &&
     !whisper &&
@@ -1263,6 +1350,13 @@ function readSavedServerKey(address) {
   return readKey("custom", next, safeStorage, providerEnv) || "";
 }
 let routerList;
+handle("routerCatalog", async (key) => {
+  if (!safeStorage.isEncryptionAvailable()) throw Error("Unlock the system key store first.");
+  if (typeof key !== "string" || !key.trim())
+    throw Error("Enter an OpenRouter API key.");
+  await validateRouterKey(key.trim());
+  return (routerList = await catalog());
+});
 // Everything the current service offers, for people who want another model.
 handle("models", async () => {
   const id = provider();
@@ -1283,7 +1377,9 @@ handle("models", async () => {
         )
       ).models.filter((m) => m.sees !== false && !m.busy),
   }[id];
-  return list ? (await list()).map((m) => ({ id: m.id })) : [];
+  return list
+    ? (await list()).map((m) => (id === "openrouter" ? m : { id: m.id }))
+    : [];
 });
 const openMicrophone = () =>
   shell.openExternal(
@@ -1978,6 +2074,7 @@ function cancel({ keepWarm = true } = {}) {
   if (!numbers.active) clearOverlay();
 }
 function stop(message = "") {
+  scheduledEnd(message || "Cancelled");
   const blocked = message && guard.blocked && guard.reason;
   windowOnly.clear();
   candidate = undefined;
@@ -2057,6 +2154,10 @@ function finish(message, kind = "done") {
   placed = undefined;
   busy = waiting = false;
   if (holding === "interrupted") holding = "clicked";
+  if (scheduledResult)
+    scheduledEnd(
+      ["done", "reply"].includes(kind) ? null : "Task needs attention",
+    );
   end(kind, message);
   ui("busy", false);
   if (!voice) {
@@ -3233,6 +3334,12 @@ async function execute(steps, localOnly, resolveStep, checkCapture, progress) {
 // The model ChatGPT picked when nobody chose one.
 let chosen = "";
 function configured() {
+  const mode = provider();
+  // A key alone authorizes catalog discovery, never an inferred paid model.
+  if (mode === "openrouter")
+    return !!config.models?.openrouter && typeof config.routerFree === "boolean";
+  if (mode === "routerlive")
+    return !!config.models?.routerlive && config.routerLiveApproved === config.models.routerlive;
   return Boolean(config.provider || availableKey(config, providerEnv));
 }
 // Whether the private AI needs long for a picture on this computer. It stays
@@ -3331,6 +3438,7 @@ function connect() {
     tr: trace,
     provider: mode,
     model: modelSettings(config, providerEnv)[mode],
+    freeOnly: mode === "openrouter" && config.routerFree === true,
     ...(mode === "custom" ? { baseUrl: config.customBaseUrl } : {}),
     ...(mode === "here"
       ? {
@@ -3541,6 +3649,10 @@ function connect() {
   return (live = client);
 }
 // Keep saved content out of the settings object sent to other windows.
+ipcMain.handle("tasks", (event, action, id, text) => {
+  if (!fromBar(event) || !scheduler) throw Error("Unknown window.");
+  return action ? scheduler.apply(action, id, text) : scheduler.snapshot();
+});
 ipcMain.handle("memory", (event, command) => {
   if (!fromBar(event) || !memory) throw Error("Unknown window.");
   if (!command) return memory.snapshot();
@@ -3857,9 +3969,15 @@ async function runBrowser(command) {
     if (command.action === "invalid")
       return finish(tr(browserMessage("refused")), "reply");
     if (command.action === "open") await browser.open(command.url, { signal });
+    else if(command.action==="new") await browser.open(command.url,{signal,additional:true});
+    else if(command.action==="tab") browser.select(command.index);
+    else if(command.action==="tabs") return finish(browser.list().join("\n") || tr(browserMessage("missing")),"reply");
+    else if(command.action==="close tab") browser.closeTab();
     else if (command.action === "close") browser.close();
-    else
-      await browser.perform(command, {
+    else if(["back","forward"].includes(command.action)) await browser.navigate(command.action,signal);
+    else for(const step of command.steps || [command]) {
+      if (!check()) return finish(tr(browserMessage("cancelled")),"note");
+      await browser.perform(step, {
         signal,
         check,
         approve: async (control) => {
@@ -3884,11 +4002,13 @@ async function runBrowser(command) {
           return accepted === true && !signal.aborted;
         },
       });
+      if (command.steps) command.completed=(command.completed||0)+1;
+    }
     if (token === epoch && !signal.aborted) finish(tr("Done"));
   } catch (error) {
     if (token !== epoch || signal.aborted) return;
     finish(
-      tr(browserMessage(error?.code)),
+      (command.steps ? (command.completed||0)+"/"+command.steps.length+" · " : "") + tr(browserMessage(error?.code)),
       error?.code === "cancelled" ? "note" : "reply",
     );
   }
@@ -4042,6 +4162,18 @@ ipcMain.on("command", (event, input, editor) => {
   if (!fromBar(event) || typeof input !== "string") return;
   if (!input.trim()) return;
   if (waylandOnly) return waylandCommand(event, input);
+  if (scheduledResult) {
+    scheduler.active?.controller.abort();
+  }
+  if (/^schedule\b/i.test(input)) {
+    try {
+      scheduler.apply("create", null, input);
+      end("reply", "Task scheduled. Manage it in Settings → More → Tasks.");
+    } catch (e) {
+      end("note", e.message);
+    }
+    return;
+  }
   const personal = memoryCommand(input);
   if (personal) {
     if (busy || voice || reviewing() || lesson || editor !== undefined)
@@ -4053,6 +4185,17 @@ ipcMain.on("command", (event, input, editor) => {
   if (!lesson && editor === undefined) input = memory?.workflow(input) ?? input;
   const handled = manageLearning(input, editor);
   if (handled) return handled;
+  if (/^(copy file|file info)$/i.test(input.trim())) {
+    if (busy || reviewing() || voice || windowOnly.active) return end("note",tr("Cancelled"));
+    stop();
+    const {signal}=guard;
+    busy=true;
+    watchEscape();
+    ui("busy",true);
+    return require("./file-actions").manageFile(input.trim().toLowerCase(),dialog,signal)
+      .then(message=>{if(!signal.aborted) finish(message,"reply");})
+      .catch(error=>{if(!signal.aborted) finish(error.code==="EEXIST"?"Destination exists. No overwrite.":"File operation unconfirmed. Check the destination.","note");});
+  }
   const task = desktopCommand(input);
   if (task) return computerCommand(task);
   const command = browserCommand(input);
@@ -4163,6 +4306,7 @@ async function run(input, command) {
   // File operations stay local on GNOME. Replay still requests sharing.
   const localWorkflow = driver.gnome && saved && managesWorkflows(input);
   if (!saved && !step && !configured() && !target) {
+    if (scheduledResult) return scheduledEnd("AI unavailable");
     ui("draft", input);
     setup.open("ai");
     return;
@@ -4215,7 +4359,10 @@ async function run(input, command) {
       if (token !== epoch) return;
       const { signal } = guard;
       let kind = "done";
-      const result = await runWorkflow(input, false, () => (kind = "reply"));
+      const result = await runWorkflow(input, false, () => {
+        kind = "reply";
+        scheduledEnd("Workflow failed");
+      });
       if (token !== epoch || signal.aborted) return;
       // Taking over pauses a workflow like any other request.
       if (result.startsWith("Paused · ")) stop(result);
@@ -4328,6 +4475,36 @@ else
     expectLanguages(systemLanguages);
     configPath = path.join(app.getPath("userData"), "preferences.json");
     memory = new Memory(app.getPath("userData"), safeStorage);
+    scheduler = new Scheduler(app.getPath("userData"), safeStorage, {
+      idle: () =>
+        barReady &&
+        !busy &&
+        !voice &&
+        !reviewing() &&
+        !lesson &&
+        !sessionLocked,
+      execute: executeScheduled,
+      notify: (status) =>
+        new Notification({
+          title: "Airdrift task",
+          body: "Scheduled task " + status + ". See Tasks for history.",
+        }).show(),
+    });
+    powerMonitor.on("lock-screen", () => {
+      sessionLocked = true;
+      scheduler.active?.controller.abort();
+    });
+    powerMonitor.on("unlock-screen", () => {
+      sessionLocked = false;
+    });
+    powerMonitor.on("suspend", () => {
+      sessionLocked = true;
+      scheduler.active?.controller.abort();
+    });
+    powerMonitor.on("resume", () => {
+      sessionLocked = false;
+    });
+    if (!waylandOnly) scheduler.start();
     if (driver.gnome) {
       const file = path.join(app.getPath("userData"), "gnome-session");
       driver.portal.token = {
@@ -4523,12 +4700,31 @@ else
         return choose("settings");
       visibility.showOnReady(show, voice);
     });
+    let recoveredAt = -Infinity;
+    bar.webContents.on("render-process-gone", (_event, details) => {
+      if (bar.isDestroyed() || details.reason === "clean-exit") return;
+      barReady = false;
+      scheduler?.active?.controller.abort();
+      stop();
+      // Never include command text, window titles, device names or provider data.
+      try {
+        const log = path.join(app.getPath("userData"), "recovery.log");
+        const rows = fs.existsSync(log) ? fs.readFileSync(log,"utf8").trim().split("\n").slice(-29) : [];
+        rows.push(new Date().toISOString()+" bar renderer exit "+Number(details.exitCode));
+        saveFile(log,rows.join("\n")+"\n");
+      } catch {}
+      if (performance.now()-recoveredAt<60000) return app.quit();
+      recoveredAt=performance.now();
+      bar.webContents.once("did-finish-load",()=>{barReady=true;});
+      bar.webContents.reload();
+    });
     bar.on("closed", () => {
       cleanup();
       app.quit();
     });
   });
 app.on("will-quit", () => {
+  scheduler?.close();
   cleanup();
   globalShortcut.unregisterAll();
 });

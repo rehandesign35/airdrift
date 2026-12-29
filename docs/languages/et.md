@@ -11,7 +11,7 @@
 **[Allalaadimine](#install)** · [Ostlemine häälkäskudega · 33 s](https://saadkamal.github.io/opensky/#demo) · [Alustamine](#start) · [Opensky ja OpenAI Skydive’i võrdlus](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Ostlemine häälkäskudega · 33 s"></a>
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="https://saadkamal.github.io/opensky/demo/opensky.gif" width="640" alt="Ostlemine häälkäskudega · 33 s"></a>
 </p>
 
 **„Kas saad arvustusi näidata?“** Opensky leiab roosa kaamera lehelt ühe arvustuse ja märkab, et see käib valge mudeli kohta.
@@ -40,11 +40,11 @@ Otsi uuendusi tegumirea ikoonist või menüüst **Settings → More → Updates*
 
 Demos leiab Opensky JB Hi-Fi poest roosa Instax Mini 13 kaamera, avab arvustuse ja lisab kaamera soovi korral ostukorvi. Salvestus tehti Linuxis ChatGPT ja GPT-6.3 Astra režiimiga Fast. Tegelik katse kestis 73 sekundit. 33-sekundilisest klipist lõigati pausid välja ning lisati sünteetiline jutustus ja muusika.
 
-[![Vaata subtiitritega](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![Vaata subtiitritega](https://saadkamal.github.io/opensky/demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
 
 [**Vaata subtiitritega · 33 s**](https://saadkamal.github.io/opensky/#demo) · [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
 
-[![2048 → LibreOffice → Excalidraw → ESA/Webb · 3:40](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
+[![2048 → LibreOffice → Excalidraw → ESA/Webb · 3:40](https://saadkamal.github.io/opensky/demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
 
 [**2048 → LibreOffice → Excalidraw → ESA/Webb · 3:40**](https://saadkamal.github.io/opensky/#stargazing)
 

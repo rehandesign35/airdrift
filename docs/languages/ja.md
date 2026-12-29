@@ -11,7 +11,7 @@
 **[ダウンロード](#download)** · [音声で買い物 · 33 秒](https://saadkamal.github.io/opensky/#demo) · [クイックスタート](#quick-start) · [Opensky と OpenAI Skydive の違い](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="音声で買い物 · 33 秒"></a>
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="https://saadkamal.github.io/opensky/demo/opensky.gif" width="640" alt="音声で買い物 · 33 秒"></a>
 </p>
 
 **「レビューを見せてくれる？」** Opensky はピンクのカメラのページでレビューを1件見つけ、白いモデルについての投稿だと教えてくれます。
@@ -40,9 +40,9 @@ Mac と Windows の配布物は署名済みです。Mac のアプリとディス
 
 JB Hi-Fi でピンクの Instax Mini 13 を探し、レビューを開いて、指定したカメラをカートに入れるよう頼みました。操作は購入前に止めています。字幕付きのデモは 33 秒です。Linux で ChatGPT と GPT-6.3 Astra の **Fast** を使った実際の実行は 73 秒で、動画では待ち時間を短縮し、合成音声と音楽を追加しました。[MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
 
-[![音声で買い物](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![音声で買い物](https://saadkamal.github.io/opensky/demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
 
-[![デスクトップのデモ · 3 分 40 秒 · 2048 → LibreOffice → Excalidraw → 壁紙](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
+[![デスクトップのデモ · 3 分 40 秒 · 2048 → LibreOffice → Excalidraw → 壁紙](https://saadkamal.github.io/opensky/demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
 
 [デスクトップのデモ · 3 分 40 秒 · 2048 → LibreOffice → Excalidraw → 壁紙](https://saadkamal.github.io/opensky/#stargazing)
 

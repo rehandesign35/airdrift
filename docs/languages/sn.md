@@ -11,7 +11,7 @@
 **[Dhaunirodha](#download)** · [Kutenga nezwi · 33 s](https://saadkamal.github.io/opensky/#demo) · [Kutanga kushandisa](#quick-start) · [Kuenzanisa Opensky neOpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Kutenga nezwi · 33 s"></a>
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="https://saadkamal.github.io/opensky/demo/opensky.gif" width="640" alt="Kutenga nezwi · 33 s"></a>
 </p>
 
 **“Ungandiratidza zvakataurwa nevatengi here?”** Opensky inoona kuti mashoko emutengi mumwe chete ari papeji yekamera yepingi anotaura nezvekamera chena.
@@ -77,11 +77,11 @@ Dzvanya **Stop** mubha kana mutireyi kuti upedze kugovera usati wanyora murayiro
 
 Muvhidhiyo Opensky yakatsvaga Instax Mini 13 yepingi paJB Hi-Fi, ikavhura ongororo, ikawedzera kamera mudengu payakakumbirwa. Muedzo weLinux neGPT-6.3 Astra mu **Fast** wakatora masekonzi 73. Kumirira kwakapfupiswa uye kwakawedzerwa rondedzero nemimhanzi.
 
-[![Kutenga nezwi · 33 s](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![Kutenga nezwi · 33 s](https://saadkamal.github.io/opensky/demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
 
 [**Kutenga nezwi · 33 s**](https://saadkamal.github.io/opensky/#demo) · [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
 
-[![3:40 · 2048 → LibreOffice → Excalidraw → mufananidzo mutsva wedesktop](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
+[![3:40 · 2048 → LibreOffice → Excalidraw → mufananidzo mutsva wedesktop](https://saadkamal.github.io/opensky/demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
 
 [**3:40 · 2048 → LibreOffice → Excalidraw → mufananidzo mutsva wedesktop**](https://saadkamal.github.io/opensky/#stargazing)
 

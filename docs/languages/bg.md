@@ -11,7 +11,7 @@
 **[Изтегляне и инсталиране](#download)** · [Демонстрация · 33 s](https://saadkamal.github.io/opensky/#demo) · [Първо стартиране](#quick-start) · [Сравнение на Opensky и OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Демонстрация · 33 s"></a>
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="https://saadkamal.github.io/opensky/demo/opensky.gif" width="640" alt="Демонстрация · 33 s"></a>
 </p>
 
 **„Можеш ли да ми покажеш отзивите?“** Opensky открива, че единственият отзив на страницата на розовия фотоапарат е за белия модел.
@@ -38,11 +38,11 @@
 
 ## Демонстрация
 
-[![Opensky пазаруване по глас на Linux](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![Opensky пазаруване по глас на Linux](https://saadkamal.github.io/opensky/demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
 
 В демонстрацията Opensky намира розов Instax Mini 13 в JB Hi-Fi, отваря отзив и добавя фотоапарата в количката при поискване. Записът е от Linux с ChatGPT и GPT-6.3 Astra в режим Fast. Изпълнението отне 73 секунди. В 33-секундния клип паузите са изрязани и са добавени синтезиран глас и музика. [Гледайте със субтитри](https://saadkamal.github.io/opensky/#demo) · [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
 
-[![Втора демонстрация · 3:40 · 2048 → LibreOffice → Excalidraw → тапет](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
+[![Втора демонстрация · 3:40 · 2048 → LibreOffice → Excalidraw → тапет](https://saadkamal.github.io/opensky/demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
 
 [Втора демонстрация · 3:40 · 2048 → LibreOffice → Excalidraw → тапет](https://saadkamal.github.io/opensky/#stargazing)
 

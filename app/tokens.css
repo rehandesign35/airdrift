@@ -1,5 +1,12 @@
 /* Generated from design/tokens.json by `npm run design`. Do not edit. */
 :root {
+  --color-intro-scrim: #201f1f;
+  --color-intro-panel: #242220;
+  --color-intro-edge: #ffcfaa66;
+  --color-intro-shadow: #100c0a88;
+  --color-row-hover: #ffb58217;
+  --color-command-edge: #ffbe8c45;
+  --color-command: #171615;
   --color-text: #fff8ef;
   --color-text-2: #e0d6ce;
   --color-text-3: #bdb4ae;
@@ -42,6 +49,10 @@
   --space-5: 20px;
   --space-6: 24px;
   --space-8: 40px;
+  --radius-round-button: 9px;
+  --radius-dot: 8px;
+  --radius-detail: 3px;
+  --radius-command: 13px;
   --radius-window: 18px;
   --radius-sheet: 13px;
   --radius-card: 12px;

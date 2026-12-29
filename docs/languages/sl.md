@@ -11,7 +11,7 @@
 **[Prenos in namestitev](#download)** · [Predstavitev · 33 s](https://saadkamal.github.io/opensky/#demo) · [Prvi zagon](#quick-start) · [Primerjava med Opensky in OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Predstavitev · 33 s"></a>
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="https://saadkamal.github.io/opensky/demo/opensky.gif" width="640" alt="Predstavitev · 33 s"></a>
 </p>
 
 **„Mi lahko pokažeš ocene?“** Opensky opazi, da se edina ocena na strani rožnatega fotoaparata nanaša na beli model.
@@ -38,11 +38,11 @@ Datoteke za macOS in Windows so digitalno podpisane. Apple je preveril aplikacij
 
 ## Predstavitev
 
-[![Opensky nakupovanje z glasom na Linuxu](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![Opensky nakupovanje z glasom na Linuxu](https://saadkamal.github.io/opensky/demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
 
 V predstavitvi Opensky v trgovini JB Hi-Fi najde rožnati Instax Mini 13, odpre oceno in na zahtevo doda fotoaparat v košarico. Posnetek je nastal v Linuxu s ChatGPT in GPT-6.3 Astra v načinu Fast. Izvajanje je trajalo 73 sekund. Iz 33-sekundnega posnetka so izrezani premori, dodana pa sta sintetični glas in glasba. [Ogled s podnapisi](https://saadkamal.github.io/opensky/#demo) · [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
 
-[![Druga predstavitev · 3:40 · 2048 → LibreOffice → Excalidraw → ozadje namizja](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
+[![Druga predstavitev · 3:40 · 2048 → LibreOffice → Excalidraw → ozadje namizja](https://saadkamal.github.io/opensky/demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
 
 [Druga predstavitev · 3:40 · 2048 → LibreOffice → Excalidraw → ozadje namizja](https://saadkamal.github.io/opensky/#stargazing)
 

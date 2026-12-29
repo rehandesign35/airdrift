@@ -11,7 +11,7 @@
 **[Téléchargement](#install)** · [Faire ses achats à la voix · 33 s](https://saadkamal.github.io/opensky/#demo) · [Premiers pas](#start) · [Opensky et OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Faire ses achats à la voix · 33 s"></a>
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="https://saadkamal.github.io/opensky/demo/opensky.gif" width="640" alt="Faire ses achats à la voix · 33 s"></a>
 </p>
 
 **« Tu peux me montrer les avis ? »** Opensky repère le seul avis sur la page de l’appareil photo rose et signale qu’il concerne le modèle blanc.
@@ -40,11 +40,11 @@ Cherchez les mises à jour depuis la zone de notification ou dans **Settings →
 
 Dans la démonstration, Opensky trouve un Instax Mini 13 rose chez JB Hi-Fi, ouvre un avis et ajoute l’appareil photo au panier sur demande. La vidéo a été enregistrée sous Linux avec ChatGPT et GPT-6.3 Astra en mode Fast. L’exécution a duré 73 secondes. Le montage de 33 secondes coupe les pauses et ajoute une voix de synthèse et de la musique.
 
-[![Regarder avec les sous-titres](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![Regarder avec les sous-titres](https://saadkamal.github.io/opensky/demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
 
 [**Regarder avec les sous-titres · 33 s**](https://saadkamal.github.io/opensky/#demo) · [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
 
-[![2048 → LibreOffice → Excalidraw → ESA/Webb · 3:40](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
+[![2048 → LibreOffice → Excalidraw → ESA/Webb · 3:40](https://saadkamal.github.io/opensky/demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
 
 [**2048 → LibreOffice → Excalidraw → ESA/Webb · 3:40**](https://saadkamal.github.io/opensky/#stargazing)
 

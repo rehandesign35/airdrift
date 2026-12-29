@@ -11,7 +11,7 @@
 **[Baixada i instal·lació](#download)** · [Demostració · 33 s](https://saadkamal.github.io/opensky/#demo) · [Primera execució](#quick-start) · [Comparativa entre Opensky i OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Demostració · 33 s"></a>
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="https://saadkamal.github.io/opensky/demo/opensky.gif" width="640" alt="Demostració · 33 s"></a>
 </p>
 
 **“Em pots ensenyar les ressenyes?”** Opensky troba una sola ressenya a la pàgina de la càmera rosa i t’avisa que és del model blanc.
@@ -38,11 +38,11 @@ Els fitxers per a macOS i Windows estan signats. Apple ha validat l’aplicació
 
 ## Demostració
 
-[![Opensky compra per veu en Linux](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![Opensky compra per veu en Linux](https://saadkamal.github.io/opensky/demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
 
 A la demostració, l’Opensky troba una Instax Mini 13 rosa a JB Hi-Fi, obre una ressenya i afegeix la càmera al carretó quan li ho demanen. La gravació es va fer a Linux amb ChatGPT i GPT-6.3 Astra en mode Fast. L’execució va durar 73 segons. El vídeo de 33 segons retalla les pauses i hi afegeix veu generada i música. [Mira el vídeo amb subtítols](https://saadkamal.github.io/opensky/#demo) · [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
 
-[![Segona demostració · 3:40 · 2048 → LibreOffice → Excalidraw → fons d’escriptori](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
+[![Segona demostració · 3:40 · 2048 → LibreOffice → Excalidraw → fons d’escriptori](https://saadkamal.github.io/opensky/demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
 
 [Segona demostració · 3:40 · 2048 → LibreOffice → Excalidraw → fons d’escriptori](https://saadkamal.github.io/opensky/#stargazing)
 

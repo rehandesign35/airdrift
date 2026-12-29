@@ -11,7 +11,7 @@
 **[Khoasolla](#download)** · [Reka ka lentsoe · 33 s](https://saadkamal.github.io/opensky/#demo) · [Qala ho sebelisa](#quick-start) · [Papiso ea Opensky le OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Reka ka lentsoe · 33 s"></a>
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="https://saadkamal.github.io/opensky/demo/opensky.gif" width="640" alt="Reka ka lentsoe · 33 s"></a>
 </p>
 
 **“Na u ka mpontša maikutlo a bareki?”** Opensky e hlokomela hore maikutlo a moreki a le mong leqepheng la k’hamera e pinki a bua ka k’hamera e tšoeu.
@@ -77,11 +77,11 @@ Tobetsa **Stop** bareng kapa tereing ho emisa ho arolelana pele u thaepa. <kbd>E
 
 Pontšong Opensky e fumane Instax Mini 13 e pinki ho JB Hi-Fi, ea bula maikutlo a bareki, ea kenya kh’amera ka kariking ha e kōptjoa. Teko ho Linux ka GPT-6.3 Astra le **Fast** e nkile metsotsoana e 73. Ho ema ho khutsufalitsoe, ho kentsoe lentsoe le ’mino.
 
-[![Reka ka lentsoe · 33 s](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![Reka ka lentsoe · 33 s](https://saadkamal.github.io/opensky/demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
 
 [**Reka ka lentsoe · 33 s**](https://saadkamal.github.io/opensky/#demo) · [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
 
-[![3:40 · 2048 → LibreOffice → Excalidraw → setšoantšo se secha sa bokamorao](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
+[![3:40 · 2048 → LibreOffice → Excalidraw → setšoantšo se secha sa bokamorao](https://saadkamal.github.io/opensky/demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
 
 [**3:40 · 2048 → LibreOffice → Excalidraw → setšoantšo se secha sa bokamorao**](https://saadkamal.github.io/opensky/#stargazing)
 

@@ -3,13 +3,45 @@ const { WhisperGateway } = require("./vercel");
 const { routerModels } = require("./providers");
 const { serviceError, refusal } = require("./chat-stream");
 
-async function catalog(request = fetch) {
-  const response = await request("https://openrouter.ai/api/v1/models", {
+let cached, pending;
+async function catalog(request = fetch, force = false) {
+  if (!force && cached && Date.now() - cached.time < 3600000)
+    return cached.models;
+  if (pending) return pending;
+  pending = (async () => {
+    const response = await request("https://openrouter.ai/api/v1/models", {
+      signal: AbortSignal.timeout(8000),
+      redirect: "error",
+    });
+    if (!response.ok)
+      throw Error(
+        response.status === 429
+          ? "OpenRouter rate limit. Try again later."
+          : "OpenRouter model list unavailable.",
+      );
+    const models = routerModels((await response.json()).data);
+    if (!models.length) throw Error("OpenRouter model list is empty.");
+    cached = { time: Date.now(), models };
+    return models;
+  })();
+  try {
+    return await pending;
+  } finally {
+    pending = null;
+  }
+}
+async function validateKey(key, request = fetch) {
+  const response = await request("https://openrouter.ai/api/v1/key", {
+    headers: { Authorization: "Bearer " + key },
     signal: AbortSignal.timeout(8000),
     redirect: "error",
   });
-  if (!response.ok) throw Error("OpenRouter model list unavailable.");
-  return routerModels((await response.json()).data);
+  if (!response.ok)
+    throw Error(
+      response.status === 429
+        ? "OpenRouter rate limit. Try again later."
+        : "OpenRouter key not accepted.",
+    );
 }
 
 // Short answers matter more than long thinking for one click at a time.
@@ -32,10 +64,18 @@ class OpenRouter extends ChatCompletions {
   static stream = true;
   static label = "OpenRouter";
   static endpoint = "https://openrouter.ai/api/v1/chat/completions";
-  static headers = { "X-Title": "Opensky" };
+  static headers = { "X-Title": "Airdrift" };
   static rate = 24000;
   options() {
-    return quick(this.model);
+    return {
+      ...quick(this.model),
+      provider: {
+        allow_fallbacks: false,
+        ...(this.freeOnly
+          ? { max_price: { prompt: 0, completion: 0, image: 0, request: 0 } }
+          : {}),
+      },
+    };
   }
   async voiceReady() {
     if (!this.audioEnabled)
@@ -51,7 +91,15 @@ class OpenRouterText extends WhisperGateway {
   static endpoint = OpenRouter.endpoint;
   static headers = OpenRouter.headers;
   options() {
-    return quick(this.model);
+    return {
+      ...quick(this.model),
+      provider: {
+        allow_fallbacks: false,
+        ...(this.freeOnly
+          ? { max_price: { prompt: 0, completion: 0, image: 0, request: 0 } }
+          : {}),
+      },
+    };
   }
 }
-module.exports = { OpenRouter, OpenRouterText, catalog };
+module.exports = { OpenRouter, OpenRouterText, catalog, validateKey };

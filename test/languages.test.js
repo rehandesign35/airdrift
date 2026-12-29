@@ -273,11 +273,11 @@ test("translated contents links point to sections in the same guide", () => {
 });
 
 test("README animations and play previews link to their own players", () => {
-  for (const file of ["../../README.md", ...guides]) {
+  for (const file of guides) {
     const page = readFileSync(join(root, file), "utf8");
     assert.match(
       page,
-      /href="https:\/\/saadkamal\.github\.io\/opensky\/#demo"><img src="(?:docs|\.\.)\/demo\/opensky\.gif"/,
+      /href="https:\/\/saadkamal\.github\.io\/opensky\/#demo"><img src="https:\/\/saadkamal\.github\.io\/opensky\/demo\/opensky\.gif"/,
       file,
     );
     for (const [demo, anchor] of [
@@ -298,9 +298,10 @@ test("translated READMEs keep installation, provider and support details current
       ),
     );
   const expected = downloads(
-    readFileSync(join(root, "../../README.md"), "utf8"),
+    readFileSync(join(root, "ko.md"), "utf8"),
   );
-  assert.ok(expected.size > 0);
+  assert.equal(expected.size, 7);
+  for (const url of expected) assert.ok(url.includes("/v0.9.19/"));
   const providers = {
     gemini: "Google AI Studio",
     routerlive: "OpenRouter",
