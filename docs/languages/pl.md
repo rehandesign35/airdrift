@@ -11,7 +11,7 @@
 **[Pobieranie i instalacja](#download)** · [Demonstracja · 33 s](https://saadkamal.github.io/opensky/#demo) · [Pierwsze uruchomienie](#quick-start) · [Porównanie Opensky i OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Demonstracja · 33 s"></a>
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="https://saadkamal.github.io/opensky/demo/opensky.gif" width="640" alt="Demonstracja · 33 s"></a>
 </p>
 
 **„Pokażesz mi opinie?”** Opensky znajduje jedną opinię na stronie różowego aparatu i zauważa, że dotyczy ona białego modelu.
@@ -38,11 +38,11 @@ Pliki do pobrania dla macOS i Windows są podpisane cyfrowo. Apple zweryfikował
 
 ## Demonstracja
 
-[![Opensky zakupy głosowe na Linuxie](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![Opensky zakupy głosowe na Linuxie](https://saadkamal.github.io/opensky/demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
 
 W demonstracji Opensky znajduje różowy aparat Instax Mini 13 w sklepie JB Hi-Fi, otwiera recenzję i na polecenie dodaje aparat do koszyka. Nagranie powstało na Linuksie z ChatGPT i GPT-6.3 Astra w trybie Fast. Wykonanie zajęło 73 sekundy. W 33-sekundowym filmie usunięto przerwy oraz dodano syntetyczny głos i muzykę. [Obejrzyj z napisami](https://saadkamal.github.io/opensky/#demo) · [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
 
-[![Druga demonstracja · 3:40 · 2048 → LibreOffice → Excalidraw → tapeta](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
+[![Druga demonstracja · 3:40 · 2048 → LibreOffice → Excalidraw → tapeta](https://saadkamal.github.io/opensky/demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
 
 [Druga demonstracja · 3:40 · 2048 → LibreOffice → Excalidraw → tapeta](https://saadkamal.github.io/opensky/#stargazing)
 

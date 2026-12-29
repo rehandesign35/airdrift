@@ -106,3 +106,27 @@ index 0336bf7..1372b3e 100644
      if (n_processors == 1) {
          return whisper_full(ctx, params, samples, n_samples);
      }
+diff --git a/examples/server/server.cpp b/examples/server/server.cpp
+--- a/examples/server/server.cpp
++++ b/examples/server/server.cpp
+@@ -485,9 +485,5 @@
+ void get_req_parameters(const Request & req, whisper_params & params)
+ {
+-    if (req.has_file("offset_t"))
+-    {
+-        params.offset_t_ms = std::stoi(req.get_file_value("offset_t").content);
+-    }
+     if (req.has_file("offset_n"))
+     {
+         params.offset_n = std::stoi(req.get_file_value("offset_n").content);
+@@ -831,3 +827,10 @@
+     svr->Post(sparams.request_path + sparams.inference_path, [&](const Request &req, Response &res){
++        // Airdrift transcribes whole clips. Reject caller-controlled offsets
++        // before parsing any fields (CVE-2026-150756).
++        if (req.has_file("offset_t")) {
++            res.status = 400;
++            res.set_content("Time offsets are disabled", "text/plain");
++            return;
++        }
+         // acquire whisper model mutex lock
+         std::lock_guard<std::mutex> lock(whisper_mutex);

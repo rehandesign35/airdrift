@@ -566,7 +566,7 @@ button.ln:disabled {
     animation: turn 2.4s steps(8) infinite !important;
   }
 }
-.rnd, .win .rnd { border-radius: 9px; }
+.rnd, .win .rnd { border-radius: var(--radius-round-button); }
 .rnd.mic { background: var(--color-primary); color: var(--color-on-light); }
 .rnd.mic:hover { background: var(--color-key-face); }
 .rnd.stop { background: var(--color-stop); }

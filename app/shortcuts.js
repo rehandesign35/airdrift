@@ -38,6 +38,8 @@ const keys = {
 const navigation = {
   "go back": ["primary+[", "alt+left"],
   "go forward": ["primary+]", "alt+right"],
+  "switch applications": ["primary+tab","alt+tab"],
+  "previous app": ["primary+shift+tab","alt+shift+tab"],
   "switch apps": ["primary+tab", "alt+tab"],
   "scroll to top": ["primary+up", "ctrl+home"],
   "scroll to bottom": ["primary+down", "ctrl+end"],

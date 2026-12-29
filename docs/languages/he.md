@@ -13,7 +13,7 @@
 **[הורדה](#download)** · [קניות בקול · 33 שניות](https://saadkamal.github.io/opensky/#demo) · [הפעלה ראשונה](#quick-start) · [השוואה בין Opensky ל־OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="קניות בקול · 33 שניות"></a>
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="https://saadkamal.github.io/opensky/demo/opensky.gif" width="640" alt="קניות בקול · 33 שניות"></a>
 </p>
 
 **״אפשר להראות לי את הביקורות?״** ‏Opensky מוצא ביקורת אחת בעמוד של המצלמה הוורודה ומציין שהיא מתייחסת לדגם הלבן.
@@ -79,11 +79,11 @@
 
 בהדגמה Opensky מצא מצלמת Instax Mini 13 ורודה ב־JB Hi-Fi, פתח ביקורות והוסיף אותה לעגלה לפי בקשה. הניסוי ב־Linux עם GPT-6.3 Astra במצב **Fast** ארך 73 שניות. הסרטון קוצר, ונוספו לו קריינות ומוזיקה.
 
-[![קניות בקול · 33 שניות](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![קניות בקול · 33 שניות](https://saadkamal.github.io/opensky/demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
 
 [**קניות בקול · 33 שניות**](https://saadkamal.github.io/opensky/#demo) · [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
 
-[![3:40 · 2048 → LibreOffice → Excalidraw → טפט חדש לשולחן העבודה](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
+[![3:40 · 2048 → LibreOffice → Excalidraw → טפט חדש לשולחן העבודה](https://saadkamal.github.io/opensky/demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
 
 [**3:40 · 2048 → LibreOffice → Excalidraw → טפט חדש לשולחן העבודה**](https://saadkamal.github.io/opensky/#stargazing)
 

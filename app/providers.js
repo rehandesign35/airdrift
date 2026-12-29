@@ -315,21 +315,29 @@ function hasCapability(list, name) {
   return Array.isArray(list) && list.includes(name);
 }
 function routerModels(data) {
+  if (!Array.isArray(data)) throw Error("Invalid OpenRouter model list.");
   return data
-    .filter(
-      (m) =>
-        validModel("openrouter", m?.id) &&
-        hasCapability(m.architecture?.input_modalities, "image") &&
-        hasCapability(m.supported_parameters, "tools") &&
-        !m.id.endsWith(":batch"),
-    )
-    .map((m) => ({
-      id: m.id,
-      audio: m.architecture.input_modalities.includes("audio"),
-    }))
-    .sort(
-      (a, b) => Number(b.audio) - Number(a.audio) || a.id.localeCompare(b.id),
-    );
+    .filter((m) => validModel("openrouter", m?.id) && !m.id.endsWith(":batch"))
+    .map((m) => {
+      const pricing = m.pricing;
+      const free =
+        !!pricing &&
+        ["prompt", "completion"].every(
+          (k) => pricing[k] !== undefined && Number(pricing[k]) === 0,
+        ) &&
+        Object.values(pricing).every(
+          (v) => typeof v === "string" && v.trim() !== "" && Number(v) === 0,
+        );
+      return {
+        id: m.id,
+        name: typeof m.name === "string" ? m.name.slice(0, 180) : m.id,
+        free,
+        sees: hasCapability(m.architecture?.input_modalities, "image"),
+        tools: hasCapability(m.supported_parameters, "tools"),
+        audio: hasCapability(m.architecture?.input_modalities, "audio"),
+      };
+    })
+    .sort((a, b) => a.name.localeCompare(b.name));
 }
 module.exports = {
   takeProviderEnvironment,

@@ -65,7 +65,7 @@ test("macOS capture failures still point to screen access", async () => {
     capture: () => false,
   });
   assert.equal(screen.ok, false);
-  assert.equal(screen.detail, "Turn on screen access and reopen Opensky.");
+  assert.equal(screen.detail, "Turn on screen access and reopen Airdrift.");
 });
 test("Windows capture failures point to the Windows screen capture settings", async () => {
   const [screen] = await computerCheck({

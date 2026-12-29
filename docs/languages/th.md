@@ -11,7 +11,7 @@
 **[ดาวน์โหลด](#download)** · [ซื้อของด้วยเสียง · 33 วินาที](https://saadkamal.github.io/opensky/#demo) · [เริ่มต้นใช้งาน](#quick-start) · [เปรียบเทียบ Opensky กับ OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="ซื้อของด้วยเสียง · 33 วินาที"></a>
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="https://saadkamal.github.io/opensky/demo/opensky.gif" width="640" alt="ซื้อของด้วยเสียง · 33 วินาที"></a>
 </p>
 
 **“ช่วยเปิดรีวิวให้ดูหน่อยได้ไหม”** Opensky พบรีวิวเดียวในหน้ากล้องสีชมพู และชี้ให้เห็นว่าเป็นรีวิวของรุ่นสีขาว
@@ -40,9 +40,9 @@
 
 ผมให้ Opensky ค้นหากล้อง Instax Mini 13 สีชมพูที่ JB Hi-Fi เปิดหน้ารีวิว แล้วใส่กล้องในรถเข็นก่อนหยุด วิดีโอพร้อมคำบรรยายยาว 33 วินาที ส่วนการใช้งานจริงบน Linux กับ ChatGPT และ GPT-6.3 Astra **Fast** ใช้ 73 วินาที ผมตัดช่วงรอออกบางส่วนและเพิ่มเสียงบรรยายสังเคราะห์กับเพลง [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
 
-[![ซื้อของด้วยเสียง](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![ซื้อของด้วยเสียง](https://saadkamal.github.io/opensky/demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
 
-[![เดโมเดสก์ท็อป · 3 นาที 40 วินาที · 2048 → LibreOffice → Excalidraw → ภาพพื้นหลัง](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
+[![เดโมเดสก์ท็อป · 3 นาที 40 วินาที · 2048 → LibreOffice → Excalidraw → ภาพพื้นหลัง](https://saadkamal.github.io/opensky/demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
 
 [เดโมเดสก์ท็อป · 3 นาที 40 วินาที · 2048 → LibreOffice → Excalidraw → ภาพพื้นหลัง](https://saadkamal.github.io/opensky/#stargazing)
 

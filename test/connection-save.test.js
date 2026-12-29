@@ -37,6 +37,15 @@ function session(initial = {}, env = {}, file) {
         decryptString: (data) => data.toString(),
       },
     },
+    "./openrouter": {
+      validateKey(key) {
+        const check = Promise.withResolvers();
+        check.args = [key];
+        checks.push(check);
+        return check.promise;
+      },
+      catalog: async () => [{id: "test/vision", free: true, sees: true, tools: true}],
+    },
     "./native": {},
     "./setup-window": {},
     "./presence": {},
@@ -102,7 +111,7 @@ function session(initial = {}, env = {}, file) {
         model: config.models?.[provider()],
         ...chatHearing(),
       });
-      return () => settings();`,
+      return Object.assign(() => settings(), { configured });`,
     ["require", "process", "initial", "file"],
     { filename },
   );
@@ -365,8 +374,6 @@ test("Switch AI can check an inactive OpenRouter environment key without exposin
     { connection: "openrouter", model: "test/vision" },
   ]);
   assert.deepEqual(checks[0].args, [
-    "openrouter",
-    "test/vision",
     env.OPENROUTER_API_KEY,
   ]);
   checks[0].reject(Error("Refused"));
@@ -499,4 +506,18 @@ test("forgetting a key or selecting a local model cancels an earlier check", asy
     if (forget) assert.equal(writes[0].secret, undefined);
     else assert.equal(writes[0].provider, "here");
   }
+});
+
+test("OpenRouter needs explicit price-aware selection before a key can run inference", () => {
+  const env = { OPENROUTER_API_KEY: "sk-or-example" };
+  const ready = initial => session(initial, env).settings.configured();
+  assert.equal(ready({provider:undefined}),false);
+  const saved={provider:"openrouter",models:{openrouter:"vendor/example"}};
+  assert.equal(ready(saved),false);
+  assert.equal(ready({...saved,routerFree:true}),true);
+  assert.equal(ready({...saved,routerFree:false}),true);
+  const live={provider:"routerlive",models:{routerlive:"example/live"}};
+  assert.equal(ready(live),false);
+  assert.equal(ready({...live,routerLiveApproved:"other/live"}),false);
+  assert.equal(ready({...live,routerLiveApproved:"example/live"}),true);
 });

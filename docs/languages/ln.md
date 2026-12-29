@@ -11,7 +11,7 @@
 **[Kozwa Opensky](#download)** · [Kosomba na mongongo · 33 s](https://saadkamal.github.io/opensky/#demo) · [Kobanda kosalela](#quick-start) · [Bokeseni kati na Opensky mpe OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Kosomba na mongongo · 33 s"></a>
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="https://saadkamal.github.io/opensky/demo/opensky.gif" width="640" alt="Kosomba na mongongo · 33 s"></a>
 </p>
 
 **“Okoki kolakisa ngai makanisi ya basombi?”** Opensky emoni ete likanisi kaka moko oyo ezali na lokasa ya kamera ya langi ya rose elobeli kamera ya mpɛmbɛ.
@@ -77,11 +77,11 @@ Finá **Stop** na barre to esika ya bilembo mpo na kokata bokaboli liboso ya kok
 
 Na video Opensky ezwaki Instax Mini 13 ya langi ya roze na JB Hi-Fi, efungolaki makanisi ya basombi, etyaki kamera na kitunga ntango basɛngaki. Komeka na Linux na GPT-6.3 Astra mpe **Fast** ezwaki segɔnde 73. Bakati bisika ya kozela, babakisi mongongo mpe miziki.
 
-[![Kosomba na mongongo · 33 s](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![Kosomba na mongongo · 33 s](https://saadkamal.github.io/opensky/demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
 
 [**Kosomba na mongongo · 33 s**](https://saadkamal.github.io/opensky/#demo) · [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
 
-[![3:40 · 2048 → LibreOffice → Excalidraw → elilingi ya sika ya nsima ya biro](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
+[![3:40 · 2048 → LibreOffice → Excalidraw → elilingi ya sika ya nsima ya biro](https://saadkamal.github.io/opensky/demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
 
 [**3:40 · 2048 → LibreOffice → Excalidraw → elilingi ya sika ya nsima ya biro**](https://saadkamal.github.io/opensky/#stargazing)
 

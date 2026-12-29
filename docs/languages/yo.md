@@ -11,7 +11,7 @@
 **[Ìgbàsílẹ̀](#download)** · [Rírà pẹ̀lú ohùn · 33 s](https://saadkamal.github.io/opensky/#demo) · [Bí a ṣe bẹ̀rẹ̀](#quick-start) · [Ìfiwéra Opensky àti OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Rírà pẹ̀lú ohùn · 33 s"></a>
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="https://saadkamal.github.io/opensky/demo/opensky.gif" width="640" alt="Rírà pẹ̀lú ohùn · 33 s"></a>
 </p>
 
 **“Ṣé o lè fi èrò àwọn oníbàárà hàn mí?”** Opensky ṣàkíyèsí pé èrò kan ṣoṣo tó wà lójú ìwé kámẹ́rà aláwọ̀ pọ́ńkì dá lórí èyí tó funfun.
@@ -77,11 +77,11 @@ Tẹ **Stop** lórí igi tàbí ní àgbègbè àmì ètò láti parí pínpín 
 
 Nínú fídíò Opensky rí Instax Mini 13 aláwọ̀ pínkì ní JB Hi-Fi, ó ṣí àyẹ̀wò àwọn oníbàárà, ó sì fi kámẹ́rà sínú agbọ̀n nígbà tí a ní kó ṣe bẹ́ẹ̀. Ìdánwò Linux pẹ̀lú GPT-6.3 Astra àti **Fast** gba ìṣẹ́jú àáyá 73. A gé ìdúró kúrò, a fi ohùn ìtàn àti orin kún un.
 
-[![Rírà pẹ̀lú ohùn · 33 s](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![Rírà pẹ̀lú ohùn · 33 s](https://saadkamal.github.io/opensky/demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
 
 [**Rírà pẹ̀lú ohùn · 33 s**](https://saadkamal.github.io/opensky/#demo) · [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
 
-[![3:40 · 2048 → LibreOffice → Excalidraw → àwòrán ẹ̀yìn ojú iṣẹ́ tuntun](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
+[![3:40 · 2048 → LibreOffice → Excalidraw → àwòrán ẹ̀yìn ojú iṣẹ́ tuntun](https://saadkamal.github.io/opensky/demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
 
 [**3:40 · 2048 → LibreOffice → Excalidraw → àwòrán ẹ̀yìn ojú iṣẹ́ tuntun**](https://saadkamal.github.io/opensky/#stargazing)
 

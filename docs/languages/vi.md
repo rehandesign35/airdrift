@@ -11,7 +11,7 @@
 **[Tải xuống](#download)** · [Mua sắm bằng giọng nói · 33 s](https://saadkamal.github.io/opensky/#demo) · [Bắt đầu nhanh](#quick-start) · [So sánh Opensky và OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Mua sắm bằng giọng nói · 33 s"></a>
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="https://saadkamal.github.io/opensky/demo/opensky.gif" width="640" alt="Mua sắm bằng giọng nói · 33 s"></a>
 </p>
 
 **“Cho mình xem các bài đánh giá được không?”** Opensky tìm thấy một bài đánh giá duy nhất trên trang máy ảnh màu hồng và nhận ra bài đó nói về phiên bản màu trắng.
@@ -40,9 +40,9 @@ Gói tải cho Mac và Windows đã được ký số. Apple đã công chứng 
 
 Tôi nhờ Opensky tìm máy ảnh Instax Mini 13 màu hồng trên JB Hi-Fi, mở phần đánh giá rồi thêm vào giỏ hàng. Phiên làm việc dừng trước khi mua. Video có phụ đề dài 33 giây. Lần chạy trên Linux với ChatGPT và GPT-6.3 Astra **Fast** mất 73 giây. Tôi cắt bớt thời gian chờ và thêm giọng đọc tổng hợp cùng nhạc. [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
 
-[![Mua sắm bằng giọng nói](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![Mua sắm bằng giọng nói](https://saadkamal.github.io/opensky/demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
 
-[![Demo thao tác trên máy tính · 3 phút 40 giây · 2048 → LibreOffice → Excalidraw → hình nền](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
+[![Demo thao tác trên máy tính · 3 phút 40 giây · 2048 → LibreOffice → Excalidraw → hình nền](https://saadkamal.github.io/opensky/demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
 
 [Demo thao tác trên máy tính · 3 phút 40 giây · 2048 → LibreOffice → Excalidraw → hình nền](https://saadkamal.github.io/opensky/#stargazing)
 

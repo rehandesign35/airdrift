@@ -11,7 +11,7 @@
 **[Yebbil Opensky](#download)** · [Jënd ak sa baat · 33 s](https://saadkamal.github.io/opensky/#demo) · [Tàmbali liggéey](#quick-start) · [Wuute gi nekk ci diggante Opensky ak OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Jënd ak sa baat · 33 s"></a>
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="https://saadkamal.github.io/opensky/demo/opensky.gif" width="640" alt="Jënd ak sa baat · 33 s"></a>
 </p>
 
 **“Mën nga ma won li jëndkat yi wax?”** Opensky gis na ne benn xalaat bi ci xëtu kamera bu ros bi, ci kamera bu weex bi lañu koy wax.
@@ -77,11 +77,11 @@ Bësal **Stop** ci barr bi walla ci bérabu màndarga yi ngir taxawal séddoo la
 
 Ci wideo bi Opensky gis na Instax Mini 13 bu roos ci JB Hi-Fi, ubbi xalaati jëfandikukat yi, teg kamera bi ci pañe bi ba ñu ko ko waxee. Nattu bi ci Linux ak GPT-6.3 Astra ak **Fast** jël na 73 saa. Ñu wàññi négandiku yi, dolli leeral ak misik.
 
-[![Jënd ak sa baat · 33 s](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![Jënd ak sa baat · 33 s](https://saadkamal.github.io/opensky/demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
 
 [**Jënd ak sa baat · 33 s**](https://saadkamal.github.io/opensky/#demo) · [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
 
-[![3:40 · 2048 → LibreOffice → Excalidraw → nataalu biro bu bees](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
+[![3:40 · 2048 → LibreOffice → Excalidraw → nataalu biro bu bees](https://saadkamal.github.io/opensky/demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
 
 [**3:40 · 2048 → LibreOffice → Excalidraw → nataalu biro bu bees**](https://saadkamal.github.io/opensky/#stargazing)
 

@@ -21,7 +21,7 @@ async function trustedRouterModels(request = fetch) {
       model.architecture.output_modalities.includes("text") &&
       Array.isArray(model.supported_parameters),
   );
-  const ids = new Set(routerModels(eligible).map(({ id }) => id));
+  const ids = new Set(routerModels(eligible).filter(m => m.sees && m.tools).map(({ id }) => id));
   return [...ids].sort((a, b) => a.localeCompare(b)).map((id) => ({ id }));
 }
 

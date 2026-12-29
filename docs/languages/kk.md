@@ -11,7 +11,7 @@
 **[Жүктеп алу](#download)** · [Дауыспен сатып алу · 33 s](https://saadkamal.github.io/opensky/#demo) · [Жылдам бастау](#quick-start) · [Opensky мен OpenAI Skydive салыстыру](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Дауыспен сатып алу · 33 s"></a>
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="https://saadkamal.github.io/opensky/demo/opensky.gif" width="640" alt="Дауыспен сатып алу · 33 s"></a>
 </p>
 
 **«Пікірлерді көрсете аласың ба?»** Opensky қызғылт камераның бетіндегі жалғыз пікірдің ақ түсті үлгіге қатысты екенін байқайды.
@@ -40,9 +40,9 @@ Mac пен Windows файлдарына цифрлық қолтаңба қойы
 
 Opensky-ден JB Hi-Fi сайтынан қызғылт Instax Mini 13 іздеуді, пікірлерді ашуды және камераны себетке салуды сұрадым. Сеанс сол жерде аяқталды. Субтитрі бар бейне 33 секунд. Linux жүйесінде ChatGPT пен GPT-6.3 Astra **Fast** арқылы орындалған әрекет 73 секундқа созылды. Бейнеде үзілістерді қысқартып, синтезделген дауыс пен музыка қостым. [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
 
-[![Дауыспен сатып алу](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![Дауыспен сатып алу](https://saadkamal.github.io/opensky/demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
 
-[![Десктоп көрсетілімі · 3 минут 40 секунд · 2048 → LibreOffice → Excalidraw → тұсқағаз](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
+[![Десктоп көрсетілімі · 3 минут 40 секунд · 2048 → LibreOffice → Excalidraw → тұсқағаз](https://saadkamal.github.io/opensky/demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
 
 [Десктоп көрсетілімі · 3 минут 40 секунд · 2048 → LibreOffice → Excalidraw → тұсқағаз](https://saadkamal.github.io/opensky/#stargazing)
 

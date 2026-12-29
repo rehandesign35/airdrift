@@ -11,7 +11,7 @@
 **[Nedlasting og installasjon](#download)** · [Demonstrasjon · 33 s](https://saadkamal.github.io/opensky/#demo) · [Første oppstart](#quick-start) · [Sammenligning av Opensky og OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Demonstrasjon · 33 s"></a>
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="https://saadkamal.github.io/opensky/demo/opensky.gif" width="640" alt="Demonstrasjon · 33 s"></a>
 </p>
 
 **«Kan du vise meg anmeldelsene?»** Opensky finner én anmeldelse på siden for det rosa kameraet og påpeker at den gjelder den hvite modellen.
@@ -38,11 +38,11 @@ Nedlastingene for macOS og Windows er digitalt signert. Apple har notarisert bå
 
 ## Demonstrasjon
 
-[![Opensky shopping av røst på Linux](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![Opensky shopping av røst på Linux](https://saadkamal.github.io/opensky/demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
 
 I demonstrasjonen finner Opensky et rosa Instax Mini 13 hos JB Hi-Fi, åpner en anmeldelse og legger kameraet i handlekurven når det blir bedt om det. Opptaket ble gjort på Linux med ChatGPT og GPT-6.3 Astra i Fast-modus. Kjøringen tok 73 sekunder. Klippet på 33 sekunder har klippet bort pauser og fått syntetisk fortellerstemme og musikk. [Se med undertekster](https://saadkamal.github.io/opensky/#demo) · [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
 
-[![Andre demonstrasjon · 3:40 · 2048 → LibreOffice → Excalidraw → skrivebordsbakgrunn](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
+[![Andre demonstrasjon · 3:40 · 2048 → LibreOffice → Excalidraw → skrivebordsbakgrunn](https://saadkamal.github.io/opensky/demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
 
 [Andre demonstrasjon · 3:40 · 2048 → LibreOffice → Excalidraw → skrivebordsbakgrunn](https://saadkamal.github.io/opensky/#stargazing)
 

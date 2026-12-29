@@ -11,7 +11,7 @@
 **[डाउनलोड](#download)** · [बोलकर खरीदारी · 33 सेकंड](https://saadkamal.github.io/opensky/#demo) · [पहली बार इस्तेमाल](#quick-start) · [Opensky और OpenAI Skydive की तुलना](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="बोलकर खरीदारी · 33 सेकंड"></a>
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="https://saadkamal.github.io/opensky/demo/opensky.gif" width="640" alt="बोलकर खरीदारी · 33 सेकंड"></a>
 </p>
 
 **“क्या तुम मुझे रिव्यू दिखा सकते हो?”** गुलाबी कैमरे के पेज पर एक ही रिव्यू है। Opensky बताता है कि यह सफ़ेद मॉडल का है।
@@ -40,9 +40,9 @@ Mac और Windows डाउनलोड डिजिटल रूप से ह
 
 मैंने JB Hi-Fi पर गुलाबी Instax Mini 13 ढूँढने, उसकी समीक्षाएँ खोलने और कैमरा कार्ट में डालने को कहा। खरीदारी करने से पहले काम रुक गया। कैप्शन वाला डेमो 33 सेकंड का है। Linux पर ChatGPT और GPT-6.3 Astra **Fast** के साथ वास्तविक काम में 73 सेकंड लगे। वीडियो में मैंने इंतज़ार घटाया और कृत्रिम आवाज़ व संगीत जोड़ा। [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
 
-[![बोलकर खरीदारी](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![बोलकर खरीदारी](https://saadkamal.github.io/opensky/demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
 
-[![डेस्कटॉप डेमो · 3 मिनट 40 सेकंड · 2048 → LibreOffice → Excalidraw → वॉलपेपर](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
+[![डेस्कटॉप डेमो · 3 मिनट 40 सेकंड · 2048 → LibreOffice → Excalidraw → वॉलपेपर](https://saadkamal.github.io/opensky/demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
 
 [डेस्कटॉप डेमो · 3 मिनट 40 सेकंड · 2048 → LibreOffice → Excalidraw → वॉलपेपर](https://saadkamal.github.io/opensky/#stargazing)
 

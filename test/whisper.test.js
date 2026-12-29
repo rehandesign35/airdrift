@@ -353,7 +353,7 @@ test("a damaged installation says so and asks no other speech server", async () 
   try {
     await assert.rejects(
       ready("whisper", async () => assert.fail("Contacted another server")),
-      /Install Opensky again/,
+      /Install Airdrift again/,
     );
     assert.equal(launched.length, 0);
   } finally {
@@ -457,7 +457,7 @@ test("an incomplete installation falls back to a separate server", () => {
 test("voice problems never ask people to start a server", () => {
   const { translate } = require("../app/i18n");
   for (const text of [
-    "Voice couldn’t start. Try again, or reopen Opensky. You can still type.",
+    "Voice couldn’t start. Try again, or reopen Airdrift. You can still type.",
     "Voice couldn’t start. You can skip this and type, then try again later.",
     "Voice stopped unexpectedly. Try again.",
   ]) {
@@ -735,6 +735,34 @@ test("a server that people run themselves is never stopped", async () => {
       transcribe(wav, async () => reply, new AbortController().signal, "en"),
       /Check whisper-server|Missing local transcript/,
     );
+});
+
+test("only the Windows compatibility server gets extra time for each window", async (t) => {
+  t.after(() => usePackagedWhisper(null));
+  for (const [program, seconds] of [
+    ["whisper-server.exe", 30],
+    ["whisper-server-compat.exe", 60],
+  ]) {
+    const { server } = fixture({ list: [program] });
+    t.after(() => server.close());
+    usePackagedWhisper(server);
+    await server.start();
+    server.inferenceMs = 20000;
+    let requests = 0;
+    await assert.rejects(
+      transcribe(
+        wave(Buffer.alloc(64000, 8), 16000),
+        async () => {
+          requests++;
+          throw new DOMException("timeout", "TimeoutError");
+        },
+        new AbortController().signal,
+        "en",
+      ),
+      new RegExp(seconds + " seconds"),
+    );
+    assert.equal(requests, 1);
+  }
 });
 
 test("on a slow computer, a timeout changes only the next request and never resends audio", async (t) => {

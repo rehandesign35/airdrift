@@ -11,7 +11,7 @@
 **[Khuphela](#download)** · [Thenga ngelizwi · 33 s](https://saadkamal.github.io/opensky/#demo) · [Qalisa ukusebenzisa](#quick-start) · [Umahluko phakathi kweOpensky neOpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Thenga ngelizwi · 33 s"></a>
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="https://saadkamal.github.io/opensky/demo/opensky.gif" width="640" alt="Thenga ngelizwi · 33 s"></a>
 </p>
 
 **“Ungandibonisa izimvo zabathengi?”** I-Opensky iphawula ukuba ekuphela koluvo olukwiphepha lekhamera epinki lumalunga nekhamera emhlophe.
@@ -77,11 +77,11 @@ Cofa **Stop** ebharini okanye kwitreyi ukuvala umsinga ngaphambi kokuchwetheza u
 
 Kumboniso iOpensky yafumana i-Instax Mini 13 epinki kwi-JB Hi-Fi, yavula uphononongo, yafaka ikhamera kwibhaskithi xa iceliwe. Umsebenzi weLinux nge-GPT-6.3 Astra ne-**Fast** uthathe imizuzwana engama-73. Ukulinda kusikiwe, kongezwa ilizwi nomculo.
 
-[![Thenga ngelizwi · 33 s](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![Thenga ngelizwi · 33 s](https://saadkamal.github.io/opensky/demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
 
 [**Thenga ngelizwi · 33 s**](https://saadkamal.github.io/opensky/#demo) · [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
 
-[![3:40 · 2048 → LibreOffice → Excalidraw → umfanekiso omtsha wedesktop](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
+[![3:40 · 2048 → LibreOffice → Excalidraw → umfanekiso omtsha wedesktop](https://saadkamal.github.io/opensky/demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
 
 [**3:40 · 2048 → LibreOffice → Excalidraw → umfanekiso omtsha wedesktop**](https://saadkamal.github.io/opensky/#stargazing)
 

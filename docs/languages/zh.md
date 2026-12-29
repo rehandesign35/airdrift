@@ -11,7 +11,7 @@
 **[下载](#download)** · [用语音购物 · 33 秒](https://saadkamal.github.io/opensky/#demo) · [快速上手](#quick-start) · [Opensky 与 OpenAI Skydive 对比](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="用语音购物 · 33 秒"></a>
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="https://saadkamal.github.io/opensky/demo/opensky.gif" width="640" alt="用语音购物 · 33 秒"></a>
 </p>
 
 **“能帮我打开商品评价吗？”** Opensky 找到粉色相机页面上唯一一条评价，并提醒你，这条评价说的是白色款。
@@ -44,9 +44,9 @@ Mac 和 Windows 下载文件均已签名，Apple 已对 Mac 应用和磁盘映�
 
 演示中，我让 Opensky 在 JB Hi-Fi 查找粉色 Instax Mini 13，打开评论，再把相机加入购物车，操作在下单前停止。带字幕的演示长 33 秒。实际在 Linux 上使用 ChatGPT 的 GPT-6.3 Astra **Fast** 模式运行了 73 秒，我剪短了停顿，并加入合成旁白和音乐。[MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
 
-[![用语音购物](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![用语音购物](https://saadkamal.github.io/opensky/demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
 
-[![桌面演示 · 3 分 40 秒 · 2048 → LibreOffice → Excalidraw → 壁纸](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
+[![桌面演示 · 3 分 40 秒 · 2048 → LibreOffice → Excalidraw → 壁纸](https://saadkamal.github.io/opensky/demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
 
 [桌面演示 · 3 分 40 秒 · 2048 → LibreOffice → Excalidraw → 壁纸](https://saadkamal.github.io/opensky/#stargazing)
 

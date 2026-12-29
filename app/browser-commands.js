@@ -11,13 +11,29 @@ function browserCommand(input) {
   if (!/^(?:(?:open|close)\s+)?browser\b/i.test(value)) return;
   // A whole command can end like a sentence or say please, in any language.
   // Only what someone types into a field gets long.
-  if (value.length <= 100) {
+  if (value.length <= 100 && !/^browser (?:tab|new|back|forward|close|fill|type|select|click|in)\b/i.test(value)) {
     const step = local(value);
     // That’s the usual browser, and a built-in command.
     if (step?.action === "open" && step.text === "browser") return;
     if (spoken(value) === "close browser") return { action: "close" };
   }
   const invalid = { action: "invalid" };
+  const tab = /^browser tab ([1-8])$/i.exec(value);
+  if (tab) return {action:"tab", index:Number(tab[1])-1};
+  const add = /^browser new tab (\S+)$/i.exec(value);
+  if (add) {
+    const url = browserURL(add[1]);
+    return url ? {action:"new",url} : invalid;
+  }
+  const nav = /^browser (back|forward|close tab|tabs)$/i.exec(value);
+  if (nav) return {action:nav[1].toLowerCase()};
+  if (/^browser fill /i.test(value)) {
+    if (value.length > 5000) return invalid;
+    const fields = value.slice(13).split(/\s+;\s+/);
+    if (fields.length > 8 || fields.some(f=>! /^(type|select) /i.test(f))) return invalid;
+    const steps=fields.map(f=>browserCommand("browser "+f));
+    return steps.every(s=>["type","select"].includes(s?.action)) ? {action:"fill",steps} : invalid;
+  }
   const open = /^open\s+browser\s+(.+)$/iu.exec(value);
   if (open) {
     // An address has no spaces, so what follows one isn't part of it.

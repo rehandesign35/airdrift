@@ -375,6 +375,7 @@ test("a new key for the same service keeps the model somebody chose", async () =
     const page = renderSetup(
       { platform: "linux", onboarded: true, provider, model, models: {} },
       async (name, value) => {
+        if (name === "routerCatalog") return [{id:"other",free:true,sees:true,tools:true},{id:model,name:model,free:false,sees:true,tools:true}];
         if (name === "connect") choice = value;
         return new Promise(() => {});
       },
@@ -395,6 +396,14 @@ test("a new key for the same service keeps the model somebody chose", async () =
     page.emit("go", "key");
     field.value = key;
     field.oninput();
+    if (provider === "openrouter") {
+      await page.button.onclick();
+      assert.equal(list.current,model);
+      assert.equal(choice,undefined);
+      page.button.onclick();
+      assert.deepEqual([choice.connection,choice.model],[provider,model]);
+      continue;
+    }
     page.button.onclick();
     const [connection, id] = connects ?? [provider, model];
     assert.deepEqual([choice.connection, choice.model], [connection, id]);

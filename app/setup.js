@@ -668,6 +668,44 @@ const screens = {
         next.disabled = true;
         next.textContent = tr("Checking…");
         try {
+          if (service?.name === "OpenRouter" && !choice?.catalog) {
+            const models = await sky.invoke(
+              "routerCatalog",
+              field.value.trim(),
+            );
+            if (mine !== token || request !== attempt) return;
+            const available = models.filter((m) => m.sees && m.tools);
+            if (!available.length)
+              throw Error("No compatible vision models available.");
+            choice = {
+              ...(available.find((m) => m.id === (prefs.provider === "openrouter" ? prefs.model : prefs.models?.openrouter)) ||
+                available.find((m) => m.free) ||
+                available[0]),
+              connection: "openrouter",
+              catalog: true,
+            };
+            below.replaceChildren(
+              choices(
+                "Model",
+                available.map((m) => ({
+                  value: m.id,
+                  title: m.name + (m.free ? " (Free)" : " (Paid)"),
+                  detail: "Vision · " + m.id,
+                })),
+                choice.id,
+                (id) => {
+                  choice = {
+                    ...available.find((m) => m.id === id),
+                    connection: "openrouter",
+                    catalog: true,
+                  };
+                },
+              ),
+            );
+            next.textContent = tr("Continue");
+            next.disabled = false;
+            return;
+          }
           const saved = await sky.invoke("connect", {
             connection: choice.connection,
             model: choice.id,
@@ -1256,7 +1294,9 @@ const screens = {
       ),
       foot(
         prefs.startAtLoginAvailable && toggle,
-        primary(tr("Start using Airdrift"), () => sky.invoke("setup", "finish")),
+        primary(tr("Start using Airdrift"), () =>
+          sky.invoke("setup", "finish"),
+        ),
       ),
     );
   },

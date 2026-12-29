@@ -11,7 +11,7 @@
 **[Aflaaie](#download)** · [Koop met jou stem · 33 s](https://saadkamal.github.io/opensky/#demo) · [Begin met Opensky](#quick-start) · [Opensky en OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Koop met jou stem · 33 s"></a>
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="https://saadkamal.github.io/opensky/demo/opensky.gif" width="640" alt="Koop met jou stem · 33 s"></a>
 </p>
 
 **“Kan jy die resensies wys?”** Opensky wys dat die enigste resensie van die pienk kamera oor die wit weergawe gaan.
@@ -77,11 +77,11 @@ Kies **Stop** in die balk of stelselarea voordat jy plaaslike opdragte gebruik e
 
 In die video kry Opensky ’n pienk Instax Mini 13 by JB Hi-Fi. Op versoek maak dit die resensies oop en voeg dit die kamera by die mandjie. Die demonstrasie op Linux met GPT-6.3 Astra in **Fast**-modus het 73 sekondes geduur. Pouses is uitgeknip en stemvertelling en musiek is bygevoeg.
 
-[![Koop met jou stem · 33 s](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![Koop met jou stem · 33 s](https://saadkamal.github.io/opensky/demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
 
 [**Koop met jou stem · 33 s**](https://saadkamal.github.io/opensky/#demo) · [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
 
-[![3:40 · 2048 → LibreOffice → Excalidraw → nuwe werkskermagtergrond](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
+[![3:40 · 2048 → LibreOffice → Excalidraw → nuwe werkskermagtergrond](https://saadkamal.github.io/opensky/demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
 
 [**3:40 · 2048 → LibreOffice → Excalidraw → nuwe werkskermagtergrond**](https://saadkamal.github.io/opensky/#stargazing)
 

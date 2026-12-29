@@ -11,7 +11,7 @@
 **[Budata Opensky](#download)** · [Jiri olu zụọ ihe · 33 s](https://saadkamal.github.io/opensky/#demo) · [Malite iji ya](#quick-start) · [Ntụnyere Opensky na OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Jiri olu zụọ ihe · 33 s"></a>
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="https://saadkamal.github.io/opensky/demo/opensky.gif" width="640" alt="Jiri olu zụọ ihe · 33 s"></a>
 </p>
 
 **“Ị nwere ike igosi m ihe ndị zụrụ ya kwuru?”** Opensky chọpụtara na naanị otu onye dere echiche ya na peeji nke igwefoto pink ahụ, nakwa na ọ na-ekwu maka nke na-acha ọcha.
@@ -77,11 +77,11 @@ Pịa **Stop** n’ogwe ma ọ bụ n’ebe ngosi iji mechie nkekọrịta tupu 
 
 Na vidiyo Opensky chọtara Instax Mini 13 pink na JB Hi-Fi, mepee nyocha ndị ahịa, tinye igwefoto na nkata mgbe a gwara ya. Nnwale Linux jiri GPT-6.3 Astra na **Fast** were sekọnd 73. E belatara oge ichere ma tinye nkọwa olu na egwu.
 
-[![Jiri olu zụọ ihe · 33 s](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![Jiri olu zụọ ihe · 33 s](https://saadkamal.github.io/opensky/demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
 
 [**Jiri olu zụọ ihe · 33 s**](https://saadkamal.github.io/opensky/#demo) · [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
 
-[![3:40 · 2048 → LibreOffice → Excalidraw → ndabere desktọpụ ọhụrụ](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
+[![3:40 · 2048 → LibreOffice → Excalidraw → ndabere desktọpụ ọhụrụ](https://saadkamal.github.io/opensky/demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
 
 [**3:40 · 2048 → LibreOffice → Excalidraw → ndabere desktọpụ ọhụrụ**](https://saadkamal.github.io/opensky/#stargazing)
 

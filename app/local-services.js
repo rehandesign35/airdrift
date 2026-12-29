@@ -470,7 +470,10 @@ async function transcribe(wav, request, signal, language, tr, clip) {
     ? await ready("whisper", request, signal)
     : endpoint("whisper");
   const audio = Buffer.from(wav.split(",")[1], "base64");
-  const limit = whisperTimeout * parts(audio);
+  // The non-AVX fallback can take nearly 30 seconds for one window even
+  // on an idle PC. Allow headroom without retrying or resending the clip.
+  const compatible = server?.programs?.[0] === "whisper-server-compat.exe";
+  const limit = whisperTimeout * parts(audio) * (compatible ? 2 : 1);
   const frames = server && speechPositions(audio);
   if (frames && server.smallModel && onlyHiss(audio)) return "";
   let window = speechWindow(server, frames);

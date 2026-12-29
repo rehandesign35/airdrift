@@ -11,7 +11,7 @@
 **[ഡൗൺലോഡ്](#download)** · [സംസാരിച്ച് സാധനം വാങ്ങുക · 33 s](https://saadkamal.github.io/opensky/#demo) · [വേഗത്തിൽ തുടങ്ങാം](#quick-start) · [Opensky യും OpenAI Skydive ഉം തമ്മിലുള്ള താരതമ്യം](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="സംസാരിച്ച് സാധനം വാങ്ങുക · 33 s"></a>
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="https://saadkamal.github.io/opensky/demo/opensky.gif" width="640" alt="സംസാരിച്ച് സാധനം വാങ്ങുക · 33 s"></a>
 </p>
 
 **“റിവ്യൂകൾ കാണിക്കാമോ?”** പിങ്ക് ക്യാമറയുടെ പേജിലെ ഒരേയൊരു റിവ്യൂ വെള്ള മോഡലിനെക്കുറിച്ചാണെന്ന് Opensky ചൂണ്ടിക്കാട്ടുന്നു.
@@ -40,9 +40,9 @@ Mac, Windows ഡൗൺലോഡുകൾ ഡിജിറ്റൽ ഒപ്പ�
 
 JB Hi-Fi-യിൽ പിങ്ക് Instax Mini 13 കണ്ടെത്താനും റിവ്യൂ തുറക്കാനും ക്യാമറ കാർട്ടിലേക്ക് ചേർക്കാനും ആവശ്യപ്പെട്ടു. വാങ്ങുന്നതിനു മുമ്പ് പ്രവൃത്തി അവസാനിച്ചു. അടിക്കുറിപ്പുകളുള്ള വീഡിയോ 33 സെക്കൻഡാണ്. Linux-ൽ ChatGPT, GPT-6.3 Astra **Fast** എന്നിവ ഉപയോഗിച്ച യഥാർഥ പ്രവർത്തനം 73 സെക്കൻഡ് എടുത്തു. വീഡിയോയിൽ കാത്തിരിപ്പ് വെട്ടിക്കുറച്ച് കൃത്രിമ ശബ്ദവും സംഗീതവും ചേർത്തു. [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
 
-[![സംസാരിച്ച് സാധനം വാങ്ങുക](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![സംസാരിച്ച് സാധനം വാങ്ങുക](https://saadkamal.github.io/opensky/demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
 
-[![ഡെസ്ക്ടോപ്പ് ഡെമോ · 3 മിനിറ്റ് 40 സെക്കൻഡ് · 2048 → LibreOffice → Excalidraw → വാൾപേപ്പർ](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
+[![ഡെസ്ക്ടോപ്പ് ഡെമോ · 3 മിനിറ്റ് 40 സെക്കൻഡ് · 2048 → LibreOffice → Excalidraw → വാൾപേപ്പർ](https://saadkamal.github.io/opensky/demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
 
 [ഡെസ്ക്ടോപ്പ് ഡെമോ · 3 മിനിറ്റ് 40 സെക്കൻഡ് · 2048 → LibreOffice → Excalidraw → വാൾപേപ്പർ](https://saadkamal.github.io/opensky/#stargazing)
 

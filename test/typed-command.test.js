@@ -377,7 +377,13 @@ test("AIs that button names don’t help never get them, whatever was saved", as
         close() {}
       }
       const command = loadCommand(t, Client, {}, () => ({ x: 0, y: 0 }), {
-        config: { provider, shareControls },
+        config: {
+          provider, shareControls,
+          ...(provider === "routerlive" ? {
+            models: { routerlive: "google/gemini-3.8-live" },
+            routerLiveApproved: "google/gemini-3.8-live",
+          } : {}),
+        },
       });
       await command({}, "Describe this picture");
       const on = shared && shareControls;

@@ -144,7 +144,7 @@ test("block key mixups and insecure key storage", () => {
     /OpenAI/,
   );
 });
-test("catalogs prefer voice, require vision, and exclude batch-only or tool-less routes", () => {
+test("catalogs expose router capabilities and prefer vision for Codex", () => {
   const router = (id) => ({
     id,
     architecture: { input_modalities: ["audio", "image"] },
@@ -162,7 +162,48 @@ test("catalogs prefer voice, require vision, and exclude batch-only or tool-less
       router("abc:batch"),
       { ...router("bad"), supported_parameters: [] },
     ]),
-    [{ id: "abc", audio: true }],
+    [
+      {
+        id: "abc",
+        name: "abc",
+        free: false,
+        sees: true,
+        tools: true,
+        audio: true,
+      },
+      {
+        id: "bad",
+        name: "bad",
+        free: false,
+        sees: true,
+        tools: false,
+        audio: true,
+      },
+      {
+        id: "broken",
+        name: "broken",
+        free: false,
+        sees: true,
+        tools: false,
+        audio: true,
+      },
+      {
+        id: "wrong-input",
+        name: "wrong-input",
+        free: false,
+        sees: false,
+        tools: true,
+        audio: false,
+      },
+      {
+        id: "wrong-tools",
+        name: "wrong-tools",
+        free: false,
+        sees: true,
+        tools: false,
+        audio: true,
+      },
+    ],
   );
   const list = codexModels([
     { model: "a", inputModalities: ["image"], isDefault: true },
