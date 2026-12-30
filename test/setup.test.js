@@ -15,6 +15,9 @@ const { trouble, unanswered } = require("../app/trouble");
 const { setOption } = require("../app/options");
 
 const folder = (t) => {
+  // Synthetic downloads only need a few KB. Model a disk with ample space
+  // independently of the host's free space and exercise real file writes.
+  t.mock.method(fs, "statfsSync", () => ({ bavail: 10_000_000, bsize: 4096 }));
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "opensky-setup-"));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   return dir;
@@ -655,11 +658,13 @@ test("the private model only starts when all of it is here", async (t) => {
   assert.equal(device.state().state, "idle");
   assert.equal(device.state().memory, 8);
   await assert.rejects(device.start(), /isn’t here yet/);
-  // Sparse files stand in for 1.9 GB of weights.
+  // NTFS may allocate the full 1.9 GB when extending a regular file.
+  const sizes = new Map();
+  t.mock.method(device, "size", (name) => sizes.get(name) ?? 0);
   for (const { name, size } of model.files) {
-    const file = fs.openSync(path.join(dir, name), "w");
-    fs.ftruncateSync(file, size);
-    fs.closeSync(file);
+    sizes.set(name, size - 1);
+    await assert.rejects(device.start(), /isn’t here yet/);
+    sizes.set(name, size);
   }
   assert.equal(device.state().state, "ready");
   assert.equal(device.state().done, total);
@@ -957,4 +962,10 @@ test("a window can only store the settings it is meant to change", () => {
     ["setupStep", "../x"],
   ])
     assert.throws(() => setOption({}, name, value), undefined, name);
+});
+
+test("low disk space blocks a model download before any request", async (t) => {
+  const file = path.join(folder(t), "model");
+  fs.statfsSync.mock.mockImplementation(() => ({ bavail: 1, bsize: 4096 }));
+  await assert.rejects(download(item, file, { request: assert.fail }), { kind: "space" });
 });

@@ -822,7 +822,7 @@ test("the on-device schema allows references only with sharing, and compares fre
   }
 });
 
-test("a model in Studio pauses after 20 rounds instead of calling it a failure", async () => {
+test("a model in Studio pauses after 60 rounds instead of calling it a failure", async () => {
   let calls = 0;
   const acted = [];
   const { client, errors } = setup(
@@ -838,6 +838,6 @@ test("a model in Studio pauses after 20 rounds instead of calling it a failure",
     },
   );
   await client.ask("Play the game");
-  assert.equal(acted.length, 20);
+  assert.equal(acted.length, 60);
   assert.deepEqual(errors, [longPause]);
 });

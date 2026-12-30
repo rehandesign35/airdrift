@@ -32,11 +32,17 @@ function sensitive(input) {
   )
     return true;
   if (
-    /(?:sk-|pk-|gh[pousr]_|xox[baprs]-|github_pat_|AIza|AKIA)[a-z\d_-]{8,}|\b\d{4,8}\b|[\w+/=-]{24,}/i.test(
+    /(?:sk-|pk-|gh[pousr]_|xox[baprs]-|github_pat_|AIza|AKIA)[a-z\d_-]{8,}|[\w+/=-]{24,}/i.test(
       text,
     )
   )
     return true;
+  // Only exempt a year in a recognizable date, never an isolated number.
+  const withoutDates = text.replace(
+    /\b(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?(?:\s+\d{1,2},?)?\s+(?:19|20)\d\d\b|\b(?:19|20)\d\d-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01])\b/gi,
+    "",
+  );
+  if (/\b\d{4,8}\b/.test(withoutDates)) return true;
   return text
     .split(/\s+/)
     .some(
@@ -81,6 +87,17 @@ function memoryCommand(input) {
   let [, verb, rest] = match;
   verb = verb.toLowerCase();
   if (sensitive(line)) return { error: privateMessage };
+  if (verb === "remember" && /^(?:to|when|how|what|where|why)\b/i.test(rest))
+    return;
+  if (verb === "list memories" && rest) return;
+  if (
+    (verb === "forget" || verb === "recall") &&
+    ((rest && !keyPattern.test(keyOf(rest))) ||
+      /^(?:it|that|this|about|when|what|how|why|where)\b|\s+(?:and|then)\s+/i.test(
+        rest,
+      ))
+  )
+    return;
   if (verb === "list memories" || (verb === "recall" && !rest))
     return { action: "list" };
   if (verb === "forget" || verb === "recall")
@@ -103,7 +120,7 @@ function memoryCommand(input) {
     return { action: "add", key: keyOf(prefer[2]), value: prefer[1] };
   if (!update && /^I (?:prefer|like|use) /i.test(rest))
     return { action: "add", key: "preference", value: rest };
-  return { error: help };
+  if (update || !rest) return { error: help };
 }
 
 class Memory {
@@ -120,23 +137,59 @@ class Memory {
       if (
         data.version !== 1 ||
         !Array.isArray(data.entries) ||
-        data.entries.length > limit ||
-        !data.entries.every(
-          (e) => Array.isArray(e) && e.length === 2 && valid(...e),
-        )
+        data.entries.length > limit
       )
         throw Error();
-      this.entries = new Map(data.entries);
+      const usable = data.entries.filter(
+        (e) => Array.isArray(e) && e.length === 2 && valid(...e),
+      );
+      if (usable.length !== data.entries.length) {
+        this.backup();
+        this.persist(usable, data.share === true);
+      }
+      this.entries = new Map(usable);
       this.share = data.share === true;
     } catch {
       // Never silently overwrite an unreadable vault.
       this.error = unavailable;
     }
   }
+  persist(entries, share) {
+    if (
+      !this.storage.isEncryptionAvailable() ||
+      (process.platform === "linux" &&
+        this.storage.getSelectedStorageBackend?.() === "basic_text")
+    )
+      throw Error();
+    const data = JSON.stringify({ version: 1, share, entries: [...entries] });
+    saveFile(this.file, this.storage.encryptString(data));
+  }
+  backup() {
+    fs.copyFileSync(
+      this.file,
+      this.file + "." + require("node:crypto").randomUUID() + ".bak",
+      fs.constants.COPYFILE_EXCL,
+    );
+  }
   snapshot() {
     return { entries: [...this.entries], share: this.share, error: this.error };
   }
   apply({ action, key, value, error }) {
+    if (action === "reset") {
+      try {
+        if (fs.existsSync(this.file)) {
+          this.backup();
+          fs.unlinkSync(this.file);
+        }
+      } catch {
+        return { error: unavailable };
+      }
+      this.entries.clear();
+      this.share = false;
+      this.error = undefined;
+      return { changed: true };
+    }
+    if (typeof key === "string") key = keyOf(key);
     if (this.error || error) return { error: this.error || error };
     const entries = new Map(this.entries);
     let share = this.share;
@@ -148,8 +201,7 @@ class Memory {
         return { error: help };
       if (action !== "add" && !entries.has(key))
         return { error: "No matching memory." };
-      if (action === "recall")
-        return { text: key + " — " + entries.get(key) };
+      if (action === "recall") return { text: key + " — " + entries.get(key) };
       if (action === "forget") entries.delete(key);
       else if (action === "add" || action === "update") {
         if (!valid(key, value))
@@ -162,22 +214,25 @@ class Memory {
       } else return { error: help };
     }
     try {
-      if (
-        !this.storage.isEncryptionAvailable() ||
-        (process.platform === "linux" &&
-          this.storage.getSelectedStorageBackend?.() === "basic_text")
-      )
-        throw Error();
-      const data = JSON.stringify({ version: 1, share, entries: [...entries] });
-      saveFile(this.file, this.storage.encryptString(data));
+      this.persist(entries, share);
     } catch {
       return { error: unavailable };
     }
     this.entries = entries;
     this.share = share;
+    const app = /^(?:preferred )?(browser|editor|notes|music)$/.exec(key);
+    const warning =
+      app &&
+      (action === "add" || action === "update") &&
+      !this.appChoice(app[1], value)
+        ? "Saved, but this app cannot be opened with that shortcut."
+        : undefined;
     return {
       changed: true,
-      text: action === "forget" ? "Forgot " + key + "." : "Memory saved.",
+      warning,
+      text:
+        warning ||
+        (action === "forget" ? "Forgot " + key + "." : "Memory saved."),
     };
   }
   context(text, onDevice) {
@@ -217,25 +272,28 @@ class Memory {
     const value =
       this.entries.get(m[1]) || this.entries.get("preferred " + m[1]);
     if (!value) return step;
+    return this.appChoice(m[1], value) || step;
+  }
+  appChoice(category, value) {
     const choice = local("open " + value, "en");
-    if (choice?.action !== "open") return step;
+    if (choice?.action !== "open") return;
     if (
-      m[1] === "browser" &&
+      category === "browser" &&
       !["edge", "chrome", "browser"].includes(choice.text)
     )
-      return step;
+      return;
     if (
-      m[1] === "editor" &&
+      category === "editor" &&
       !["vscode", "notepad", "textedit", "word"].includes(choice.text)
     )
-      return step;
-    if (m[1] === "music" && !["music", "spotify"].includes(choice.text))
-      return step;
+      return;
+    if (category === "music" && !["music", "spotify"].includes(choice.text))
+      return;
     if (
-      m[1] === "notes" &&
+      category === "notes" &&
       !["notes", "notepad", "word", "textedit"].includes(choice.text)
     )
-      return step;
+      return;
     return choice;
   }
   workflow(input) {

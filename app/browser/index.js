@@ -40,7 +40,7 @@ function sameOrigin(raw, origin) {
   return !!url && new URL(url).origin === origin;
 }
 
-function windowFor({ BrowserWindow, session }, origin) {
+function windowFor({ BrowserWindow, session }, origin, demoPreload) {
   const isolated = session.fromPartition("browser-" + randomUUID(), {
     cache: false,
   });
@@ -76,6 +76,7 @@ function windowFor({ BrowserWindow, session }, origin) {
     autoHideMenuBar: true,
     fullscreenable: false,
     webPreferences: {
+      ...(demoPreload ? {preload:demoPreload} : {}),
       session: isolated,
       sandbox: true,
       contextIsolation: true,
@@ -492,4 +493,4 @@ function createBrowser(electron) {
   return { open, perform, cancel, close, isOpen, select, closeTab, navigate, list:()=>tabs.map((t,i)=>(t===current?"• ":"")+(i+1)+" "+t.origin) };
 }
 
-module.exports = { createBrowser, browserURL };
+module.exports = { createBrowser, browserURL, windowFor };

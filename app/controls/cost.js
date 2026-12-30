@@ -17,6 +17,8 @@ const latin = {
     "pay(?:ment(?! (?:options|methods?|history|details|info(?:rmation)?|settings)))?",
     "buy",
     "purchase",
+    "refund",
+    "cancel (?:my |the |this |your )?order",
     "check ?out",
     "subscribe",
     "donate",
@@ -240,6 +242,7 @@ const latin = {
     "deploy",
     "merge",
     "i agree",
+    "^(?:accept|agree)[.!]?$",
     // On its own, or it also means a device.
     "^התקן$|התקן (?:עכשיו|כעת|את|עדכו(?:ן|נים))|התקינ[וי]|להתקין|התקנ[הת]",
     "אפשר[וי]?|לאפשר|הרשאה קבועה|הרשאת גישה",

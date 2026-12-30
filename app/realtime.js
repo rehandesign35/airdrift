@@ -331,7 +331,7 @@ class Live {
           call?.type !== "function_call" ||
           call.status !== "completed" ||
           !call.call_id ||
-          this.rounds >= 20
+          this.rounds >= (this.roundLimit ?? maxRounds)
         )
           return;
         const g = this.generation;
@@ -418,7 +418,7 @@ class Live {
           return;
         }
         this.corrected = wrong && g;
-        if (++this.rounds > maxRounds) throw Error(longPause);
+        if (++this.rounds > (this.roundLimit ?? maxRounds)) throw Error(longPause);
         for (const [i, call] of calls.entries()) {
           if (wrong || (this.bind && i > 0)) {
             this.seen.add(call.call_id);

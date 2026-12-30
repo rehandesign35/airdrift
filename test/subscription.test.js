@@ -103,6 +103,7 @@ test("the person's own Codex servers and instructions stay out of Opensky", asyn
   assert.equal(asked.cwd, p.cwd);
   assert.deepEqual(p.config, {
     agents: { enabled: false },
+    project_doc_max_bytes: 0,
     mcp_servers: { notes: { enabled: false }, "with.dot": { enabled: false } },
   });
   // null would bring back the ones in their settings.
@@ -124,7 +125,10 @@ test("an older Codex starts without the setting it doesn't know", async () => {
   const starts = bot.server.messages.filter((m) => m.method === "thread/start");
   assert.deepEqual(
     starts.map(({ p }) => p.config),
-    [{ agents: { enabled: false }, mcp_servers: {} }, { mcp_servers: {} }],
+    [
+      { agents: { enabled: false }, mcp_servers: {}, project_doc_max_bytes: 0 },
+      { mcp_servers: {}, project_doc_max_bytes: 0 },
+    ],
   );
   assert.deepEqual(
     { ...starts[0].p, config: 0 },
@@ -1454,20 +1458,20 @@ test("ChatGPT routes numbered Whisper commands locally", async () => {
   assert(!bot.server.messages.some((m) => m.method === "turn/start"));
 });
 
-test("ChatGPT pauses after 20 rounds instead of calling it a failure", async () => {
+test("ChatGPT pauses after 60 rounds instead of calling it a failure", async () => {
   const { bot, events } = client();
   await bot.ask("play the game");
-  for (let id = 1; id <= 21; id++) {
+  for (let id = 1; id <= 61; id++) {
     const steps = [{ action: "click", effect: "none", x: id, y: 5 }];
     const work = bot.receive({
       ...tool,
       id,
       params: { ...tool.params, arguments: { steps } },
     });
-    if (id <= 20) await work;
+    if (id <= 60) await work;
     else await assert.rejects(work, { message: longPause });
   }
-  assert.equal(events.filter(Array.isArray).length, 20);
+  assert.equal(events.filter(Array.isArray).length, 60);
 });
 
 test("a bad scroll can be corrected once before any batch input or new capture", async () => {

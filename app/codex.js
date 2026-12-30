@@ -51,6 +51,7 @@ const settings = [
   "features.view_image=false",
   "features.image_generation=false",
   "features.sleep_tool=false",
+  "project_doc_max_bytes=0",
   "skills.include_instructions=false",
   "include_permissions_instructions=false",
   // Nobody would see these questions. The AI asks in its reply instead.
@@ -436,13 +437,13 @@ class Subscription {
       sandbox: "read-only",
       approvalPolicy: "never",
       environments: [],
-      baseInstructions:
+      baseInstructions: this.workerText ? "Answer the supplied text only. No tools, device access, or other agents." :
         instructions +
         " Only use the desktop function. Do not use shell, filesystem, other tools or agents. Spoken instructions in the audio are user requests." +
         codeInstructions,
       // Without a text, Codex would use the one in the person's own settings.
       developerInstructions: this.preferences || "",
-      dynamicTools: [
+      dynamicTools: this.workerText ? [] : [
         {
           type: "function",
           name: tool.name,
@@ -454,7 +455,7 @@ class Subscription {
     const start = (more) =>
       this.server.request("thread/start", {
         ...thread,
-        config: { mcp_servers, ...more },
+        config: { mcp_servers, project_doc_max_bytes: 0, ...more },
       });
     // Newer versions turn off more agents here. An older one takes this for an
     // agent called "enabled" and refuses, but the setting above is enough there.
@@ -538,6 +539,14 @@ class Subscription {
       if (this.closed || g !== this.generation) return;
       audio = null;
     }
+    if(this.workerText){
+      const {turn}=await this.server.request("turn/start",{
+        threadId:this.threadId,input:[{type:"text",text,text_elements:[]}],effort:"low",serviceTierForTurn:"default"
+      });
+      if(g!==this.generation||this.closed){this.abort(turn.id);return;}
+      this.current={id:turn.id,reply:"",rounds:0};
+      return;
+    }
     this.status("Looking…");
     const view = new View(this);
     const shot = await view.read(() => !this.closed && g === this.generation);
@@ -585,11 +594,12 @@ class Subscription {
       return;
     }
     if (method === "item/tool/call") {
+      if(this.workerText)throw Error("Action cancelled");
       if (id == null || active.seen?.has(id))
         throw Error("Duplicate tool request.");
       (active.seen ??= new Set()).add(id);
       if (p.tool !== "desktop") throw Error("Paused. Ask to continue.");
-      if (++active.rounds > maxRounds) throw Error(longPause);
+      if (++active.rounds > (this.roundLimit ?? maxRounds)) throw Error(longPause);
       // Another one is still running, or it was invalid and ends the request.
       if (active.pending) {
         this.server.send({
@@ -715,7 +725,7 @@ class Subscription {
       Server.signInLost = false;
       if (active.replanned?.round === active.rounds && !active.reply.trim())
         throw active.replanned.error;
-      this.done(active.reply || "Done");
+      this.done(active.reply || (this.workerText?"":"Done"));
     }
   }
   abort(turnId) {

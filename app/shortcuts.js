@@ -55,7 +55,6 @@ const navigation = {
 const windowsKeys = {
   "snap window left": "meta+left",
   "snap window right": "meta+right",
-  "maximize window": "meta+up",
   "open task view": "meta+tab",
   "open clipboard history": "meta+v",
   "open emoji panel": "meta+.",

@@ -377,7 +377,7 @@ class LocalVision {
         acted = false,
         retry;
       const past = [];
-      for (let i = 0; i < maxRounds; i++) {
+      for (let i = 0; i < (this.roundLimit ?? maxRounds); i++) {
         this.arm();
         this.status(dialogue ? "Thinking locally…" : "Looking…");
         if (this.here) await this.server();

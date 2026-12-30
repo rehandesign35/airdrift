@@ -327,6 +327,7 @@ function approve(
     onShortcut,
     onVisible,
     onEnd,
+    onPhone,
     onStop,
   } = {},
 ) {
@@ -365,6 +366,7 @@ function approve(
         preload: path.join(__dirname, "review-preload.js"),
       },
     });
+    let detachPhone;
     let registered = false,
       ready = 0,
       read = false,
@@ -402,6 +404,10 @@ function approve(
       onVisible?.(true);
       panel.showInactive();
       ready = performance.now();
+      detachPhone = onPhone?.(words,picture,(allow)=>{
+        if (pending !== panel || signal.aborted) return;
+        finish(allow && performance.now()-ready >= settle, "no");
+      });
       registered =
         globalKeys &&
         globalShortcut.register(shortcut, () => {
@@ -432,6 +438,7 @@ function approve(
     const finish = (answer = false, why = "gone") => {
       if (pending !== panel) return;
       pending = null;
+      detachPhone?.();
       clearTimeout(timer);
       signal.removeEventListener("abort", cancel);
       ipcMain.off("opensky:review", respond);

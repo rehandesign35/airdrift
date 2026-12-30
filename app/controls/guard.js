@@ -16,7 +16,7 @@ const {
   usesReference,
 } = require("../commands");
 const { unsupported } = require("../window-only");
-const { cost, needsHand } = require("./cost");
+const { cost, needsHand, named } = require("./cost");
 
 const uncertain =
   "No visible change. Inspect the next image. Do not repeat this input or assume it worked.";
@@ -197,6 +197,7 @@ class Guard {
     scrollChanged,
     showLabel,
     delay = wait,
+    agentLaunch = () => false,
     reviewMode = () => "all",
     front = () => null,
     clicks = () => null,
@@ -228,6 +229,7 @@ class Guard {
       scrollChanged,
       showLabel,
       delay,
+      agentLaunch,
       reviewMode,
       front,
       clicks,
@@ -251,6 +253,10 @@ class Guard {
     // the preview and one-time approval promised in SECURITY.md.
     if (item?.number != null) return true;
     const mode = this.reviewMode();
+    if (mode === "full") {
+      const label = named(item?.name);
+      return (!!kind && kind !== "send") || (!!label && label !== "send");
+    }
     if (mode === "never") return false;
     // Ask when a mistake would pay, send, delete, move or record something.
     if (mode === "matters") return !!kind;
@@ -794,7 +800,9 @@ class Guard {
         throw Error("Paused · That action had no visible effect.");
       }
     }
-    const review = needsReview(step, item);
+    const review =
+      needsReview(step, item) ||
+      (step.action === "open" && this.agentLaunch());
     if (step.action === "move" && step.x != null && observation) {
       const now = await this.read();
       signal.throwIfAborted();
@@ -825,7 +833,7 @@ class Guard {
     // A saved sequence can outlive the connection for which someone
     // reduced model prompts. Always review its sensitive steps.
     const app = review && !background ? this.front() : null;
-    const kind = review ? cost(step, { item, app }) : null;
+    const kind = step.action === "open" && review ? "run" : review ? cost(step, { item, app }) : null;
     // Clicking Allow, or pressing its shortcut, is the person's doing too, but
     // it changes nothing else. A long text takes a few presses.
     let allowed;
@@ -1146,8 +1154,8 @@ class Guard {
     return !!place.movement;
   }
   // Whether the step can go ahead on such a place. The control or the box has to
-  // look the same, or what's right at the pointer if the app names neither. If a
-  // mistake would cost something, so does all around it that stands still.
+  // look the same, or what's right at the pointer if the app names neither. A stable
+  // label beside a button can identify the row even for an ordinary click.
   // A button that glows never looks the same. Then the app has to confirm that
   // it's still this one, and only an ordinary click may follow. Null means that
   // looking again can't help.
@@ -1156,7 +1164,7 @@ class Guard {
     const { movement, ordinary, background, clicked } = place ?? {};
     if (!movement || (keys(step) && !(clicked ? area : area?.field)))
       return false;
-    if (!ordinary && !movement.rest(frame, now)) return false;
+    if ((!ordinary || !keys(step)) && !movement.rest(frame, now)) return false;
     const known = keys(step) ? !clicked : target && step.action === "click";
     if (
       !movement.spot(frame, now) &&

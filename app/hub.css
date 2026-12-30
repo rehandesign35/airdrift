@@ -1,0 +1,239 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  color-scheme: dark;
+  margin: 0;
+  background: var(--color-well);
+  color: var(--color-text);
+  font:
+    var(--size-body)/1.55 system-ui,
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+header,
+nav,
+main {
+  max-width: 880px;
+  margin: auto;
+  padding: 16px 5%;
+}
+header,
+nav,
+.line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+header {
+  border-bottom: 1px solid var(--color-line);
+  position: sticky;
+  top: 0;
+  background: var(--color-surface-solid);
+  z-index: 2;
+}
+strong {
+  font-size: var(--size-heading);
+}
+#status {
+  margin-right: auto;
+  color: var(--color-ok);
+}
+nav {
+  padding-bottom: 0;
+  gap: 6px;
+}
+button,
+select,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+  background: var(--color-surface-top);
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-tile);
+  padding: 9px 13px;
+  max-width: 100%;
+  min-width: 0;
+}
+button {
+  cursor: pointer;
+  font-weight: 600;
+}
+button:hover {
+  border-color: var(--color-ice);
+}
+button.active,
+.primary {
+  background: var(--color-primary);
+  color: var(--color-on-light);
+  border-color: transparent;
+}
+#stop,
+.danger,
+#error {
+  color: var(--color-stop);
+}
+textarea,
+input:not([type="checkbox"]),
+select {
+  display: block;
+  width: 100%;
+  background: var(--color-well);
+  margin: 6px 0 12px;
+}
+textarea {
+  min-height: 104px;
+  resize: vertical;
+}
+input[type="checkbox"] {
+  accent-color: var(--color-primary);
+  width: 18px;
+  height: 18px;
+}
+label {
+  display: block;
+  margin: 12px 0;
+}
+section {
+  background: var(--color-surface-solid);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sheet);
+  margin: 14px 0;
+  padding: 18px;
+}
+section:empty {
+  display: none;
+}
+h2,
+h3 {
+  margin: 0 0 10px;
+}
+h2 {
+  font-size: var(--size-title);
+}
+h3 {
+  font-size: var(--size-lead);
+}
+p {
+  margin: 8px 0 14px;
+  white-space: pre-wrap;
+  color: var(--color-text-2);
+}
+small {
+  color: var(--color-text-3);
+}
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 12px auto;
+}
+#question section {
+  border: 2px solid var(--color-primary);
+}
+code {
+  display: block;
+  background: var(--color-well);
+  padding: 12px;
+  border-radius: var(--radius-tile);
+  user-select: all;
+  white-space: pre-wrap;
+}
+hr {
+  border: 0;
+  border-top: 1px solid var(--color-line);
+  margin: 18px 0;
+}
+@media (max-width: 540px) {
+  main,
+  header,
+  nav {
+    padding: 12px;
+  }
+  section {
+    padding: 14px;
+  }
+  button {
+    padding: 9px 11px;
+  }
+  input,
+  textarea,
+  select {
+    font-size: var(--size-lead);
+  }
+}
+
+body.light {
+  color-scheme: light;
+  --color-well: var(--color-daylight);
+  --color-surface-solid: var(--color-text-inverse, white);
+  --color-surface-top: var(--color-daylight);
+  --color-text: var(--color-on-light);
+  --color-text-2: var(--color-on-light-2);
+  --color-text-3: var(--color-on-light-2);
+  --color-outline: var(--color-key-side);
+  --color-line: var(--color-key-side);
+  --color-ok: var(--color-accent);
+  --color-stop: var(--color-accent);
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  gap: 10px;
+  margin: 18px 0;
+}
+.metrics section {
+  margin: 0;
+  display: grid;
+  align-content: space-between;
+  gap: 12px;
+}
+.metrics strong {
+  font-size: var(--size-title);
+  font-variant-numeric: tabular-nums;
+}
+.plot {
+  display: flex;
+  align-items: end;
+  gap: 3px;
+  height: 130px;
+  margin: 12px 0;
+}
+.plot button {
+  flex: 1;
+  padding: 0;
+  min-width: 0;
+  border: 0;
+  background: var(--color-primary);
+  color: var(--color-on-light);
+  min-height: 6px;
+  border-radius: var(--radius-small);
+}
+.plot button:hover,
+.plot button[aria-pressed="true"] {
+  background: var(--color-sky);
+}
+details {
+  border-top: 1px solid var(--color-line);
+  padding: 12px 0;
+}
+summary {
+  cursor: pointer;
+}
+summary::marker {
+  color: var(--color-primary);
+}
+.flowSource {
+  min-height: 180px;
+  font-family: monospace;
+}
+button:disabled {
+  opacity: 0.6;
+}
+@media (min-width: 720px) {
+  nav button {
+    font-size: var(--size-label);
+  }
+}

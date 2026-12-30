@@ -1978,7 +1978,7 @@ test("a button that glows can be clicked only if the app confirms it", async () 
   await assert.rejects(press(await lively(glow), twice), changed);
 });
 
-test("what stands still beside such a button counts if a mistake costs something", async () => {
+test("a changed row blocks both ordinary and costly clicks", async () => {
   // The list has moved up, so the same button now deletes another row.
   const row = (name, options) =>
     lively({
@@ -1990,9 +1990,11 @@ test("what stands still beside such a button counts if a mistake costs something
   for (const review of [true, false]) {
     const desk = await row("Delete", { time: { review } });
     await press(desk);
-    const other = await row("Delete", { time: { review } });
-    other.draw("row", 160);
-    await assert.rejects(press(other), changed);
+    for (const name of ["Delete", "Open"]) {
+      const other = await row(name, { time: { review } });
+      other.draw("row", 160);
+      await assert.rejects(press(other), changed);
+    }
   }
 });
 
@@ -2450,4 +2452,24 @@ test("no name or text of the control is kept", async () => {
   await desk.look();
   const seen = await desk.guard.observation.focus;
   assert.doesNotMatch(JSON.stringify(seen), /secret/);
+});
+
+test("short consent and order actions require approval", () => {
+  const { named, cost, needsHand } = require("../app/controls/cost");
+  const { question } = require("../app/controls/question");
+  const step = { action: "click", effect: "none" };
+  for (const name of ["Refund", "Cancel order"]) {
+    const item = { role: "button", name };
+    const kind = cost(step, { item });
+    assert.equal(kind, "pay");
+    assert.ok(needsHand(step, kind));
+    const prompt = question({ step, item, kind }, (s, args) =>
+      s.replace("{name}", args?.name),
+    );
+    assert.ok(prompt.title.includes(name));
+  }
+  for (const name of ["Accept", "Agree", " AGREE! "])
+    assert.equal(named(name), "agree");
+  for (const name of ["Refund", "Cancel order", "Cancel my order"])
+    assert.equal(named(name), "pay");
 });

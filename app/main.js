@@ -262,7 +262,7 @@ function setupHandler(name, fn) {
   if (!waylandOnly) ipcMain.handle(name, fn);
 }
 const { Memory, memoryCommand } = require("./memory");
-let memory;
+let memory, hub;
 const { Scheduler } = require("./scheduler");
 let scheduler,
   scheduledResult,
@@ -272,7 +272,11 @@ function scheduledEnd(error) {
   scheduledResult = null;
   if (result) error ? result.reject(Error(error)) : result.resolve();
 }
-async function executeScheduled(command, signal) {
+async function executeScheduled(command, signal, prepared) {
+  if(!prepared && /^automation-replay /.test(command)){
+    const revision=command.slice("automation-replay ".length);
+    return hub.engine.scheduled(revision,signal);
+  }
   if (/^remind me(?: to)? /i.test(command)) {
     new Notification({
       title: "Airdrift reminder",
@@ -291,6 +295,7 @@ async function executeScheduled(command, signal) {
     };
     signal.addEventListener("abort", abort, { once: true });
     scheduledResult = {
+      prepared,
       resolve: () => {
         signal.removeEventListener("abort", abort);
         resolve();
@@ -410,6 +415,7 @@ const trace = (text, values) => {
 let request,
   acted = false;
 function rememberRequest(text) {
+  if (!scheduledResult) hub?.capture(text);
   request = {
     text,
     number: numberCommand(text, numbers.active, config.language),
@@ -644,6 +650,7 @@ function topFrame() {
   }
 }
 const guard = new Guard({
+  agentLaunch: () => !!hub?.store.current || !!hub?.remote || !!scheduledResult?.prepared,
   access: platformAccess(),
   scope: windowOnly,
   scrollChanged: scrollCheck(nativeImage),
@@ -709,6 +716,7 @@ const guard = new Guard({
     let allowed;
     try {
       allowed = await approve(proposal, tr, {
+        onPhone: (...args) => hub?.phone.review(...args),
         locale,
         display: shared(),
         anchor:
@@ -760,7 +768,8 @@ const guard = new Guard({
   clicks: () => driver.clicks?.(),
   strokes: () => driver.strokes?.(),
   inFront: frontNow,
-  reviewMode: () => scheduledResult ? "all" : reviewMode(),
+  reviewMode: () => scheduledResult || hub?.remote || hub?.cases.phase === "executing"
+    ? "all" : hub?.store.current?.level || reviewMode(),
   patchMatches,
   leftText,
   smallChange,
@@ -1439,7 +1448,7 @@ handle("permissions", async (action) => {
   if (action === "mic" && windows) openMicrophone();
   if (action === "help" && linux)
     shell.openExternal(
-      "https://github.com/saadkamal/opensky/blob/main/docs/linux.md",
+      "https://github.com/rehandesign35/airdrift/blob/v1.0.0-rc.2/docs/linux.md",
     );
   return permissionState();
 });
@@ -1877,6 +1886,7 @@ async function release() {
 function watchEscape() {
   if (!globalShortcut.isRegistered("Escape"))
     globalShortcut.register("Escape", () => {
+      hub?.interrupt();
       const now = Date.now();
       if (now - escapeTime < 1000) {
         stop();
@@ -2074,6 +2084,9 @@ function cancel({ keepWarm = true } = {}) {
   if (!numbers.active) clearOverlay();
 }
 function stop(message = "") {
+  // A phone or case request cannot be replayed with different review rules.
+  if (hub?.direct) request = null;
+  hub?.stopped(message);
   scheduledEnd(message || "Cancelled");
   const blocked = message && guard.blocked && guard.reason;
   windowOnly.clear();
@@ -2158,6 +2171,14 @@ function finish(message, kind = "done") {
     scheduledEnd(
       ["done", "reply"].includes(kind) ? null : "Task needs attention",
     );
+  if (hub?.direct) {
+    request = null;
+    const previous = live;
+    queueMicrotask(() => {
+      if (previous && previous === live && !busy && !voice) clearMemorySession();
+    });
+  }
+  hub?.finish(message);
   end(kind, message);
   ui("busy", false);
   if (!voice) {
@@ -2478,6 +2499,10 @@ function restPointer() {
   pointerTimer = setTimeout(clearOverlay, 900);
 }
 async function openProgram(name) {
+  if (hub?.store.current && ["chrome","browser"].includes(name)) {
+    await hub.launch();
+    return windows ? "chrome.exe" : undefined;
+  }
   if (folders.includes(name)) {
     const error = await shell.openPath(app.getPath(name));
     if (error) throw Error("Could not open the " + name + " folder.");
@@ -2606,6 +2631,8 @@ function countInput() {
 }
 async function act(steps, localOnly = false, checkCapture) {
   validate(steps);
+  hub?.cases.check(steps);
+  if (hub?.store.current && localOnly && steps.some(s=>s.action==="open" || needsReview(s))) localOnly=false;
   if (!steps.every((s) => ["label", "line", "box", "wait"].includes(s.action)))
     acted = true;
   const current = lesson;
@@ -3434,6 +3461,11 @@ function connect() {
     }, 600);
   }
   const client = new Client(key, {
+    roundLimit: hub?.store.current ? 120 : 60,
+    quota: mode === "google" ? {
+      workspace: hub?.store,
+      key: () => readKey("deepseek", config, safeStorage, providerEnv),
+    } : undefined,
     prepare,
     tr: trace,
     provider: mode,
@@ -3462,6 +3494,7 @@ function connect() {
     preferences: [
       languageInstructions(config.language),
       config.preferences,
+      hub?.store.prompt(),
       windowOnly.active &&
         "Only the selected window is shared. Use single native buttons at their centers, plain text or navigation keys. Use Page Up and Page Down to scroll. No global shortcuts, pointer gestures, app launches, clipboard or recording.",
     ]
@@ -3544,6 +3577,9 @@ function connect() {
     done: (message) => {
       waiting = false;
       if (message.startsWith("Paused · ")) return stop(message);
+      try {
+        if (hub) message = hub.complete(message);
+      } catch (error) { return stop(error.message); }
       // It ended without a word although a step is still missing.
       if (guard.unfinished && /^done[.!]?$/i.test(message))
         return stop("Paused · The target changed. Ask again.");
@@ -3649,6 +3685,9 @@ function connect() {
   return (live = client);
 }
 // Keep saved content out of the settings object sent to other windows.
+ipcMain.handle("agents", (event) => {
+  if (fromBar(event) && hub && !busy && !reviewing()) hub.open();
+});
 ipcMain.handle("tasks", (event, action, id, text) => {
   if (!fromBar(event) || !scheduler) throw Error("Unknown window.");
   return action ? scheduler.apply(action, id, text) : scheduler.snapshot();
@@ -3660,7 +3699,7 @@ ipcMain.handle("memory", (event, command) => {
   const result = memory.apply(command);
   if (result.error) throw Error(result.error);
   if (result.changed) clearMemorySession();
-  return memory.snapshot();
+  return { ...memory.snapshot(), warning: result.warning };
 });
 function clearMemorySession() {
   // Drop the old provider thread, including preferences sent before a change.
@@ -3682,7 +3721,7 @@ const links = {
   deepseek: "https://platform.deepseek.com/api_keys",
   trustedrouter: "https://trustedrouter.com/console/api-keys",
   voiceGuide:
-    "https://github.com/saadkamal/opensky/blob/main/docs/local.md#add-voice-with-whisper",
+    "https://github.com/rehandesign35/airdrift/blob/v1.0.0-rc.2/docs/local.md#add-voice-with-whisper",
 };
 handle("getKey", (id) => {
   if (Object.hasOwn(links, id)) return shell.openExternal(links[id]);
@@ -3855,7 +3894,9 @@ ipcMain.on("warm", () => {
 function runWorkflow(input, voice, failed) {
   shortcuts.reset();
   numbers.clear();
-  return workflow(input, {
+  const prepared=scheduledResult?.prepared;
+  const play=prepared?(_input,options)=>require("./workflows").replay(prepared.steps,{...options,recovery:prepared.recovery}):workflow;
+  return play(input, {
     directory: app.getPath("userData"),
     tr,
     voice,
@@ -3868,7 +3909,7 @@ function runWorkflow(input, voice, failed) {
       return runBatch(steps, false, resolveStep);
     },
   }).catch((error) => {
-    failed?.();
+    failed?.(error.message);
     return error.message;
   });
 }
@@ -3986,6 +4027,7 @@ async function runBrowser(command) {
             : !driver.gnome;
           if (!check()) return false;
           const accepted = await approve(browserProposal(control), tr, {
+            onPhone: (...args) => hub?.phone.review(...args),
             locale,
             display: primary(),
             anchor: layout.anchor(),
@@ -4161,6 +4203,7 @@ async function computerCommand(task) {
 ipcMain.on("command", (event, input, editor) => {
   if (!fromBar(event) || typeof input !== "string") return;
   if (!input.trim()) return;
+  if (hub?.direct) return end("note", "Stop the active task first.");
   if (waylandOnly) return waylandCommand(event, input);
   if (scheduledResult) {
     scheduler.active?.controller.abort();
@@ -4178,8 +4221,8 @@ ipcMain.on("command", (event, input, editor) => {
   if (personal) {
     if (busy || voice || reviewing() || lesson || editor !== undefined)
       return end("note", "Finish the active task before using memory.");
-    clearMemorySession();
     const result = memory?.apply(personal) || { error: "Memory unavailable." };
+    if (result.changed) clearMemorySession();
     return end("reply", result.error || result.text);
   }
   if (!lesson && editor === undefined) input = memory?.workflow(input) ?? input;
@@ -4287,22 +4330,22 @@ ipcMain.on("next", (event, act, updateRequest) => {
   );
 });
 async function run(input, command) {
-  if (desktopCommand(input))
+  if (!hub?.direct && desktopCommand(input))
     return end("note", tr("Type computer commands in the bar."));
   if (windowOnly.active && !windowOnly.pin) {
     request = undefined;
     return end("note", tr(lostWindow));
   }
-  if (browserCommand(input))
+  if (!hub?.direct && browserCommand(input))
     return end("note", tr("Type browser commands in the bar."));
   acted = false;
   if (command === undefined) numbers.clear();
-  const step =
+  const step = hub?.direct ? undefined :
     command === undefined
       ? shortcuts.match(input, config.language)
       : { action: "numbers", command };
   const target = !step && pointTarget(input, config.language);
-  const saved = isWorkflow(input);
+  const saved = !hub?.direct && isWorkflow(input);
   // File operations stay local on GNOME. Replay still requests sharing.
   const localWorkflow = driver.gnome && saved && managesWorkflows(input);
   if (!saved && !step && !configured() && !target) {
@@ -4359,11 +4402,12 @@ async function run(input, command) {
       if (token !== epoch) return;
       const { signal } = guard;
       let kind = "done";
-      const result = await runWorkflow(input, false, () => {
+      const result = await runWorkflow(input, false, (reason) => {
         kind = "reply";
-        scheduledEnd("Workflow failed");
+        scheduledEnd(reason||"Workflow failed");
       });
       if (token !== epoch || signal.aborted) return;
+      if (scheduledResult?.prepared && result!=="Workflow complete") scheduledEnd(result);
       // Taking over pauses a workflow like any other request.
       if (result.startsWith("Paused · ")) stop(result);
       else finish(tr(result), kind);
@@ -4389,7 +4433,7 @@ async function run(input, command) {
         arm();
         status(tr("Looking at your screen"));
       }
-      if (await guard.point(input, config.language)) {
+      if (!hub?.direct && await guard.point(input, config.language)) {
         if (token === epoch) finish(tr("Marked"));
         return;
       }
@@ -4475,6 +4519,41 @@ else
     expectLanguages(systemLanguages);
     configPath = path.join(app.getPath("userData"), "preferences.json");
     memory = new Memory(app.getPath("userData"), safeStorage);
+    if (!waylandOnly) hub = require("./hub-main").createHub({
+      BrowserWindow, ipcMain, safeStorage, dir:app.getPath("userData"),
+      automationHost:{
+        native:windows?{driver,front:frontNow,available:()=>!busy&&!voice&&!sessionLocked&&!windowOnly.active&&frontApp()?.pid!==process.pid}:null,
+        catalog:()=>require("./routing").catalog(modelSettings(config,providerEnv),id=>{
+          const c=credentials(config,providerEnv)[id];return c?.saved||c?.env;
+        },config.routerFree===true),
+        key:id=>readKey(id,config,safeStorage,providerEnv),
+        start:()=>onDevice.start(),
+        base:()=>config.customBaseUrl,
+        schedule:(when,revision)=>scheduler.apply("create",null,"schedule "+when+": automation-replay "+revision),
+        run:(steps,signal,recovery)=>executeScheduled("run workflow studio",signal,{steps,recovery}),
+        export:async(content,csv)=>{
+          const ext=csv?"csv":"json";
+          const selected=await dialog.showSaveDialog({title:"Export unencrypted task history",defaultPath:"airdrift-activity."+ext,filters:[{name:ext,extensions:[ext]}]});
+          if(!selected.canceled&&selected.filePath)await fs.promises.writeFile(selected.filePath,content,{flag:"wx",mode:0o600});
+        }
+      },
+      idle:()=>barReady && !busy && !voice && !reviewing() && !lesson && !scheduledResult,
+      locked:()=>sessionLocked, language:()=>locale,
+      backupReady:()=>!!readKey("deepseek",config,safeStorage,providerEnv),
+      reset:clearMemorySession, stop,
+      screen:async()=>{
+        if(windowOnly.active || sessionLocked) throw Error("Screen sharing unavailable.");
+        const image=await still();
+        if(windowOnly.active || sessionLocked) throw Error("Screen sharing unavailable.");
+        return jpeg(image,72,1280);
+      },
+      send:(text)=>{
+        if(!configured()) throw Error("Choose an AI in Settings.");
+        if(windowOnly.active && !windowOnly.pin) throw Error("Select the shared window first.");
+        rememberRequest(text);
+        return run(text);
+      },
+    });
     scheduler = new Scheduler(app.getPath("userData"), safeStorage, {
       idle: () =>
         barReady &&
@@ -4492,6 +4571,9 @@ else
     });
     powerMonitor.on("lock-screen", () => {
       sessionLocked = true;
+      hub?.interrupt();
+      hub?.phone.stop();
+      if (hub?.direct) stop("Desktop locked.");
       scheduler.active?.controller.abort();
     });
     powerMonitor.on("unlock-screen", () => {
@@ -4499,6 +4581,9 @@ else
     });
     powerMonitor.on("suspend", () => {
       sessionLocked = true;
+      hub?.interrupt();
+      hub?.phone.stop();
+      if (hub?.direct) stop("Desktop locked.");
       scheduler.active?.controller.abort();
     });
     powerMonitor.on("resume", () => {
@@ -4532,6 +4617,8 @@ else
         console.warn("Could not read preferences. Using defaults.");
       }
     }
+    // This build must never install a different distribution on its own.
+    config = { ...config, automaticUpdates: false };
     packagedWhisper();
     useConnectorFolder(path.join(app.getPath("userData"), "connector"));
     // Voice works with every model here. Keep the choice of anyone who made one.
@@ -4724,6 +4811,7 @@ else
     });
   });
 app.on("will-quit", () => {
+  hub?.close();
   scheduler?.close();
   cleanup();
   globalShortcut.unregisterAll();

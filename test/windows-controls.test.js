@@ -916,12 +916,19 @@ test(
     const adapter = createKeys((...args) => (child = spawn(...args)));
     t.after(() => adapter.dispose());
     assert.equal(await adapter.warm(), true);
-    const { stdout } = spawnSync(
-      "tasklist",
-      ["/m", "UIAutomationCore.dll", "/fi", "PID eq " + child.pid, "/nh"],
-      { encoding: "utf8", timeout: 15_000 },
+    // Inspect only our own child. tasklist can require system-wide access.
+    const { status, stdout, stderr } = spawnSync(
+      "powershell.exe",
+      [
+        "-NoProfile",
+        "-NonInteractive",
+        "-Command",
+        "(Get-Process -Id " + child.pid + " -ErrorAction Stop).Modules.ModuleName",
+      ],
+      { encoding: "utf8", timeout: 15_000, windowsHide: true },
     );
-    assert.match(stdout, new RegExp("\\b" + child.pid + "\\b"));
+    assert.equal(status, 0, stderr);
+    assert.match(stdout, /^UIAutomationCore\.dll\r?$/im);
   },
 );
 

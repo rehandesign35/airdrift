@@ -1745,11 +1745,11 @@ test("a lost answer to a spoken request is asked for again, but noise isn't", as
   assert.deepEqual([missed, answers, errors], [[true], [], []]);
 });
 
-test("Gemini pauses after 20 rounds instead of calling it a failure", async (t) => {
+test("Gemini pauses after 60 rounds instead of calling it a failure", async (t) => {
   const { bot, actions, errors } = setup(t);
   const ws = await start(bot);
   await bot.ask("Play the game");
-  for (let i = 0; i <= 20; i++) {
+  for (let i = 0; i <= 60; i++) {
     const steps = [{ action: "click", effect: "none", x: i, y: 5 }];
     ws.message({
       toolCall: {
@@ -1761,6 +1761,6 @@ test("Gemini pauses after 20 rounds instead of calling it a failure", async (t) 
     ws.message({ serverContent: { turnComplete: true } });
     await flush();
   }
-  assert.equal(actions.length, 20);
+  assert.equal(actions.length, 60);
   assert.deepEqual(errors, [longPause]);
 });

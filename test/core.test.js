@@ -351,17 +351,17 @@ test("Realtime checks for replays from earlier rounds before running the rest of
   }
 });
 
-test("Realtime pauses after 20 rounds instead of calling it a failure", async () => {
+test("Realtime pauses after 60 rounds instead of calling it a failure", async () => {
   const { client, ws, events } = setup();
   ws.open();
   await client.ask("play the game");
-  for (let i = 0; i <= 20; i++) {
+  for (let i = 0; i <= 60; i++) {
     const next = done(1, [{ action: "click", effect: "none", x: i, y: 5 }]);
     next.response.id = "r" + i;
     next.response.output[0].call_id = "call" + i;
     const work = client.receive(next);
-    if (i < 20) await work;
+    if (i < 60) await work;
     else await assert.rejects(work, { message: longPause });
   }
-  assert.equal(events.filter(Array.isArray).length, 20);
+  assert.equal(events.filter(Array.isArray).length, 60);
 });

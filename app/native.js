@@ -358,6 +358,7 @@ function windows() {
     beginInput: keyboard.begin,
     keyStuck: keyboard.stuck,
     pressing: () => [1, 2, 4].some((button) => held(button) < 0),
+    leftPressed: () => held(1)<0,
     clicks: () => held.clicks(),
     strokes,
     enterHeld: () => held(13) < 0,

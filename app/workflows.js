@@ -131,7 +131,7 @@ async function pause(ms, signal, check) {
 
 // The desktop executor owns the input lock and the cursor baseline. It calls
 // this resolver immediately before each step. Only concrete actions leave it.
-async function replay(steps, { guard, run }) {
+async function replay(steps, { guard, run, recovery }) {
   const { signal } = guard;
   let expectedWindow;
   let pending = [];
@@ -179,7 +179,7 @@ async function replay(steps, { guard, run }) {
   await run(steps, async (step, check) => {
     signal.throwIfAborted();
     if (step.action === "wait") {
-      await pause(400, signal, check);
+      await pause(step.milliseconds ?? 400, signal, check);
       return;
     }
     const waiting = step.action === "wait for";
@@ -214,6 +214,23 @@ async function replay(steps, { guard, run }) {
       }
     }
     if (step.action === "label") return step;
+    if (named && recovery) {
+      // Retry observation only. Nothing has been sent for this step yet.
+      let initialWindow;
+      for (let n=0; n<recovery.limit; n++) {
+        const controls=await guard.map({named:true});
+        signal.throwIfAborted();
+        await check();
+        const window=controls[0]?.target.window || await guard.looked;
+        if(!window||initialWindow&&window!==initialWindow) throw Error("The active window changed.");
+        initialWindow=window;
+        expectedWindow ??= window;
+        sameWindow(controls);
+        if(findLabel(controls,{label:step.text}))break;
+        recovery.note(n+1);
+        await pause(250*2**n,signal,check);
+      }
+    }
     const frame = await guard.read();
     signal.throwIfAborted();
     if (!frame) throw Error("No current screen. Paused.");
@@ -332,4 +349,4 @@ async function workflow(text, options) {
   return replay(bind(template, argument, single), options);
 }
 
-module.exports = { isWorkflow, managesWorkflows, workflow };
+module.exports = { isWorkflow, managesWorkflows, workflow, compile, bind, replay };

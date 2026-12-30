@@ -601,8 +601,8 @@ test("an AI that does the same thing over and over is stopped", async () => {
     // Enter can send it, so that isn't the next cell.
     [loop([[type, press("enter")]]), 5],
     // Reading a long page is no loop, and neither is a list of different things.
-    [loop([[down]]), 20],
-    [(round) => [click(40 * round)], 20],
+    [loop([[down]]), 60],
+    [(round) => [click(15 * round)], 60],
   ]) {
     const errors = [],
       acted = [],
@@ -618,7 +618,7 @@ test("an AI that does the same thing over and over is stopped", async () => {
     client.done = (text) => done.push(text);
     await client.ask("Add milk and bananas to my cart");
     assert.equal(acted.length, runs);
-    if (runs === 20) assert.deepEqual(errors, [longPause]);
+    if (runs === 60) assert.deepEqual(errors, [longPause]);
     else {
       assert.deepEqual(errors, []);
       assert.match(done[0], unsure);
@@ -841,11 +841,11 @@ for (const streamed of [false, true]) {
   });
 }
 
-test("corrections count toward the 20 rounds, however many there are", async () => {
-  const replies = Array.from({ length: 21 }, (_, i) =>
-    planned("call-" + i, clickAt(i % 2 ? i * 40 : 1920)),
+test("corrections count toward the 60 rounds, however many there are", async () => {
+  const replies = Array.from({ length: 61 }, (_, i) =>
+    planned("call-" + i, clickAt(i % 2 ? i * 12 : 1920)),
   );
   const log = await answered(replies, { text: "Play the game" });
-  assert.deepEqual([log.sent.length, log.acts.length], [20, 10]);
+  assert.deepEqual([log.sent.length, log.acts.length], [60, 30]);
   assert.deepEqual(log.errors, [longPause]);
 });

@@ -50,6 +50,12 @@ const services = [
       },
       {
         connection: "google",
+        id: "gemini-3.5-flash-lite",
+        name: "Gemini 3.5 Flash-Lite",
+        detail: "Your voice stays on this computer.",
+      },
+      {
+        connection: "google",
         id: "gemini-4-neon",
         name: "Gemini 4 Neon",
         detail: "Your voice stays on this computer.",

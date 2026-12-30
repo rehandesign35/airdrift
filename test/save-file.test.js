@@ -11,6 +11,9 @@ const { download } = require("../app/download");
 const { extract } = require("../app/connector");
 
 function folder(t) {
+  // Synthetic downloads only need a few KB. Model a disk with ample space
+  // independently of the host's free space and exercise real file writes.
+  t.mock.method(fs, "statfsSync", () => ({ bavail: 10_000_000, bsize: 4096 }));
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "opensky-power-"));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   return dir;

@@ -196,7 +196,7 @@ class ChatCompletions {
         this.remember(text, unsure);
         this.done(this.tr?.(unsure) ?? unsure);
       };
-      for (let i = 0; i < maxRounds; i++) {
+      for (let i = 0; i < (this.roundLimit ?? maxRounds); i++) {
         // A correction keeps the original screen binding and input baseline.
         if (i !== correctionRound) this.arm();
         if (!dialogue && i !== correctionRound) {
@@ -219,7 +219,7 @@ class ChatCompletions {
         this.status("Thinking…");
         const requestSignal = AbortSignal.any([
           turn.signal,
-          AbortSignal.timeout(90000),
+          AbortSignal.timeout(this.quota ? 340000 : 90000),
         ]);
         const res = await this.send(endpoint, {
           method: "POST",
@@ -232,6 +232,7 @@ class ChatCompletions {
           },
           body: JSON.stringify(this.payload(messages, dialogue)),
         }).catch((e) => {
+          if (this.quota && /^DeepSeek |^Add a DeepSeek/.test(e.message)) throw e;
           throw Error(this.failure(e));
         });
         if (!res.ok) throw await this.refused(res, requestSignal, label);

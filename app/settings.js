@@ -637,6 +637,7 @@ const pages = {
   },
   more() {
     return [
+      two(btn("pri", tr("Agents and history"), quietly(() => sky.invoke("agents")))),
       section("tasks", "Tasks", "Schedules and execution history"),
       section(
         "memory",
@@ -841,14 +842,24 @@ const pages = {
   },
   memory() {
     const list = h("div", null, tip(tr("Looking…")));
-    const draw = ({ entries, share, error }) => {
+    const draw = ({ entries, share, error, warning }) => {
       if (page !== "memory" || !list.isConnected) return;
+      const save = async (command) => draw(await sky.invoke("memory", command));
+      const reset = btn("sec", tr("Reset memory"), () => {
+        list.replaceChildren(
+          tip(tr("Clear all memories and turn off sharing? An encrypted backup will remain on this device.")),
+          two(
+            btn("sec", tr("Cancel"), () => draw({ entries, share, error, warning })),
+            btn("pri", tr("Reset memory"), quietly(() => save({ action: "reset" }))),
+          ),
+        );
+        refresh();
+      });
       if (error) {
-        list.replaceChildren(tip(error));
+        list.replaceChildren(tip(error), two(reset));
         refresh();
         return;
       }
-      const save = async (command) => draw(await sky.invoke("memory", command));
       const area = h("textarea.area", {
         "aria-label": tr("New memory"),
         placeholder: "browser = Edge",
@@ -872,7 +883,7 @@ const pages = {
                 .slice(0, split)
                 .trim()
                 .toLowerCase()
-                .replace(/^my /, ""),
+                .replace(/^(?:my|the) /, ""),
             value: area.value.slice(editing ? 0 : split + 1).trim(),
           });
         }),
@@ -897,6 +908,8 @@ const pages = {
         label,
         area,
         two(submit),
+        ...(warning ? [tip(tr("Saved, but this app cannot be opened with that shortcut."))] : []),
+        two(reset),
         ...entries.flatMap(([key, value]) => [
           row(key, value),
           two(

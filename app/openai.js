@@ -153,6 +153,10 @@ class Google extends WhisperGateway {
   options() {
     return { reasoning_effort: "low" };
   }
+  send(url, init) {
+    if (!this.quota) return super.send(url,init);
+    return require("./quota").googleRequest(this.request,url,init,{...this.quota,status:this.status});
+  }
   // A wrong or expired key can get a 400, and a leaked one gets a 403.
   async refused(res, signal, label) {
     if (res.status === 403) return serviceError(label, 401);

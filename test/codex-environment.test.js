@@ -67,5 +67,6 @@ test("Codex starts without provider keys or the person's own Codex extras", (t) 
     "tools.experimental_request_user_input.enabled",
   ])
     assert(settings.includes(name + "=false"), name);
+  assert(settings.includes("project_doc_max_bytes=0"));
   assert(settings.includes("notify=[]"));
 });

@@ -645,7 +645,7 @@ test("the Linux voice setup link opens the Whisper instructions", async () => {
   const target = main.match(/voiceGuide:\s*"([^"]+)"/)?.[1];
   assert.equal(
     target,
-    "https://github.com/saadkamal/opensky/blob/main/docs/local.md#add-voice-with-whisper",
+    "https://github.com/rehandesign35/airdrift/blob/v1.0.0-rc.2/docs/local.md#add-voice-with-whisper",
   );
   const guide = readFileSync(require.resolve("../docs/local.md"), "utf8");
   assert.match(guide, /^## Add voice with Whisper$/m);

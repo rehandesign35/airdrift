@@ -79,7 +79,7 @@ const liveModels = {
 const sharesNames = (id) => id !== "gemini" && id !== "minicpm";
 const defaults = {
   openai: "gpt-6.1-terra",
-  google: "gemini-4-neon",
+  google: "gemini-3.5-flash-lite",
   api: "gpt-realtime-2.1",
   vercel: "openai/gpt-6.1-terra",
   deepseek: "deepseek-flash",

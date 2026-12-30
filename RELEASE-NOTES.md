@@ -1,3 +1,9 @@
+# Airdrift 1.1.0 · Intelligent Automation Update
+
+Development branch only. Open Settings → More → Agents and history for the new dashboard, consent-based demonstrations, recovery queue, smart text routing and multi-agent coordination. Includes the local RC 2 fixes, agent controls, support-case review and phone pairing. Existing Android source is unchanged.
+
+Read [installation, feature coverage and verification limits](docs/automation.md) before use. The suite has not been run for 1.1.0. A signed or packaged release is not included.
+
 # Airdrift 1.0.0 RC 2
 
 OpenRouter now shows free and paid vision models directly in Settings → Your AI. Key setup loads the catalog after validation, and free options appear first in More models. Switching filters does not authorize a paid selection. This prerelease updates Windows and the source archive. Android remains unchanged from RC 1.

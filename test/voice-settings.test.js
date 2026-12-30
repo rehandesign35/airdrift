@@ -124,7 +124,7 @@ test("turning a live conversation on or off keeps both models somebody chose", (
   const models = {
     openai: "gpt-6.2-sol",
     api: "gpt-realtime-2.1",
-    google: "gemini-4-neon",
+    google: "gemini-3.5-flash-lite",
     gemini: "gemini-3.8-live",
     openrouter: "x/some-model",
     routerlive: "google/gemini-3.8-live",

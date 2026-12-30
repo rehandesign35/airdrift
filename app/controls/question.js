@@ -103,6 +103,11 @@ function question(
         ? tr("Choose an option for “{name}”?", { name })
         : tr("Replace text in “{name}”?", { name });
     details = tr("In {app}.", { app: where });
+  } else if (
+    kind === "pay" && click && /\b(?:refund|cancel)\b/i.test(item?.name)
+  ) {
+    title = tr(verbs[action], { name });
+    details = where && tr("In {app}.", { app: where });
   } else if (kind === "pay") {
     title = tr("Pay for this?");
     details = effect();
@@ -117,6 +122,9 @@ function question(
       words && action !== "type" ? "“" + visible(words) + "”" : effect();
     if (words && action !== "type") details += "\n" + effect();
     no = "Don’t send";
+  } else if (kind === "run" && action === "open") {
+    title = tr("Run this command?");
+    details = step.text;
   } else if (kind === "run") {
     title = tr("Run this command?");
     details = action === "type" ? effect() : words ? visible(words) : effect();

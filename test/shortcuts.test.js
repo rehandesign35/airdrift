@@ -612,10 +612,10 @@ test("open still rejects web addresses and anything unlisted", () => {
 
 test("Airdrift routes precise Windows requests without a model", () => {
   const commands = new LocalCommands();
+  assert.equal(commands.peek("maximize window", "auto", "win32"), undefined);
   for (const [phrase, text] of [
     ["snap window left", "meta+left"],
     ["snap window right", "meta+right"],
-    ["maximize window", "meta+up"],
     ["open task view", "meta+tab"],
     ["open clipboard history", "meta+v"],
     ["open emoji panel", "meta+."],

@@ -193,3 +193,58 @@ for (const localAI of [false, true])
       bot.close();
     },
   );
+
+test("ordinary requests pass through and dated memories retain PIN protection", (t) => {
+  const { m, send } = setup(t);
+  for (const text of [
+    "Forget it, open Chrome",
+    "Remember to call Mom",
+    "Recall what we discussed",
+    "list memories and open Chrome",
+  ])
+    assert.equal(memoryCommand(text), undefined);
+  assert.ok(send("remember project deadline is March 2027").changed);
+  assert.ok(send("remember number is 2027").error);
+  assert.ok(send("remember pin is March 2027").error);
+  assert.match(
+    m.apply({ action: "add", key: "The browser", value: "Firefox" }).warning,
+    /cannot/,
+  );
+  assert.equal(m.entries.get("browser"), "Firefox");
+  assert.ok(!send("recall browser").changed);
+});
+
+test("memory recovers valid entries and reset preserves unreadable bytes", (t) => {
+  const { m, store, restart } = setup(t);
+  const bytes = store.encryptString(
+    JSON.stringify({
+      version: 1,
+      share: true,
+      entries: [null, ["browser", "Edge"], ["password", "blocked"]],
+    }),
+  );
+  fs.writeFileSync(m.file, bytes);
+  const recovered = restart();
+  assert.deepEqual([...recovered.entries], [["browser", "Edge"]]);
+  const dir = path.dirname(m.file);
+  const backup = fs.readdirSync(dir).find((name) => name.endsWith(".bak"));
+  assert.deepEqual(fs.readFileSync(path.join(dir, backup)), bytes);
+  fs.writeFileSync(m.file, "unreadable");
+  const locked = restart();
+  assert.ok(locked.error);
+  assert.ok(locked.apply({ action: "reset" }).changed);
+  assert.deepEqual(locked.snapshot(), {
+    entries: [],
+    share: false,
+    error: undefined,
+  });
+  assert.ok(
+    fs
+      .readdirSync(dir)
+      .some(
+        (name) =>
+          fs.readFileSync(path.join(dir, name), "utf8") === "unreadable",
+      ),
+  );
+  assert.ok(locked.apply(memoryCommand("remember browser is Edge")).changed);
+});

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Airdrift · Agents</title>
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="hub.css" />
+    <script defer src="studio.js"></script>
+    <script defer src="hub.js"></script>
+  </head>
+  <body>
+    <header>
+      <strong>Airdrift</strong><span id="status"></span
+      ><button id="stop">Stop</button>
+    </header>
+    <nav></nav>
+    <main>
+      <div id="error" role="alert"></div>
+      <div id="question"></div>
+      <article></article>
+    </main>
+  </body>
+</html>
