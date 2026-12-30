@@ -259,6 +259,27 @@ const pages = {
   ai() {
     const service = serviceFor(prefs.provider);
     const chat = prefs.provider === "chatgpt";
+    const router = prefs.provider === "openrouter";
+    const picker = router && h("div", null, tip(tr("Looking…")));
+    if (router) {
+      const current = prefs.model;
+      sky.invoke("models").then(
+        (models) => {
+          if (!picker.isConnected) return;
+          picker.replaceChildren(
+            ...routerPicker(models, current, async (m) => {
+              let saved;
+              await attempt(async () => {
+                saved = await connect("openrouter", m.id);
+              })();
+              return saved;
+            }),
+          );
+          refresh();
+        },
+        (error) => picker.replaceChildren(tip(tr(reason(error)), "warn")),
+      );
+    }
     const list = chat
       ? chatModels.map((m) => ({ ...m, connection: "chatgpt" }))
       : (service?.models || []).filter((m) => !m.live || m.id === prefs.model);
@@ -281,8 +302,10 @@ const pages = {
         prefs.configured ? aiStatus() : tr("Not set up yet"),
         { value: tr("Switch") },
       ),
-      list.length > 0 && h(".lab", null, tr("Model")),
-      list.length > 0 &&
+      router && h(".lab", null, "Vision models"),
+      picker,
+      !router && list.length > 0 && h(".lab", null, tr("Model")),
+      !router && list.length > 0 &&
         choices(
           tr("Model"),
           list.map((m, i) => ({
@@ -362,6 +385,8 @@ const pages = {
         : null;
     sky.invoke("models").then(
       (models) => {
+        if (prefs.provider === "openrouter")
+          models.sort((a, b) => Number(b.free) - Number(a.free));
         find.oninput = () => {
           const query = find.value.trim().toLowerCase();
           const shown = models

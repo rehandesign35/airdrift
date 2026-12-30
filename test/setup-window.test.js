@@ -371,7 +371,7 @@ test("a new key for the same service keeps the model somebody chose", async () =
     ["openrouter", "x/some-model", "sk-or-v1-synthetic", null],
     ["chatgpt", "gpt-6.3-astra", "AIzaSynthetic", ["gemini", "gemini-4-live"]],
   ]) {
-    let choice, list, field;
+    let choice, list, field, setPrice;
     const page = renderSetup(
       { platform: "linux", onboarded: true, provider, model, models: {} },
       async (name, value) => {
@@ -381,8 +381,15 @@ test("a new key for the same service keeps the model somebody chose", async () =
       },
     );
     const element = page.h;
+    // Exercise the shared picker using this setup window's UI test doubles.
+    const vm = require("node:vm");
+    const ui = require("node:fs").readFileSync(require.resolve("../app/ui"), "utf8");
+    const picker = vm.runInNewContext(ui + "\nrouterPicker");
+    vm.runInNewContext(picker.toString(), page);
     Object.assign(page, require("../app/ai"), {
       safe() {},
+      tip() {},
+      segments: (_, options, current, change) => { setPrice = change; },
       choices: (_, options, current) => (list = { options, current }),
       h: (tag, ...rest) => {
         const node = Object.assign(element(tag, ...rest), {
@@ -397,8 +404,16 @@ test("a new key for the same service keeps the model somebody chose", async () =
     field.value = key;
     field.oninput();
     if (provider === "openrouter") {
+      assert.equal(list, undefined);
       await page.button.onclick();
       assert.equal(list.current,model);
+      assert.equal(list.options[0].value, "other");
+      setPrice("free");
+      assert.equal(list.options.length, 1);
+      assert.equal(list.options[0].value, "other");
+      assert.equal(page.button.disabled, true);
+      setPrice("all");
+      assert.equal(page.button.disabled, false);
       assert.equal(choice,undefined);
       page.button.onclick();
       assert.deepEqual([choice.connection,choice.model],[provider,model]);

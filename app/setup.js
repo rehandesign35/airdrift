@@ -678,28 +678,21 @@ const screens = {
             if (!available.length)
               throw Error("No compatible vision models available.");
             choice = {
-              ...(available.find((m) => m.id === (prefs.provider === "openrouter" ? prefs.model : prefs.models?.openrouter)) ||
+              ...(available.find((m) => prefs.provider === "openrouter" && m.id === prefs.model) ||
                 available.find((m) => m.free) ||
                 available[0]),
               connection: "openrouter",
               catalog: true,
             };
             below.replaceChildren(
-              choices(
-                "Model",
-                available.map((m) => ({
-                  value: m.id,
-                  title: m.name + (m.free ? " (Free)" : " (Paid)"),
-                  detail: "Vision · " + m.id,
-                })),
+              ...routerPicker(
+                available,
                 choice.id,
-                (id) => {
-                  choice = {
-                    ...available.find((m) => m.id === id),
-                    connection: "openrouter",
-                    catalog: true,
-                  };
+                (model) => {
+                  choice = { ...model, connection: "openrouter", catalog: true };
+                  return true;
                 },
+                (shown) => { next.disabled = !shown; },
               ),
             );
             next.textContent = tr("Continue");
@@ -732,6 +725,11 @@ const screens = {
       service = found;
       tag.replaceChildren(h("i.st.ok"), service.name);
       privacy();
+      if (service.name === "OpenRouter") {
+        below.replaceChildren(tip("Continue to check your key and choose a free or paid vision model."));
+        next.disabled = false;
+        return;
+      }
       const models = [...service.models];
       choice = models[0];
       // A new key for the same service doesn't change the model somebody chose.

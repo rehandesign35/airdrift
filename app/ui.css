@@ -320,6 +320,14 @@ button.ln:disabled {
   color: var(--color-text);
   font-weight: 600;
 }
+.router-picker {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+.router-picker .seg button {
+  flex: 1;
+}
 .seg button:focus-visible {
   outline-offset: 1px;
 }

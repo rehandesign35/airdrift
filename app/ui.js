@@ -167,6 +167,75 @@ const segments = (label, list, current, change) =>
     change,
   );
 const tip = (text, kind) => h("p.tip" + (kind ? "." + kind : ""), null, text);
+// Both key setup and AI settings use the live catalogue, never paid presets.
+function routerPicker(models, current, change, visible) {
+  const available = models
+    .filter((m) => m.sees && m.tools)
+    .sort((a, b) => Number(b.free) - Number(a.free));
+  const active = available.find((m) => m.id === current);
+  let filter =
+    active?.free || (!active && available.some((m) => m.free)) ? "free" : "all";
+  const list = h("div");
+  const find = h("input.find", {
+    placeholder: tr("Search models"),
+    "aria-label": tr("Search models"),
+  });
+  const filters = segments(
+    "Price",
+    [
+      ["all", "All"],
+      ["free", "Free"],
+      ["paid", "Paid"],
+    ],
+    filter,
+    (value) => {
+      filter = value;
+      render();
+    },
+  );
+  function render() {
+    const query = find.value.trim().toLowerCase();
+    const shown = available.filter(
+      (m) =>
+        (filter === "all" || m.free === (filter === "free")) &&
+        (m.name + " " + m.id).toLowerCase().includes(query),
+    );
+    visible?.(shown.some((m) => m.id === current));
+    list.replaceChildren(
+      shown.length
+        ? choices(
+            tr("Model"),
+            shown.map((m) => ({
+              value: m.id,
+              title: m.name + (m.free ? " (Free)" : " (Paid)"),
+              detail: "Vision · Tools · " + m.id,
+            })),
+            current,
+            async (id) => {
+              try {
+                if (await change(shown.find((m) => m.id === id))) {
+                  current = id;
+                  visible?.(true);
+                } else render();
+              } catch (error) {
+                render();
+                throw error;
+              }
+            },
+          )
+        : tip(
+            query
+              ? tr("Nothing found. Try another name.")
+              : filter === "free"
+                ? "No free vision models available right now."
+                : "No compatible vision models available.",
+          ),
+    );
+  }
+  find.oninput = render;
+  render();
+  return [h(".router-picker", null, filters, find, list)];
+}
 const safe = (text, warn) =>
   h(".safe" + (warn ? ".warn" : ""), null, draw("lock"), h("span", null, text));
 const caps = (keys, kind) =>

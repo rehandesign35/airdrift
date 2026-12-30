@@ -1,6 +1,6 @@
-# Airdrift 1.0.0 release candidate
+# Airdrift 1.0.0 RC 2
 
-Local validation draft. Nothing has been published.
+OpenRouter now shows free and paid vision models directly in Settings → Your AI. Key setup loads the catalog after validation, and free options appear first in More models. Switching filters does not authorize a paid selection. This prerelease updates Windows and the source archive. Android remains unchanged from RC 1.
 
 Windows adds scheduled workflows, OpenRouter price and vision filters, isolated browser tabs, verified form entry, file copy verification and crash recovery. Android adds reviewed voice and typed commands, local accessibility controls, explicit screen-label sharing, encrypted preferences and system-scheduled reminders. The Windows companion supports USB and Android 11+ wireless debugging.
 

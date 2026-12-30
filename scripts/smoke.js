@@ -645,6 +645,16 @@ app
         dialog.showMessageBox = async () => { approvals++; return { response: 0 }; };
         await run('sky.invoke("connect", {connection:"openrouter", model:"test/free"}).then(applyPrefs)');
         assert.equal(saved().routerFree, true);
+        await open("ai");
+        await check('$("settings").textContent.includes("Test Free (Free)")');
+        assert.equal(await run(row("Free") + '.getAttribute("aria-checked")'), "true");
+        assert.equal(await run('$("settings").textContent.includes("Test Paid (Paid)")'), false);
+        assert.equal(await run('$("settings").textContent.includes("Text only")'), false);
+        await run(row("Paid") + ".click()");
+        await check('$("settings").textContent.includes("Test Paid (Paid)")');
+        await run(row("Free") + ".click()");
+        await check('$("settings").textContent.includes("Test Free (Free)")');
+
         assert.equal(await run('sky.invoke("connect", {connection:"openrouter", model:"test/paid"})'), null);
         assert.equal(saved().models.openrouter, "test/free");
         dialog.showMessageBox = async () => { approvals++; return { response: 1 }; };

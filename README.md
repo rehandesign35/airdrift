@@ -4,9 +4,11 @@ A Windows desktop assistant for voice and typed instructions. Ask it to point ou
 
 ![Airdrift welcome screen](preview.png)
 
-## 1.0.0 local release candidate
+## 1.0.0 RC 2
 
-The local packages are separate from the last published release. The Windows portable is unsigned. Check the supplied SHA-256 file against a trusted copy before running. Extract the complete device kit for USB or wireless control. See [Android and Wi-Fi setup](mobile/README.md) and [security](SECURITY.md).
+Download the [Windows portable and source ZIP](https://github.com/rehandesign35/airdrift/releases/tag/v1.0.0-rc.2). The Windows portable is unsigned. Verify the SHA-256 checksum before running. The [Android APK and optional launchers](https://github.com/rehandesign35/airdrift/releases/tag/v1.0.0-rc.1) are unchanged. See [Android and Wi-Fi setup](mobile/README.md) and [security](SECURITY.md).
+
+For OpenRouter, enter your key and select Continue to load the current catalog. In Settings → Your AI, choose Free to see compatible free vision models. Selecting a paid model requires approval. Free providers can rate-limit requests.
 
 ### First session
 
